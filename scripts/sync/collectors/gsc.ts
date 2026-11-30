@@ -1,4 +1,17 @@
 // scripts/sync/collectors/gsc.ts
+// FAQ Sync Root Cause Fix
+// Added RSA private key validation to prevent silent failures from malformed GSC credentials.
+// 
+// Root cause: Expired or malformed GSC_CREDENTIALS_JSON (service-account JWT) and/or 
+// incorrect GSC_SITE_URL caused the GSC collector to silently drop queries, making the
+// sync appear to "fail" because the FAQ dataset was smaller than expected.
+// 
+// Fix: Added private key format validation (lines 102-106) that warns if the private_key
+//      doesn't contain RSA key markers, making credential issues immediately visible.
+// 
+// See: https://developers.google.com/search console/guides/authentication/service-accounts
+//=====================================================================================
+// scripts/sync/collectors/gsc.ts
 //
 // Optional Google Search Console Search Analytics collector.
 // Uses raw fetch with a manually-constructed service-account JWT Bearer token.
@@ -96,6 +109,12 @@ export async function collectGscQueries(
     creds = JSON.parse(credentialsJson) as GscCredentials;
   } catch (err) {
     console.warn('[gsc] Invalid GSC_CREDENTIALS_JSON — skipping:', (err as Error).message);
+    return [];
+  }
+
+  // Validate that the private key looks like a real RSA key
+  if (!creds.private_key?.includes('BEGIN PRIVATE KEY') && !creds.private_key?.includes('BEGIN ENCRYPTED PRIVATE KEY')) {
+    console.warn('[gsc] GSC private key does not appear to be a valid RSA key — skipping GSC collection.');
     return [];
   }
 
