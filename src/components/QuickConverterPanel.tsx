@@ -208,24 +208,24 @@ export const QuickConverterPanel: React.FC<QuickConverterPanelProps> = ({
   return (
     <section
       aria-label="BS to AD Date Converter"
-      className="rounded-xl border border-hairline bg-card shadow-editorial p-5 sm:p-6"
+      className="surface-raised p-5 sm:p-6"
     >
-      <div className="flex flex-col gap-4 border-b border-hairline pb-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="glass-surface--regular glass-edge-highlight flex flex-col gap-4 border-b border-white/60 pb-4 sm:flex-row sm:items-center sm:justify-between">
         {/* Mode segmented toggle */}
         <div
           role="tablist"
           aria-label="Conversion direction"
-          className="inline-flex rounded-xl bg-sand border border-hairline/70 p-1 shrink-0"
+          className="segmented-control"
         >
           <button
             type="button"
             role="tab"
             aria-selected={mode === 'bs-to-ad'}
             onClick={() => setMode('bs-to-ad')}
-            className={`min-h-[44px] rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
+            className={`segmented-control__item ${
               mode === 'bs-to-ad'
-                ? 'bg-card text-ink shadow-xs'
-                : 'text-slatewarm hover:text-ink'
+                ? 'segmented-control__item--active'
+                : ''
             }`}
           >
             {locale === 'ne' ? 'वि.सं.–ई.सं.' : 'BS to AD'}
@@ -235,10 +235,10 @@ export const QuickConverterPanel: React.FC<QuickConverterPanelProps> = ({
             role="tab"
             aria-selected={mode === 'ad-to-bs'}
             onClick={() => setMode('ad-to-bs')}
-            className={`min-h-[44px] rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
+            className={`segmented-control__item ${
               mode === 'ad-to-bs'
-                ? 'bg-card text-ink shadow-xs'
-                : 'text-slatewarm hover:text-ink'
+                ? 'segmented-control__item--active'
+                : ''
             }`}
           >
             {locale === 'ne' ? 'ई.सं.–वि.सं.' : 'AD to BS'}
@@ -249,18 +249,18 @@ export const QuickConverterPanel: React.FC<QuickConverterPanelProps> = ({
         <button
           type="button"
           onClick={resetToToday}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-hairline bg-paper px-3 py-2 text-xs sm:text-sm font-medium text-stone-700 hover:bg-sand whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 py-2 text-xs sm:text-sm font-medium text-[#514541] hover:bg-[#F8F3ED] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] shadow-xs"
         >
-          <CalendarCheck className="h-3.5 w-3.5 text-terracotta" aria-hidden="true" />
+          <CalendarCheck className="h-3.5 w-3.5 text-[#A52D25]" aria-hidden="true" />
           <span>{locale === 'ne' ? 'आज रीसेट गर्नुहोस्' : 'Reset Today'}</span>
         </button>
       </div>
 
       {/* Form inputs — 3-col grid */}
-      <div className={`mt-6 grid gap-2.5 ${mode === 'bs-to-ad' ? 'grid-cols-1 lg:grid-cols-12' : 'grid-cols-1 lg:grid-cols-12'}`}>
+      <div className={`mt-6 grid gap-2.5 grid-cols-1 lg:grid-cols-12`}>
         {/* Year */}
         <div className="col-span-1 lg:col-span-4">
-          <label htmlFor={`conv-${mode}-year`} className="block text-[11px] font-medium text-slatewarm mb-1.5">
+          <label htmlFor={`conv-${mode}-year`} className="block text-[11px] font-medium text-[#82756F] mb-1.5">
             {locale === 'ne'
               ? mode === 'bs-to-ad'
                 ? 'वि.सं. वर्ष'
@@ -274,7 +274,7 @@ export const QuickConverterPanel: React.FC<QuickConverterPanelProps> = ({
               id="conv-bs-year"
               value={bsYear}
               onChange={(e) => setBsYear(e.target.value)}
-              className="editorial-select w-full h-10 px-2.5 text-sm font-medium text-ink bg-card border border-hairline rounded-xl focus:outline-none focus:border-terracotta transition-colors"
+              className="editorial-select w-full h-10 px-2.5 text-sm font-medium text-[#241D1B] bg-[#FFFFFF] border border-[#E9DED7] rounded-xl focus:border-[#A52D25] focus:outline-none transition-colors shadow-xs"
             >
               {bsYearsList.map((y) => (
                 <option key={y} value={y}>
@@ -290,14 +290,14 @@ export const QuickConverterPanel: React.FC<QuickConverterPanelProps> = ({
               max={2034}
               value={adYear}
               onChange={(e) => setAdYear(e.target.value)}
-              className="w-full h-10 px-2.5 text-sm font-medium text-ink text-center bg-card border border-hairline rounded-xl focus:outline-none focus:border-terracotta transition-colors"
+              className="w-full h-10 px-2.5 text-sm font-medium text-[#241D1B] text-center bg-[#FFFFFF] border border-[#E9DED7] rounded-xl focus:border-[#A52D25] focus:outline-none transition-colors shadow-xs"
             />
           )}
         </div>
 
         {/* Month */}
         <div className="col-span-1 lg:col-span-5">
-          <label htmlFor={`conv-${mode}-month`} className="block text-[11px] font-medium text-slatewarm mb-1.5">
+          <label htmlFor={`conv-${mode}-month`} className="block text-[11px] font-medium text-[#82756F] mb-1.5">
             {locale === 'ne' ? 'महिना' : 'Month'}
           </label>
           {mode === 'bs-to-ad' ? (
@@ -305,7 +305,7 @@ export const QuickConverterPanel: React.FC<QuickConverterPanelProps> = ({
               id="conv-bs-month"
               value={bsMonth}
               onChange={(e) => setBsMonth(e.target.value)}
-              className="editorial-select w-full h-10 px-2.5 text-sm font-medium text-ink bg-card border border-hairline rounded-xl focus:outline-none focus:border-terracotta transition-colors"
+              className="editorial-select w-full h-10 px-2.5 text-sm font-medium text-[#241D1B] bg-[#FFFFFF] border border-[#E9DED7] rounded-xl focus:border-[#A52D25] focus:outline-none transition-colors shadow-xs"
             >
               {BS_MONTHS.map((m) => (
                 <option key={m.index} value={m.index}>
@@ -318,7 +318,7 @@ export const QuickConverterPanel: React.FC<QuickConverterPanelProps> = ({
               id="conv-ad-month"
               value={adMonth}
               onChange={(e) => setAdMonth(e.target.value)}
-              className="editorial-select w-full h-10 px-2.5 text-sm font-medium text-ink bg-card border border-hairline rounded-xl focus:outline-none focus:border-terracotta transition-colors"
+              className="editorial-select w-full h-10 px-2.5 text-sm font-medium text-[#241D1B] bg-[#FFFFFF] border border-[#E9DED7] rounded-xl focus:border-[#A52D25] focus:outline-none transition-colors shadow-xs"
             >
               {[
                 'January', 'February', 'March', 'April', 'May', 'June',
@@ -334,7 +334,7 @@ export const QuickConverterPanel: React.FC<QuickConverterPanelProps> = ({
 
         {/* Day */}
         <div className="col-span-1 lg:col-span-3">
-          <label htmlFor={`conv-${mode}-day`} className="block text-[11px] font-medium text-slatewarm mb-1.5">
+          <label htmlFor={`conv-${mode}-day`} className="block text-[11px] font-medium text-[#82756F] mb-1.5">
             {locale === 'ne' ? 'तिथि' : 'Day'}
           </label>
           <input
@@ -346,30 +346,30 @@ export const QuickConverterPanel: React.FC<QuickConverterPanelProps> = ({
             onChange={(e) =>
               mode === 'bs-to-ad' ? setBsDay(e.target.value) : setAdDay(e.target.value)
             }
-            className="w-full h-10 px-2.5 text-sm font-medium text-ink text-center bg-card border border-hairline rounded-xl focus:outline-none focus:border-terracotta transition-colors"
+            className="w-full h-10 px-2.5 text-sm font-medium text-[#241D1B] text-center bg-[#FFFFFF] border border-[#E9DED7] rounded-xl focus:border-[#A52D25] focus:outline-none transition-colors shadow-xs"
           />
         </div>
       </div>
 
       {/* Centered swap control */}
       <div className="relative flex items-center justify-center py-2">
-        <div className="w-full border-t border-hairline" />
+        <div className="w-full border-t border-[#E9DED7]" />
         <button
           type="button"
           onClick={() => setMode(mode === 'bs-to-ad' ? 'ad-to-bs' : 'bs-to-ad')}
-          className="absolute inline-flex items-center justify-center w-9 h-9 rounded-full bg-card border border-hairline text-ink hover:text-terracotta hover:border-terracotta-border shadow-xs transition-all active:rotate-180"
+          className="absolute inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#FFFFFF] border border-[#E9DED7] text-[#241D1B] hover:text-[#A52D25] hover:border-[#A52D25] shadow-xs transition-all active:rotate-180"
           aria-label="Swap conversion direction"
         >
-          <ArrowLeftRight className="w-4 h-4 text-terracotta" aria-hidden="true" />
+          <ArrowLeftRight className="w-4 h-4 text-[#A52D25]" aria-hidden="true" />
         </button>
       </div>
 
       {/* Output or validation error */}
-      <div className="mt-6 border-t border-hairline pt-5" aria-live="polite">
+      <div className="mt-6 border-t border-[#E9DED7] pt-5" aria-live="polite">
         {!activeResult.ok ? (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-lg border border-[#B91C1C]/30 bg-[#FEF2F2] px-4 py-3 text-sm text-[#991B1B]"
+            className="flex items-start gap-2.5 rounded-lg border border-[#A52D25]/30 bg-[#FDF2EF] px-4 py-3 text-sm text-[#84251F] shadow-xs"
           >
             <span className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true">
               <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -379,11 +379,11 @@ export const QuickConverterPanel: React.FC<QuickConverterPanelProps> = ({
             <span>{activeResult.error}</span>
           </div>
         ) : (
-          <div className="rounded-xl bg-paper border border-hairline p-4 sm:p-5">
+          <div className="rounded-xl bg-[#FFFFFF] border border-[#E9DED7] p-4 sm:p-5 shadow-xs">
             <div className="flex flex-col gap-4">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slatewarm">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#82756F]">
                     {mode === 'bs-to-ad'
                       ? 'GREGORIAN (AD) EQUIVALENT'
                       : 'BIKRAM SAMBAT (BS) EQUIVALENT'}
@@ -391,26 +391,26 @@ export const QuickConverterPanel: React.FC<QuickConverterPanelProps> = ({
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-slatewarm hover:text-ink bg-card border border-hairline rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[8px]`}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-[#82756F] hover:text-[#241D1B] bg-[#FFFFFF] border border-[#E9DED7] rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[8px]"
                   >
                     <Copy className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{copyStatus === 'copied' ? (locale === 'ne' ? 'कपी भयो!' : 'Copied!') : (locale === 'ne' ? 'कपी गर्नुहोस्' : 'Copy')}</span>
                   </button>
                 </div>
-                <p className="mt-1 font-serif font-bold text-2xl sm:text-[1.65rem] leading-[1.2] text-ink whitespace-normal break-words">
+                <p className="mt-1 font-display font-bold text-2xl sm:text-[1.65rem] leading-[1.2] text-[#241D1B] whitespace-normal break-words">
                   {primaryLabel}
                 </p>
-                <p className="mt-2 text-xs text-slatewarm font-devanagari">
+                <p className="mt-2 text-xs text-[#82756F] font-devanagari">
                   {secondaryLabel}
                 </p>
                 {relativeBadge && (
-                  <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-terracotta-soft px-3 py-1 text-[10px] font-bold text-terracotta">
+                  <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#FDF2EF] px-3 py-1 text-[10px] font-bold text-[#84251F]">
                     {relativeBadge}
                   </p>
                 )}
               </div>
 
-              <div className="mt-4 border-t border-hairline/80 pt-2 flex items-center justify-between text-[11px] text-slatewarm">
+              <div className="mt-4 border-t border-[#E9DED7]/80 pt-2 flex items-center justify-between text-[11px] text-[#82756F]">
                 <span id="conv-relative-badge">{relativeBadge || ''}</span>
                 {onNavigate && activeResult.bs && activeResult.bs.year >= 2082 && activeResult.bs.year <= 2085 && (
                   <a
@@ -419,7 +419,7 @@ export const QuickConverterPanel: React.FC<QuickConverterPanelProps> = ({
                       e.preventDefault();
                       onNavigate(`/calendar/${activeResult.bs!.year}/${activeResult.bs!.monthSlug}`);
                     }}
-                    className="font-semibold text-terracotta hover:underline"
+                    className="font-semibold text-[#A52D25] hover:underline hover:text-[#84251F] transition-colors"
                   >
                     {locale === 'ne' ? `${activeResult.bs!.monthNameEn} ${formatLocaleNumber(activeResult.bs!.year, locale)} वि.सं. हेर्नुहोस् →` : `View ${activeResult.bs!.monthNameEn} ${formatLocaleNumber(activeResult.bs!.year, locale)} →`}
                   </a>

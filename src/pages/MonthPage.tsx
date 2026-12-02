@@ -84,20 +84,20 @@ export const MonthPage: React.FC<MonthPageProps> = ({
         onClose={handleCloseToast}
       />
 
-      <nav aria-label="Breadcrumb" className="print-hidden text-xs text-stone-500">
-        <a href="/" onClick={(e) => handleLink(e, '/')} className="hover:text-[#9A3412] hover:underline">
+      <nav aria-label="Breadcrumb" className="print-hidden text-xs text-[#82756F]">
+        <a href="/" onClick={(e) => handleLink(e, '/')} className="hover:text-[#A52D25] hover:underline transition-colors">
           {t('routes.home')}
         </a>
         <span className="mx-2">/</span>
         <a
           href={`/calendar/${year}`}
           onClick={(e) => handleLink(e, `/calendar/${year}`)}
-          className="hover:text-[#9A3412] hover:underline"
+          className="hover:text-[#A52D25] hover:underline transition-colors"
         >
           {t('navigation.calendar')} {year}
         </a>
         <span className="mx-2">/</span>
-        <span className="text-stone-800">
+        <span className="text-[#241D1B]">
           {locale === 'ne'
             ? `${grid.monthMeta.ne} ${formatLocaleNumber(year, locale)} वि.सं.`
             : `${grid.monthMeta.en} ${formatLocaleNumber(year, locale)} BS`}
@@ -125,7 +125,7 @@ export const MonthPage: React.FC<MonthPageProps> = ({
         type="button"
         aria-label={`Print ${grid.monthMeta.en} ${year} BS calendar`}
         onClick={() => window.print()}
-        className="print-hidden inline-flex min-h-[44px] items-center gap-2 rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+        className="print-hidden inline-flex min-h-[44px] items-center gap-2 rounded-md border border-[#E9DED7] bg-[#FFFFFF] px-4 py-2 text-sm font-semibold text-[#241D1B] hover:bg-[#F8F3ED] hover:border-[#A52D25] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] shadow-xs"
       >
         <Printer className="h-4 w-4" aria-hidden="true" />
         {t('calendar.printCalendar')}

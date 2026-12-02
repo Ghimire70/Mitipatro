@@ -176,14 +176,14 @@ export default function App({
             <button
               type="button"
               onClick={() => navigate('/')}
-              className="rounded-md bg-[#A52D25] px-4 py-2 text-sm font-semibold text-white hover:bg-[#84251F]"
+              className="rounded-md bg-[#A52D25] px-4 py-2 text-sm font-semibold text-white hover:bg-[#84251F] shadow-sm active:scale-[0.985]"
             >
               Go to Current Month ({CURRENT_BS_YEAR} BS)
             </button>
             <button
               type="button"
               onClick={() => navigate('/date-converter')}
-              className="rounded-md border border-[#E9DED7] bg-[#FFFFFF] px-4 py-2 text-sm font-semibold text-[#241D1B] hover:bg-[#F8F3ED]"
+              className="rounded-md border border-[#E9DED7] bg-[#FFFFFF] px-4 py-2 text-sm font-semibold text-[#241D1B] hover:bg-[#F8F3ED] hover:border-[#A52D25] shadow-xs"
             >
               Open BS–AD Converter
             </button>

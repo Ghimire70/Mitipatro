@@ -11,6 +11,7 @@ import {
   getCanonicalHostRedirect,
   generateRobotsTxt,
   getAdSettings,
+  getAdSenseHeadTags,
   getGoogleSiteVerificationTag,
   getSiteUrl,
   isConverterToolsIndexingEnabled,
@@ -78,6 +79,7 @@ function injectRouteSeo(
     <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
     <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
     ${getGoogleSiteVerificationTag(pathname, googleSiteVerification)}
+    ${getAdSenseHeadTags(adsenseClientId)}
     ${jsonLdScripts}
   `;
 

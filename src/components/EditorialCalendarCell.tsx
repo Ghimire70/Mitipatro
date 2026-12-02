@@ -43,6 +43,19 @@ export const EditorialCalendarCell: React.FC<EditorialCalendarCellProps> = ({
 
   const isFestive = eventsOnDay.some((e) => !hasPublicHoliday);
 
+  const cellState =
+    isToday
+      ? 'calendar-cell--today'
+      : isSelected
+        ? 'calendar-cell--selected'
+        : hasPublicHoliday
+          ? 'calendar-cell--holiday'
+          : isFestive
+            ? 'calendar-cell--festival'
+            : isSaturday
+              ? 'calendar-cell--saturday'
+              : '';
+
   return (
     <button
       type="button"
@@ -58,28 +71,22 @@ export const EditorialCalendarCell: React.FC<EditorialCalendarCellProps> = ({
         ].filter(Boolean).join(', ')
       }
       onClick={() => onSelect(bsDay)}
-      className={`group relative flex flex-col justify-between p-2 sm:p-3 transition-all duration-200 sm:min-h-[140px] focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] ${
-        isToday
-          ? 'bg-[#FDF2EF] ring-1 ring-inset ring-[#C23A30]'
-          : isSelected
-            ? 'bg-[#F8E4E0] ring-1 ring-inset ring-[#A52D25]'
-            : isSaturday
-              ? 'bg-[#F8F3ED]/60 hover:bg-[#FDF2EF]'
-              : 'bg-[#FFFFFF] hover:bg-[#F8F3ED]'
+      className={`group relative flex flex-col justify-between p-2 sm:p-3 transition-all duration-200 sm:min-h-[152px] focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] calendar-cell-base ${cellState} ${
+        isToday ? 'pulse-today' : ''
       }`}
     >
       {/* Cell header: BS numeral + Devanagari numeral */}
       <div className="flex items-start justify-between gap-1 mb-1">
         <span
-          className={`font-mono text-lg font-bold leading-none tabular-nums sm:text-xl ${
-            isToday || isSaturday || hasPublicHoliday
+          className={`calendar-cell-number font-mono text-lg font-bold leading-none sm:text-xl ${
+            isToday || isSaturday || hasPublicHoliday || isSelected
               ? 'text-[#A52D25]'
               : 'text-[#241D1B]'
           }`}
         >
           {bsDay}
         </span>
-        <span className="text-[10px] font-bold leading-none text-[#82756F]/70 tabular-nums sm:text-xs">
+        <span className="calendar-cell-devanagari text-[10px] font-bold leading-none text-[#82756F]/70 tabular-nums sm:text-xs">
           {bsDayNe}
         </span>
       </div>
@@ -97,12 +104,12 @@ export const EditorialCalendarCell: React.FC<EditorialCalendarCellProps> = ({
         {eventsOnDay.map((eventName, idx) => (
           <span
             key={idx}
-            className={`font-medium ${
+            className={`calendar-event-label font-medium ${
               hasPublicHoliday
-                ? 'text-[#A52D25]'
+                ? 'calendar-event-label--holiday'
                 : isFestive
-                  ? 'text-[#7A4B0C]'
-                  : 'text-[#82756F]'
+                  ? 'calendar-event-label--festival'
+                  : 'calendar-event-label--muted'
             }`}
             title={eventName}
           >
@@ -110,14 +117,14 @@ export const EditorialCalendarCell: React.FC<EditorialCalendarCellProps> = ({
           </span>
         ))}
         {eventsOnDay.length === 0 && isSaturday && (
-          <span className="text-[#82756F]/60 italic">{t('calendar.weeklyRest')}</span>
+          <span className="calendar-event-label calendar-event-label--muted italic">{t('calendar.weeklyRest')}</span>
         )}
       </div>
 
       {/* Tithi info (panchanga) */}
       {elementInfo?.tithiName && (
         <span
-          className="mt-1 text-[9px] leading-tight text-[#82756F]/80"
+          className="calendar-cell-tithi mt-1"
           title={`${locale === 'ne' ? 'तिथि' : 'Tithi'}: ${elementInfo.tithiName} ${elementInfo.paksha ? `(${elementInfo.paksha})` : ''}`}
         >
           {elementInfo.tithiName}
@@ -127,7 +134,7 @@ export const EditorialCalendarCell: React.FC<EditorialCalendarCellProps> = ({
       {/* AD date at bottom right */}
       <div className="mt-auto flex w-full items-end justify-between pt-1">
         <span
-          className={`font-mono text-[10px] tabular-nums sm:text-[11px] ${
+          className={`calendar-ad-date ${
             showAdLabel ? 'text-[#82756F]/70' : 'text-[#82756F]/40'
           }`}
         >

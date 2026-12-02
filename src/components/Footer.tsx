@@ -29,8 +29,8 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer className="print-hidden mt-16 border-t border-[#E9DED7] bg-[#FFFFFF]/80 backdrop-blur-sm">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+    <footer className="print-hidden mt-16 glass-surface--subtle glass-edge-highlight border-t border-white/60 shadow-xs">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
             <a
@@ -148,7 +148,7 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
         </div>
 
-        <div className="mt-10 border-t border-[#E9DED7] pt-6 text-xs text-[#82756F] flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 border-t border-[#E9DED7] pt-8 text-xs text-[#82756F] flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p>© {formatLocaleNumber(copyrightYear, locale)} MitiPatro. {t('footer.copyright')}</p>
           <p>{t('footer.timezone')}</p>
         </div>

@@ -115,6 +115,20 @@ export function getAdSenseConfig(env: NodeJS.ProcessEnv = process.env): {
   };
 }
 
+export function getAdSenseHeadTags(adsenseClientId: string): string {
+  const clientId = adsenseClientId?.trim();
+  if (!clientId) return '';
+  const escaped = clientId
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+  return `
+    <meta name="google-adsense-account" content="${escaped}" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${escaped}" crossorigin="anonymous"></script>
+  `;
+}
+
 export function getGoogleSiteVerificationTag(pathname: string, value?: string): string {
   const token = value?.trim();
   if (pathname !== '/' || !token) return '';

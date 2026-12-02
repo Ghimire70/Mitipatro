@@ -12,8 +12,6 @@ export interface AskJyotishBoxProps {
   language?: string;
 }
 
-const MAX_QUESTION_LENGTH = 500;
-
 export const AskJyotishBox: React.FC<AskJyotishBoxProps> = ({
   birthDetails,
   chart,
@@ -43,13 +41,13 @@ export const AskJyotishBox: React.FC<AskJyotishBoxProps> = ({
   return (
     <section
       aria-labelledby="ask-jyotish-heading"
-      className="rounded-xl border border-stone-200 bg-white p-5 shadow-xs sm:p-6"
+      className="surface-raised"
     >
       <div className="flex items-center gap-2">
-        <MessageCircle className="h-5 w-5 text-[#9A3412]" aria-hidden="true" />
+        <MessageCircle className="h-5 w-5 text-[#A52D25]" aria-hidden="true" />
         <h2
           id="ask-jyotish-heading"
-          className="font-display text-xl font-semibold text-stone-900"
+          className="font-display text-xl font-semibold text-[#241D1B]"
         >
           {t('kundali.askJyotish')}
         </h2>
@@ -62,7 +60,7 @@ export const AskJyotishBox: React.FC<AskJyotishBoxProps> = ({
             type="button"
             onClick={() => setQuestion(starter)}
             disabled={asking}
-            className="rounded-full border border-stone-300 bg-[#FBF9F5] px-3 py-1.5 text-left text-xs font-medium text-stone-700 transition-colors hover:border-[#9A3412]/40 hover:text-[#7C2D12] disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-full border border-[#E9DED7] bg-[#F8F3ED] px-3 py-1.5 text-left text-xs font-medium text-[#514541] transition-all hover:border-[#A52D25]/40 hover:text-[#84251F] hover:bg-[#FDF2EF] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30]"
           >
             {starter}
           </button>
@@ -83,20 +81,20 @@ export const AskJyotishBox: React.FC<AskJyotishBoxProps> = ({
               submit();
             }
           }}
-          maxLength={MAX_QUESTION_LENGTH}
+          maxLength={500}
           rows={3}
           placeholder={t('jyotish.questionPlaceholder')}
-          className="w-full resize-y rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm leading-6 text-stone-900 placeholder:text-stone-400 focus:border-[#9A3412] focus:outline-none"
+          className="w-full resize-y rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 py-2.5 text-sm leading-6 text-[#241D1B] placeholder:text-[#82756F] focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30 shadow-xs"
         />
         <div className="mt-2 flex items-center justify-between gap-3">
-          <span className="text-xs tabular-nums text-stone-500">
-            {formatLocaleNumber(question.length, locale)}/{formatLocaleNumber(MAX_QUESTION_LENGTH, locale)}
+          <span className="text-xs tabular-nums text-[#82756F]">
+            {formatLocaleNumber(question.length, locale)}/{formatLocaleNumber(500, locale)}
           </span>
           <button
             type="button"
             onClick={submit}
             disabled={asking || !birthDetails || question.trim().length === 0}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-[#9A3412] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#7C2D12] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#A52D25] px-4 py-2 text-sm font-semibold text-white border border-[#A52D25] transition-all hover:bg-[#84251F] active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] shadow-sm"
           >
             {asking ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -111,7 +109,7 @@ export const AskJyotishBox: React.FC<AskJyotishBoxProps> = ({
       {askError && (
         <div
           role="alert"
-          className="mt-4 rounded-lg border border-[#B91C1C]/30 bg-[#FEF2F2] px-4 py-3 text-sm text-[#991B1B]"
+          className="mt-4 rounded-lg border border-[#A52D25]/30 bg-[#FDF2EF] px-4 py-3 text-sm text-[#84251F] shadow-xs"
         >
           {askError}
         </div>
@@ -122,16 +120,16 @@ export const AskJyotishBox: React.FC<AskJyotishBoxProps> = ({
           {history.map((item, index) => (
             <article
               key={`${index}-${item.question}`}
-              className="rounded-lg border border-stone-200 bg-[#FBF9F5] p-4"
+              className="rounded-lg border border-[#E9DED7] bg-[#F8F3ED] p-4 shadow-xs"
             >
-              <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#82756F]">
                 {locale === 'ne' ? 'प्रश्न' : 'Question'}
               </p>
-              <p className="mt-1 text-sm font-medium text-stone-900">{item.question}</p>
-              <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-[#9A3412]">
+              <p className="mt-1 text-sm font-medium text-[#241D1B]">{item.question}</p>
+              <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-[#A52D25]">
                 {t('jyotish.answerLabel')}
               </p>
-              <p className="mt-1 text-sm leading-7 text-stone-700">{item.answer.answer}</p>
+              <p className="mt-1 text-sm leading-7 text-[#514541]">{item.answer.answer}</p>
 
               {(item.answer.relevantHouses.length > 0 ||
                 item.answer.relevantDashas.length > 0) && (
@@ -139,7 +137,7 @@ export const AskJyotishBox: React.FC<AskJyotishBoxProps> = ({
                   {item.answer.relevantHouses.map((house) => (
                     <span
                       key={`house-${house}`}
-                      className="rounded-full border border-stone-200 bg-white px-2.5 py-1 text-xs font-medium text-stone-700"
+                      className="rounded-full border border-[#E9DED7] bg-[#FFFFFF] px-2.5 py-1 text-xs font-medium text-[#514541]"
                     >
                       {t('jyotish.house')} {formatLocaleNumber(house, locale)}
                     </span>
@@ -147,7 +145,7 @@ export const AskJyotishBox: React.FC<AskJyotishBoxProps> = ({
                   {item.answer.relevantDashas.map((graha) => (
                     <span
                       key={`graha-${graha}`}
-                      className="rounded-full border border-[#9A3412]/20 bg-[#FDF7F2] px-2.5 py-1 text-xs font-semibold text-[#7C2D12]"
+                      className="rounded-full border border-[#A52D25]/20 bg-[#FDF2EF] px-2.5 py-1 text-xs font-semibold text-[#84251F]"
                     >
                       {t('jyotish.graha')}: {graha}
                     </span>

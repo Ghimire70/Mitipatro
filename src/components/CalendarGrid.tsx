@@ -128,10 +128,10 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
   return (
     <section
       aria-label={`Print ${grid.monthMeta.en} ${bsYear} BS calendar`}
-      className={`print-month-page rounded-xl border border-[#E9DED7] bg-[#FFFFFF] shadow-raised`}
+      className={`surface-raised print-month-page`}
     >
       {/* Top Month Toolbar — glass surface */}
-      <div className="glass-surface border-b border-white/60 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 flex flex-col gap-4 sm:flex-row">
+      <div className="glass-surface--regular glass-edge-highlight border-b border-white/60 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 flex flex-col gap-4 sm:flex-row">
         <div>
           <div className="flex items-baseline gap-3">
             <h2 className="font-display text-2xl font-semibold text-[#241D1B]">
@@ -168,7 +168,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
                   const y = Number(e.target.value);
                   navigateTo(`/calendar/${y}/${grid.monthMeta.slug}`);
                 }}
-                className="h-11 rounded-xl border border-[#E9DED7] bg-[#FFFFFF] px-3 text-sm font-medium text-[#241D1B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] transition-colors"
+                className="h-11 rounded-xl border border-[#E9DED7] bg-[#FFFFFF] px-3 text-sm font-medium text-[#241D1B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] transition-colors shadow-xs"
               >
                 {PUBLISHED_BS_YEARS.map((y) => (
                   <option key={y} value={y}>
@@ -186,7 +186,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
                 onChange={(e) => {
                   navigateTo(`/calendar/${bsYear}/${e.target.value}`);
                 }}
-                className="h-11 rounded-xl border border-[#E9DED7] bg-[#FFFFFF] px-3 text-sm font-medium text-[#241D1B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] transition-colors"
+                className="h-11 rounded-xl border border-[#E9DED7] bg-[#FFFFFF] px-3 text-sm font-medium text-[#241D1B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] transition-colors shadow-xs"
               >
                 {BS_MONTHS.map((m) => (
                   <option key={m.slug} value={m.slug}>
@@ -204,7 +204,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
                 onClick={(e) =>
                   handleLink(e, `/calendar/${grid.prevMonth!.year}/${grid.prevMonth!.slug}`)}
                 aria-label={locale === 'ne' ? `अघिल्लो महिना: ${grid.prevMonth.nameEn} ${formatLocaleNumber(grid.prevMonth.year, locale)}` : `Previous month: ${grid.prevMonth.nameEn} ${formatLocaleNumber(grid.prevMonth.year, locale)}`}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E9DED7] bg-[#FFFFFF] text-[#241D1B] hover:bg-[#F8F3ED] hover:border-[#A52D25] hover:text-[#A52D25] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30]"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E9DED7] bg-[#FFFFFF] text-[#241D1B] hover:bg-[#F8F3ED] hover:border-[#A52D25] hover:text-[#A52D25] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] shadow-xs"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -223,7 +223,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
                 onClick={(e) =>
                   handleLink(e, `/calendar/${grid.nextMonth!.year}/${grid.nextMonth!.slug}`)}
                 aria-label={locale === 'ne' ? `अर्को महिना: ${grid.nextMonth.nameEn} ${formatLocaleNumber(grid.nextMonth.year, locale)}` : `Next month: ${grid.nextMonth.nameEn} ${formatLocaleNumber(grid.nextMonth.year, locale)}`}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E9DED7] bg-[#FFFFFF] text-[#241D1B] hover:bg-[#F8F3ED] hover:border-[#A52D25] hover:text-[#A52D25] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30]"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E9DED7] bg-[#FFFFFF] text-[#241D1B] hover:bg-[#F8F3ED] hover:border-[#A52D25] hover:text-[#A52D25] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] shadow-xs"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </a>
@@ -240,7 +240,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
           {/* Print button */}
           <button
             onClick={() => window.print()}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E9DED7] bg-[#FFFFFF] text-[#241D1B] hover:bg-[#F8F3ED] hover:border-[#A52D25] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E9DED7] bg-[#FFFFFF] text-[#241D1B] hover:bg-[#F8F3ED] hover:border-[#A52D25] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] shadow-xs"
             aria-label={t('calendar.printCalendar')}
           >
             <Printer className="h-4 w-4" aria-hidden="true" />
@@ -265,7 +265,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
               }`}
             >
               {locale === 'ne' ? (
-                <span className="block sm:inline">{wd.shortNe}</span>
+                <span className="block sm:inline font-devanagari">{wd.shortNe}</span>
               ) : (
                 <span className="block sm:inline">{wd.shortEn}</span>
               )}
@@ -279,7 +279,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
             <div
               key={`empty-start-${idx}`}
               aria-hidden="true"
-              className="min-h-[112px] sm:min-h-[128px]"
+              className="min-h-[120px] sm:min-h-[140px]"
             />
           ))}
 
@@ -317,7 +317,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
             <div
               key={`empty-end-${idx}`}
               aria-hidden="true"
-              className="min-h-[112px] sm:min-h-[128px]"
+              className="min-h-[120px] sm:min-h-[140px]"
             />
           ))}
         </div>
@@ -326,7 +326,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
       {/* Selected Day Detail Bar */}
       <div
         aria-live="polite"
-        className="print-hidden glass-surface border-t border-white/60 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 flex flex-col gap-4"
+        className="glass-surface--regular glass-edge-highlight border-t border-white/60 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 flex flex-col gap-4"
       >
         <div className="flex items-start gap-3">
           <CalendarIcon className="mt-0.5 h-5 w-5 shrink-0 text-[#A52D25]" aria-hidden="true" />
@@ -371,7 +371,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
             <a
               href="/rashifal"
               onClick={(e) => handleLink(e, '/rashifal')}
-              className="inline-flex items-center gap-1.5 font-semibold text-[#A52D25] hover:underline whitespace-nowrap self-start sm:self-auto sm:border-l sm:border-[#E9DED7] sm:pl-3"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#A52D25] hover:underline whitespace-nowrap self-start sm:self-auto sm:border-l sm:border-[#E9DED7] sm:pl-3 focus-visible:outline-none"
             >
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               राशिफल हेर्नुहोस्

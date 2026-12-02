@@ -11,8 +11,8 @@ interface EditorialHeroProps {
   nowMs?: number;
   onJumpToToday: () => void;
   onOpenHolidays: () => void;
-  monthSlug: string;
   onNavigate: (path: string) => void;
+  monthSlug: string;
   rashifalIndexingEnabled?: boolean;
 }
 
@@ -69,20 +69,20 @@ export const EditorialHero: React.FC<EditorialHeroProps> = ({
   const gregorianDate = `${refAdDate.monthShortEn} ${refAdDate.day}, ${refAdDate.year}`;
 
   return (
-    <header className="mb-8 border-b border-white/60 pb-8 glass-surface--strong">
-      <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between gap-4">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-6 w-full">
-          <div className="flex items-center gap-2 rounded-full border border-[#A52D25]/20 bg-[#FDF2EF]/60 px-3 py-1 text-[10px] font-bold tracking-wider text-[#A52D25] uppercase backdrop-blur-sm">
-            <span>{locale === 'ne' ? 'आजको मिति' : 'AAJA KO MITI'}</span>
-            <span className="mx-1 opacity-60">·</span>
-            <span className="text-[#84251F]">{locale === 'ne' ? 'एशिया/काठमाडौं (UTC+०५:४५)' : 'ASIA/KATHMANDU (UTC+05:45)'}</span>
+    <header className="mb-6 glass-surface--regular glass-edge-highlight border-b border-white/60 pb-10 shadow-ambient">
+      <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between gap-4">
+        <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-8 w-full">
+          <div className="flex items-center gap-2 rounded-full border border-[#A52D25]/20 bg-[#FDF2EF]/70 px-3 py-1.5 text-[10px] font-bold tracking-wider text-[#A52D25] uppercase backdrop-blur-sm shadow-xs">
+            <span className="font-devanagari">{locale === 'ne' ? 'आजको मिति' : 'AAJA KO MITI'}</span>
+            <span className="mx-1 opacity-50">·</span>
+            <span className="text-[#84251F] font-devanagari">{locale === 'ne' ? 'एशिया/काठमाडौं (UTC+०५:४५)' : 'ASIA/KATHMANDU (UTC+05:45)'}</span>
           </div>
           <h1 className="font-display font-bold text-3xl sm:text-4xl leading-[1.08] tracking-tight text-[#241D1B]">
             {locale === 'ne'
               ? `${monthMeta.ne} ${formatLocaleYear(bsYear, locale)} वि.सं. पात्रो`
               : `${monthMeta.en} ${formatLocaleYear(bsYear, locale)} Nepali Calendar`}
           </h1>
-          <p className="text-base sm:text-lg text-[#514541] font-normal leading-relaxed">
+          <p className="text-base sm:text-lg text-[#514541] font-normal leading-relaxed max-w-md">
             {locale === 'ne' ? 'आज हो' : 'Today is'}{' '}
             <span className="font-semibold text-[#A52D25] whitespace-nowrap shrink-0">
               {locale === 'ne'
@@ -102,14 +102,14 @@ export const EditorialHero: React.FC<EditorialHeroProps> = ({
           </p>
         </div>
 
-        <div className="flex flex-col gap-2 sm:flex-row items-center gap-2 shrink-0 lg:w-60 w-full md:w-auto">
+        <div className="flex flex-col gap-2 sm:flex-row items-center gap-2 shrink-0 lg:w-64 w-full md:w-auto">
           <button
             type="button"
             onClick={onJumpToToday}
-            className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-white rounded-xl shadow-sm transition-all active:scale-[0.99] whitespace-nowrap shrink-0 min-h-[48px] ${
+            className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold rounded-xl shadow-sm transition-all active:scale-[0.985] whitespace-nowrap shrink-0 min-h-[48px] focus-visible:outline-2 focus-visible:outline-offset-2 ${
               isCurrent
-                ? 'bg-[#241D1B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#241D1B]'
-                : 'bg-[#A52D25] hover:bg-[#84251F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30]'
+                ? 'bg-[#241D1B] text-white focus-visible:outline-[#241D1B]'
+                : 'bg-[#A52D25] text-white hover:bg-[#84251F] focus-visible:outline-[#C23A30]'
             }`}
           >
             <span>{locale === 'ne' ? 'आजमा जानुहोस्' : 'Jump to Today'}</span>
@@ -118,7 +118,7 @@ export const EditorialHero: React.FC<EditorialHeroProps> = ({
           <button
             type="button"
             onClick={onOpenHolidays}
-            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#241D1B] bg-[#FFFFFF] border border-[#E9DED7] rounded-xl hover:bg-[#F8F3ED] hover:border-[#A52D25] transition-colors whitespace-nowrap shrink-0 min-h-[48px]"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#241D1B] bg-[#FFFFFF] border border-[#E9DED7] rounded-xl hover:bg-[#F8F3ED] hover:border-[#A52D25] transition-colors whitespace-nowrap shrink-0 min-h-[48px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30]"
           >
             <Sparkles className="w-4 h-4 text-[#A52D25]" aria-hidden="true" />
             <span>{locale === 'ne' ? `${formatLocaleYear(bsYear, locale)} वि.सं. सार्वजनिक बिदा` : `${formatLocaleYear(bsYear, locale)} Public Holidays`}</span>
@@ -127,7 +127,7 @@ export const EditorialHero: React.FC<EditorialHeroProps> = ({
             <a
               href="/rashifal"
               onClick={(e) => handleLink(e, '/rashifal')}
-              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#A52D25] bg-[#FDF2EF] border border-[#A52D25]/30 rounded-xl hover:bg-[#F8E4E0] hover:border-[#A52D25] transition-colors whitespace-nowrap shrink-0 min-h-[48px]"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#A52D25] bg-[#FDF2EF]/80 border border-[#A52D25]/30 rounded-xl hover:bg-[#F8E4E0] hover:border-[#A52D25] transition-colors whitespace-nowrap shrink-0 min-h-[48px] focus-visible:outline-none"
             >
               <Sparkles className="w-4 h-4 text-[#A52D25]" aria-hidden="true" />
               <span>दैनिक राशिफल</span>
@@ -136,13 +136,13 @@ export const EditorialHero: React.FC<EditorialHeroProps> = ({
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#82756F]">
-        <svg className="w-4 h-4 text-[#82756F]/80 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+      <div className="mt-6 flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[#82756F]">
+        <svg className="w-4 h-4 text-[#82756F]/70 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="9" />
           <polyline points="12 7 12 12 15 14" />
         </svg>
         <span>{locale === 'ne' ? 'ग्रेगोरियन:' : 'Gregorian:'} <strong className="font-medium text-[#241D1B] whitespace-nowrap shrink-0">{gregorianDate}</strong></span>
-        <span aria-hidden="true">·</span>
+        <span aria-hidden="true" className="mx-1 opacity-40">·</span>
         <span>{locale === 'ne' ? 'नेपाल समय:' : 'Nepal Time:'} <strong id="npt-clock" className="font-mono font-medium text-[#A52D25] tabular-nums whitespace-nowrap shrink-0">{nepalTime}</strong></span>
       </div>
     </header>

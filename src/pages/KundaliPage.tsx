@@ -151,34 +151,34 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-      <section aria-labelledby="kundali-heading" className="border-b border-stone-200 pb-8">
+      <section aria-labelledby="kundali-heading" className="border-b border-[#E9DED7] pb-8">
         <div className="flex items-center gap-2">
-          <Sparkles className="h-5 w-5 text-[#9A3412]" aria-hidden="true" />
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#9A3412]">
+          <Sparkles className="h-5 w-5 text-[#A52D25]" aria-hidden="true" />
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#A52D25]">
             Lahiri Sidereal Chart
           </p>
         </div>
         <h1
           id="kundali-heading"
-          className="mt-2 font-display text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl"
+          className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#241D1B] sm:text-4xl"
         >
           {t('kundali.title')}
         </h1>
-        <p className="mt-2 max-w-3xl text-sm leading-6 text-stone-600">
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-[#514541]">
           {t('kundali.subtitle')}
         </p>
       </section>
 
-      <section className="mt-8 rounded-xl border border-stone-200 bg-white p-5 shadow-xs sm:p-6">
-        <h2 className="font-display text-xl font-semibold text-stone-900">{t('kundali.birthDetails')}</h2>
+      <section className="mt-8 surface-raised">
+        <h2 className="font-display text-xl font-semibold text-[#241D1B]">{t('kundali.birthDetails')}</h2>
         <div className="mt-4 flex items-center gap-3">
           <button
             type="button"
             onClick={() => setUseBs(false)}
-            className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+            className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
               useBs
-                ? 'border-stone-200 bg-stone-100 text-stone-600'
-                : 'border-[#9A3412] bg-[#9A3412]/10 text-[#9A3412]'
+                ? 'border-[#E9DED7] bg-[#F8F3ED] text-[#514541]'
+                : 'border-[#A52D25]/30 bg-[#FDF2EF]/50 text-[#84251F]'
             }`}
           >
             <Sun className="h-4 w-4 mr-1.5" aria-hidden="true" /> AD
@@ -186,15 +186,15 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
           <button
             type="button"
             onClick={() => setUseBs(true)}
-            className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+            className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
               useBs
-                ? 'border-[#9A3412] bg-[#9A3412]/10 text-[#9A3412]'
-                : 'border-stone-200 bg-stone-100 text-stone-600'
+                ? 'border-[#A52D25]/30 bg-[#FDF2EF]/50 text-[#84251F]'
+                : 'border-[#E9DED7] bg-[#F8F3ED] text-[#514541]'
             }`}
           >
             <Moon className="h-4 w-4 mr-1.5" aria-hidden="true" /> BS
           </button>
-          <span className="text-xs text-stone-400 ml-auto">
+          <span className="text-xs text-[#82756F] ml-auto">
             {useBs ? 'विक्रम संवत्' : 'Gregorian (AD)'}
           </span>
         </div>
@@ -202,7 +202,7 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
           {useBs ? (
             <>
               <div>
-                <label htmlFor="kundali-bs-year" className="block text-xs font-medium text-stone-600">
+                <label htmlFor="kundali-bs-year" className="block text-xs font-medium text-[#82756F]">
                   {t('kundali.bsYear')}
                 </label>
                 <input
@@ -210,11 +210,11 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
                   type="text"
                   value={bsYear}
                   onChange={(event) => setBsYear(event.target.value.replace(/\D/g, ''))}
-                  className="mt-1.5 h-11 w-full rounded-md border border-stone-300 bg-white px-3 text-sm text-stone-900 focus:border-[#9A3412] focus:outline-none"
+                  className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 text-sm text-[#241D1B] focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30 shadow-xs"
                 />
               </div>
               <div>
-                <label htmlFor="kundali-bs-month" className="block text-xs font-medium text-stone-600">
+                <label htmlFor="kundali-bs-month" className="block text-xs font-medium text-[#82756F]">
                   {t('kundali.bsMonth')}
                 </label>
                 <input
@@ -222,11 +222,11 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
                   type="text"
                   value={bsMonth}
                   onChange={(event) => setBsMonth(event.target.value.replace(/\D/g, ''))}
-                  className="mt-1.5 h-11 w-full rounded-md border border-stone-300 bg-white px-3 text-sm text-stone-900 focus:border-[#9A3412] focus:outline-none"
+                  className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 text-sm text-[#241D1B] focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30 shadow-xs"
                 />
               </div>
               <div>
-                <label htmlFor="kundali-bs-day" className="block text-xs font-medium text-stone-600">
+                <label htmlFor="kundali-bs-day" className="block text-xs font-medium text-[#82756F]">
                   {t('kundali.bsDay')}
                 </label>
                 <input
@@ -234,13 +234,13 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
                   type="text"
                   value={bsDay}
                   onChange={(event) => setBsDay(event.target.value.replace(/\D/g, ''))}
-                  className="mt-1.5 h-11 w-full rounded-md border border-stone-300 bg-white px-3 text-sm text-stone-900 focus:border-[#9A3412] focus:outline-none"
+                  className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 text-sm text-[#241D1B] focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30 shadow-xs"
                 />
               </div>
             </>
           ) : (
             <div>
-              <label htmlFor="kundali-date" className="block text-xs font-medium text-stone-600">
+              <label htmlFor="kundali-date" className="block text-xs font-medium text-[#82756F]">
                 <Calendar className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />
                 {t('kundali.birthDate')} (AD)
               </label>
@@ -249,12 +249,12 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
                 type="date"
                 value={adDate}
                 onChange={(event) => setAdDate(event.target.value)}
-                className="mt-1.5 h-11 w-full rounded-md border border-stone-300 bg-white px-3 text-sm text-stone-900 focus:border-[#9A3412] focus:outline-none"
+                className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 text-sm text-[#241D1B] focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30 shadow-xs"
               />
             </div>
           )}
           <div>
-            <label htmlFor="kundali-time" className="block text-xs font-medium text-stone-600">
+            <label htmlFor="kundali-time" className="block text-xs font-medium text-[#82756F]">
               <Clock className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />
               {t('kundali.birthTime')}
             </label>
@@ -263,11 +263,11 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
               type="time"
               value={birthTime}
               onChange={(event) => setBirthTime(event.target.value)}
-              className="mt-1.5 h-11 w-full rounded-md border border-stone-300 bg-white px-3 text-sm text-stone-900 focus:border-[#9A3412] focus:outline-none"
+              className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 text-sm text-[#241D1B] focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30 shadow-xs"
             />
           </div>
           <div className="sm:col-span-2 lg:col-span-1">
-            <label htmlFor="kundali-location" className="block text-xs font-medium text-stone-600">
+            <label htmlFor="kundali-location" className="block text-xs font-medium text-[#82756F]">
               <MapPin className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />
               {t('kundali.birthPlace')}
             </label>
@@ -275,7 +275,7 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
               id="kundali-location"
               value={locationName}
               onChange={(event) => setLocationName(event.target.value)}
-              className="mt-1.5 h-11 w-full rounded-md border border-stone-300 bg-white px-3 text-sm text-stone-900 focus:border-[#9A3412] focus:outline-none"
+              className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 text-sm text-[#241D1B] focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30 shadow-xs"
             >
               {ALL_LOCATIONS.map((item) => (
                 <option key={item.name} value={item.name}>{item.name}</option>
@@ -284,7 +284,7 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
           </div>
         </div>
         {error && (
-          <div role="alert" className="mt-4 flex items-start gap-2 rounded-lg border border-[#B91C1C]/30 bg-[#FEF2F2] px-4 py-3 text-sm text-[#991B1B]">
+          <div role="alert" className="mt-4 flex items-start gap-2 rounded-lg border border-[#A52D25]/30 bg-[#FDF2EF] px-4 py-3 text-sm text-[#84251F] shadow-xs">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{error}</span>
           </div>
@@ -293,10 +293,10 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
           type="button"
           onClick={calculateChart}
           disabled={isCalculating}
-          className={`mt-5 inline-flex min-h-[44px] items-center justify-center rounded-md px-4 py-2 text-sm font-semibold transition-colors ${
+          className={`mt-5 inline-flex min-h-[46px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-all ${
             isCalculating
-              ? 'border-stone-200 bg-stone-100 text-stone-400 disabled:cursor-not-allowed disabled:opacity-60'
-              : 'bg-[#9A3412] text-white hover:bg-[#7C2D12]'
+              ? 'border-[#E9DED7] bg-[#F8F3ED] text-[#82756F] disabled:cursor-not-allowed disabled:opacity-60'
+              : 'bg-[#A52D25] text-white border border-[#A52D25] hover:bg-[#84251F] active:scale-[0.985] shadow-sm'
           }`}
         >
           {isCalculating ? (
@@ -315,30 +315,30 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
 
       {chart && context && (
         <div className="mt-8 space-y-8">
-          <section className="rounded-xl border border-stone-200 bg-white p-5 shadow-xs sm:p-6">
-            <h2 className="font-display text-xl font-semibold text-stone-900">{t('kundali.chartSummary')}</h2>
+          <section className="surface-raised">
+            <h2 className="font-display text-xl font-semibold text-[#241D1B]">{t('kundali.chartSummary')}</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-lg border border-stone-200 bg-[#FBF9F5] p-4">
-                <p className="text-xs text-stone-500">{t('kundali.lagna')}</p>
-                <p className="mt-1 font-display text-lg font-semibold text-stone-900">
+              <div className="rounded-lg border border-[#E9DED7] bg-[#F8F3ED] p-4 shadow-xs">
+                <p className="text-xs text-[#82756F]">{t('kundali.lagna')}</p>
+                <p className="mt-1 font-display text-lg font-semibold text-[#241D1B]">
                   {chart.result.houses.lagnaRashiName} · {(locale === 'ne' ? RASHI_NAMES_NE : RASHI_NAMES)[chart.result.houses.lagnaRashiIndex]}
                 </p>
               </div>
-              <div className="rounded-lg border border-stone-200 bg-[#FBF9F5] p-4">
-                <p className="text-xs text-stone-500">{t('kundali.ayanamsha')}</p>
-                <p className="mt-1 font-display text-lg font-semibold text-stone-900">
+              <div className="rounded-lg border border-[#E9DED7] bg-[#F8F3ED] p-4 shadow-xs">
+                <p className="text-xs text-[#82756F]">{t('kundali.ayanamsha')}</p>
+                <p className="mt-1 font-display text-lg font-semibold text-[#241D1B]">
                   Lahiri {formatAngle(chart.result.ayanamshaDegrees)}
                 </p>
               </div>
-              <div className="rounded-lg border border-stone-200 bg-[#FBF9F5] p-4">
-                <p className="text-xs text-stone-500">{t('kundali.mahadasha')}</p>
-                <p className="mt-1 font-display text-lg font-semibold text-stone-900">
+              <div className="rounded-lg border border-[#E9DED7] bg-[#F8F3ED] p-4 shadow-xs">
+                <p className="text-xs text-[#82756F]">{t('kundali.mahadasha')}</p>
+                <p className="mt-1 font-display text-lg font-semibold text-[#241D1B]">
                   {chart.result.currentMahadasha?.graha ?? t('dasha.unavailable')}
                 </p>
               </div>
-              <div className="rounded-lg border border-stone-200 bg-[#FBF9F5] p-4">
-                <p className="text-xs text-stone-500">{t('kundali.antardasha')}</p>
-                <p className="mt-1 font-display text-lg font-semibold text-stone-900">
+              <div className="rounded-lg border border-[#E9DED7] bg-[#F8F3ED] p-4 shadow-xs">
+                <p className="text-xs text-[#82756F]">{t('kundali.antardasha')}</p>
+                <p className="mt-1 font-display text-lg font-semibold text-[#241D1B]">
                   {chart.result.currentAntardasha?.graha ?? t('dasha.unavailable')}
                 </p>
               </div>

@@ -190,20 +190,20 @@ export const MultiDashaTabs: React.FC<MultiDashaTabsProps> = ({
   return (
     <section
       aria-labelledby="multi-dasha-tabs-heading"
-      className="rounded-xl border border-stone-200 bg-white p-5 shadow-xs sm:p-6"
+      className="surface-raised"
     >
-      <div className="flex flex-col gap-4 border-b border-stone-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-[#E9DED7] pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <Globe className="h-5 w-5 text-[#9A3412]" aria-hidden="true" />
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#9A3412]">
+            <Globe className="h-5 w-5 text-[#A52D25]" aria-hidden="true" />
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#A52D25]">
               {t('multiDasha.title')}
             </p>
           </div>
-          <h2 id="multi-dasha-tabs-heading" className="mt-1 font-display text-xl font-semibold tracking-tight text-stone-900">
+          <h2 id="multi-dasha-tabs-heading" className="mt-1 font-display text-xl font-semibold tracking-tight text-[#241D1B]">
             {t('multiDasha.title')}
           </h2>
-          <p className="mt-1 text-sm text-stone-600">{t('multiDasha.subtitle')}</p>
+          <p className="mt-1 text-sm text-[#514541]">{t('multiDasha.subtitle')}</p>
         </div>
       </div>
       <div className="mt-4 flex gap-1">
@@ -213,10 +213,10 @@ export const MultiDashaTabs: React.FC<MultiDashaTabsProps> = ({
             type="button"
             onClick={() => setActiveSystem(tab.id)}
             disabled={!tab.implemented}
-            className={`inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium transition-colors ${
+            className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-all ${
               activeSystem === tab.id
-                ? 'border-[#9A3412] bg-[#9A3412]/10 text-[#9A3412]'
-                : 'border-stone-200 bg-white text-stone-600 hover:border-stone-300'
+                ? 'border-[#A52D25] bg-[#FDF2EF] text-[#84251F] shadow-xs'
+                : 'border-[#E9DED7] bg-[#FFFFFF] text-[#514541] hover:border-[#A52D25] hover:bg-[#F8F3ED]'
             } ${!tab.implemented ? 'opacity-50 cursor-not-allowed' : ''}`}
             title={!tab.implemented ? t('multiDasha.notImplemented') : undefined}
           >
@@ -225,8 +225,8 @@ export const MultiDashaTabs: React.FC<MultiDashaTabsProps> = ({
         ))}
       </div>
       {!dashaSystemTabs.find((t) => t.id === activeSystem)?.implemented && (
-        <div className="mt-6 flex items-center gap-3 rounded-lg border border-stone-200 bg-[#FBF9F5] px-4 py-3 text-sm text-stone-600">
-          <Sparkles className="h-4 w-4 text-[#9A3412]" aria-hidden="true" />
+        <div className="mt-6 flex items-center gap-3 rounded-lg border border-[#E9DED7] bg-[#F8F3ED] px-4 py-3 text-sm text-[#514541] shadow-xs">
+          <Sparkles className="h-4 w-4 text-[#A52D25]" aria-hidden="true" />
           <span>{t('multiDasha.notImplemented')}</span>
         </div>
       )}
@@ -255,37 +255,37 @@ export const MultiDashaTabs: React.FC<MultiDashaTabsProps> = ({
               isActive={!!currentPratyantardasha}
             />
           </div>
-          <div className="rounded-lg border border-stone-200 bg-[#FBF9F5] p-4">
+          <div className="rounded-lg border border-[#E9DED7] bg-[#F8F3ED] p-4 shadow-xs">
             <div className="flex items-center gap-3 mb-3">
-              <label className="text-xs font-medium text-stone-600 cursor-pointer select-none">
+              <label className="text-xs font-medium text-[#514541] cursor-pointer select-none">
                 {t('multiDasha.toggleView')}
               </label>
               <button
                 type="button"
                 onClick={() => setShowShloka((prev) => !prev)}
-                className={`inline-flex items-center justify-center rounded-md border px-2 py-1 text-xs font-medium transition-colors ${
+                className={`inline-flex items-center justify-center rounded-md border px-2 py-1 text-xs font-medium transition-all ${
                   showShloka
-                    ? 'border-[#9A3412] bg-[#9A3412] text-white'
-                    : 'border-stone-200 bg-white text-stone-600 hover:border-stone-300'
+                    ? 'border-[#A52D25] bg-[#A52D25] text-white'
+                    : 'border-[#E9DED7] bg-[#FFFFFF] text-[#514541] hover:border-[#A52D25]'
                 }`}
               >
                 {showShloka ? t('multiDasha.plainSummary') : t('multiDasha.shloka')}
               </button>
             </div>
-            <div className="text-sm leading-6 text-stone-700">
+            <div className="text-sm leading-6 text-[#514541]">
               {showShloka ? (
                 <>
-                  <p className="font-medium text-stone-900">{currentMahadasha ? grahaLabel(currentMahadasha.graha) : t('common.notAvailable')}</p>
-                  <p className="mt-1 italic text-stone-600">
+                  <p className="font-medium text-[#241D1B]">{currentMahadasha ? grahaLabel(currentMahadasha.graha) : t('common.notAvailable')}</p>
+                  <p className="mt-1 italic text-[#82756F]">
                     {SHLOKA_TEXT[currentMahadasha?.graha as GrahaId]?.[language] ?? t('multiDasha.notAvailable')}
                   </p>
                 </>
               ) : (
                 <>
-                  <p className="font-medium text-stone-900">
+                  <p className="font-medium text-[#241D1B]">
                     {currentMahadasha ? `${grahaLabel(currentMahadasha.graha)} Mahadasha` : t('multiDasha.notAvailable')}
                   </p>
-                  <p className="mt-1 text-stone-600">
+                  <p className="mt-1 text-[#514541]">
                     {currentMahadasha && currentAntardasha ? (
                       <>
                         {grahaLabel(currentMahadasha.graha)} Mahadasha with {grahaLabel(currentAntardasha.graha)} Antardasha is active.{' '}
@@ -317,10 +317,10 @@ export const MultiDashaTabs: React.FC<MultiDashaTabsProps> = ({
               type="button"
               onClick={handleAskAI}
               disabled={askLoading || !birthDetails}
-              className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold transition-all ${
                 askLoading || !birthDetails
-                  ? 'border-stone-200 bg-stone-100 text-stone-400 disabled:cursor-not-allowed disabled:opacity-60'
-                  : 'border-[#9A3412] bg-[#9A3412] text-white hover:bg-[#7C2D12]'
+                  ? 'border-[#E9DED7] bg-[#F8F3ED] text-[#82756F] disabled:cursor-not-allowed disabled:opacity-60'
+                  : 'border-[#A52D25] bg-[#A52D25] text-white hover:bg-[#84251F] active:scale-[0.985] shadow-sm'
               }`}
             >
               {askLoading ? (
@@ -330,10 +330,10 @@ export const MultiDashaTabs: React.FC<MultiDashaTabsProps> = ({
               )}
               <span>{askLoading ? t('loadingStates.asking') : t('multiDasha.askAI')}</span>
             </button>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-[#82756F]">
               {t('multiDasha.active')}:
               {activePeriods.map((p, i) => (
-                <span key={i} className="ml-1 font-medium text-stone-700">
+                <span key={i} className="ml-1 font-medium text-[#514541]">
                   {p.label}: {p.value}{i < activePeriods.length - 1 ? ', ' : ''}
                 </span>
               ))}
@@ -375,43 +375,43 @@ function DashaPeriodCard({
 
   return (
     <article
-      className={`rounded-lg border p-4 transition-colors ${
+      className={`rounded-lg border p-4 transition-all ${
         isActive
-          ? 'border-[#9A3412]/30 bg-[#FDF7F2]'
-          : 'border-stone-100 bg-stone-50'
-      }`}
+          ? 'border-[#A52D25]/30 bg-[#FDF2EF]'
+          : 'border-[#E9DED7]/50 bg-[#F8F3ED]/50'
+      } shadow-xs`}
     >
       <div className="flex items-center justify-between mb-2">
-        <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">
+        <p className="text-xs font-semibold uppercase tracking-wide text-[#82756F]">
           {title}
         </p>
         {isActive && (
-          <span className="inline-flex items-center gap-1 rounded-full border border-[#9A3412]/30 bg-[#9A3412]/10 px-2 py-0.5 text-[10px] font-semibold text-[#7C2D12]">
+          <span className="inline-flex items-center gap-1 rounded-full border border-[#A52D25]/30 bg-[#FDF2EF] px-2 py-0.5 text-[10px] font-semibold text-[#84251F]">
             {t('multiDasha.active')}
           </span>
         )}
       </div>
       {period ? (
         <div className="space-y-1">
-          <p className="font-display text-lg font-semibold text-stone-900">{label}</p>
-          <p className="text-xs text-stone-500">
+          <p className="font-display text-lg font-semibold text-[#241D1B]">{label}</p>
+          <p className="text-xs text-[#82756F]">
             {t('multiDasha.startDate')}:
-            <span className="font-mono text-stone-700">{formatIsoDate(period.startDateAd, language)}</span>
+            <span className="font-mono text-[#514541]">{formatIsoDate(period.startDateAd, language)}</span>
           </p>
-          <p className="text-xs text-stone-500">
+          <p className="text-xs text-[#82756F]">
             {t('multiDasha.endDate')}:
-            <span className="font-mono text-stone-700">{formatIsoDate(period.endDateAd, language)}</span>
+            <span className="font-mono text-[#514541]">{formatIsoDate(period.endDateAd, language)}</span>
           </p>
-          <p className="text-xs text-stone-500">
+          <p className="text-xs text-[#82756F]">
             {t('multiDasha.bsDate')}:
-            <span className="font-mono text-stone-700">{period.startDateBs ? formatIsoDate(period.startDateBs, language) : t('common.notAvailable')}</span>
+            <span className="font-mono text-[#514541]">{period.startDateBs ? formatIsoDate(period.startDateBs, language) : t('common.notAvailable')}</span>
             {' - '}
-            <span className="font-mono text-stone-700">{period.endDateBs ? formatIsoDate(period.endDateBs, language) : t('common.notAvailable')}</span>
+            <span className="font-mono text-[#514541]">{period.endDateBs ? formatIsoDate(period.endDateBs, language) : t('common.notAvailable')}</span>
           </p>
-          <p className="text-xs text-stone-500">{formatDuration(period.durationYears, language)}</p>
+          <p className="text-xs text-[#82756F]">{formatDuration(period.durationYears, language)}</p>
         </div>
       ) : (
-        <p className="text-sm text-stone-400">{t('multiDasha.notAvailable')}</p>
+        <p className="text-sm text-[#82756F]/60">{t('multiDasha.notAvailable')}</p>
       )}
     </article>
   );

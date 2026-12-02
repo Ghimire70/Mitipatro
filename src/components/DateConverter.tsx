@@ -109,23 +109,23 @@ export const DateConverter: React.FC<DateConverterProps> = ({
   const activeResult = mode === 'bs-to-ad' ? bsResult : adResult;
 
   return (
-    <div className="rounded-2xl border border-[#E9DED7] bg-[#FFFFFF] shadow-raised p-5 sm:p-6">
-      <div className="flex flex-col gap-3 border-b border-[#E9DED7] pb-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="surface-raised p-5 sm:p-6">
+      <div className="glass-surface--regular glass-edge-highlight flex flex-col gap-3 border-b border-white/60 pb-4 sm:flex-row sm:items-center sm:justify-between">
         {/* Mode Segmented Tabs */}
         <div
           role="tablist"
           aria-label="Conversion direction"
-          className="inline-flex rounded-xl border border-[#E9DED7]/40 bg-[#F8F3ED] p-1.5"
+          className="segmented-control"
         >
           <button
             type="button"
             role="tab"
             aria-selected={mode === 'bs-to-ad'}
             onClick={() => handleModeSwitch('bs-to-ad')}
-            className={`min-h-[40px] rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] ${
+            className={`segmented-control__item ${
               mode === 'bs-to-ad'
-                ? 'bg-[#FFFFFF] text-[#241D1B] shadow-xs border border-[#E9DED7]'
-                : 'text-[#82756F] hover:text-[#A52D25] hover:bg-[#FFFFFF]/40'
+                ? 'segmented-control__item--active'
+                : ''
             }`}
           >
             {locale === 'ne' ? 'वि.सं.–ई.सं.' : 'BS to AD'}
@@ -135,10 +135,10 @@ export const DateConverter: React.FC<DateConverterProps> = ({
             role="tab"
             aria-selected={mode === 'ad-to-bs'}
             onClick={() => handleModeSwitch('ad-to-bs')}
-            className={`min-h-[40px] rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] ${
+            className={`segmented-control__item ${
               mode === 'ad-to-bs'
-                ? 'bg-[#FFFFFF] text-[#241D1B] shadow-xs border border-[#E9DED7]'
-                : 'text-[#82756F] hover:text-[#A52D25] hover:bg-[#FFFFFF]/40'
+                ? 'segmented-control__item--active'
+                : ''
             }`}
           >
             {locale === 'ne' ? 'ई.सं.–वि.सं.' : 'AD to BS'}
@@ -148,7 +148,7 @@ export const DateConverter: React.FC<DateConverterProps> = ({
         <button
           type="button"
           onClick={resetToToday}
-          className="inline-flex min-h-[40px] items-center gap-1.5 self-start rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#514541] hover:bg-[#F8F3ED] hover:text-[#A52D25] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] sm:self-auto"
+          className="inline-flex min-h-[44px] items-center gap-1.5 self-start rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#514541] hover:bg-[#F8F3ED] hover:text-[#A52D25] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] sm:self-auto shadow-xs"
         >
           <CalendarCheck className="h-3.5 w-3.5 text-[#A52D25]" aria-hidden="true" />
           <span>{locale === 'ne' ? 'आज (नेपाल समय)' : compact ? 'Today (NPT)' : 'Today (Nepal Time)'}</span>
@@ -166,7 +166,7 @@ export const DateConverter: React.FC<DateConverterProps> = ({
               id="conv-bs-year"
               value={bsYear}
               onChange={(e) => setBsYear(e.target.value)}
-              className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 font-mono text-sm text-[#241D1B] focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30"
+              className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 font-mono text-sm text-[#241D1B] focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30 shadow-xs"
             >
               {bsYearsList.map((y) => (
                 <option key={y} value={y}>
@@ -184,7 +184,7 @@ export const DateConverter: React.FC<DateConverterProps> = ({
               id="conv-bs-month"
               value={bsMonth}
               onChange={(e) => setBsMonth(e.target.value)}
-              className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 text-sm text-[#241D1B] focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30"
+              className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 text-sm text-[#241D1B] focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30 shadow-xs"
             >
               {BS_MONTHS.map((m) => (
                 <option key={m.index} value={m.index}>
@@ -205,7 +205,7 @@ export const DateConverter: React.FC<DateConverterProps> = ({
               max={32}
               value={bsDay}
               onChange={(e) => setBsDay(e.target.value)}
-              className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 font-mono text-sm text-[#241D1B] tabular-nums focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30"
+              className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 font-mono text-sm text-[#241D1B] tabular-nums focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30 shadow-xs"
             />
           </div>
         </div>
@@ -222,7 +222,7 @@ export const DateConverter: React.FC<DateConverterProps> = ({
               max={2034}
               value={adYear}
               onChange={(e) => setAdYear(e.target.value)}
-              className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 font-mono text-sm text-[#241D1B] tabular-nums focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30"
+              className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 font-mono text-sm text-[#241D1B] tabular-nums focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30 shadow-xs"
             />
           </div>
 
@@ -234,7 +234,7 @@ export const DateConverter: React.FC<DateConverterProps> = ({
               id="conv-ad-month"
               value={adMonth}
               onChange={(e) => setAdMonth(e.target.value)}
-              className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 text-sm text-[#241D1B] focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30"
+              className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 text-sm text-[#241D1B] focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30 shadow-xs"
             >
               {[
                 'January', 'February', 'March', 'April', 'May', 'June',
@@ -258,7 +258,7 @@ export const DateConverter: React.FC<DateConverterProps> = ({
               max={31}
               value={adDay}
               onChange={(e) => setAdDay(e.target.value)}
-              className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 font-mono text-sm text-[#241D1B] tabular-nums focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30"
+              className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 font-mono text-sm text-[#241D1B] tabular-nums focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30 shadow-xs"
             />
           </div>
         </div>
@@ -269,13 +269,13 @@ export const DateConverter: React.FC<DateConverterProps> = ({
         {!activeResult.ok ? (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-lg border border-[#A52D25]/30 bg-[#FDF2EF] px-4 py-3 text-sm text-[#84251F]"
+            className="flex items-start gap-2.5 rounded-lg border border-[#A52D25]/30 bg-[#FDF2EF] px-4 py-3 text-sm text-[#84251F] shadow-xs"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{activeResult.error}</span>
           </div>
         ) : (
-          <div className="rounded-2xl bg-[#FDF2EF] p-5 sm:p-6 border border-[#A52D25]/20">
+          <div className="rounded-xl bg-[#FDF2EF] p-5 sm:p-6 border border-[#A52D25]/20 shadow-xs">
             <div className={`flex flex-col gap-4 ${compact ? '' : 'sm:flex-row sm:items-center sm:justify-between'}`}>
               <div>
                 <p className="text-xs font-medium tracking-wide text-[#82756F] uppercase">
@@ -303,7 +303,7 @@ export const DateConverter: React.FC<DateConverterProps> = ({
               <button
                 type="button"
                 onClick={() => handleModeSwitch(mode === 'bs-to-ad' ? 'ad-to-bs' : 'bs-to-ad')}
-                className="inline-flex min-h-[40px] items-center gap-2 self-start rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#241D1B] hover:bg-[#F8F3ED] hover:text-[#A52D25] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30]"
+                className="inline-flex min-h-[44px] items-center gap-2 self-start rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#241D1B] hover:bg-[#F8F3ED] hover:text-[#A52D25] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] shadow-xs"
               >
                 <ArrowLeftRight className="h-3.5 w-3.5 text-[#A52D25]" aria-hidden="true" />
                 <span>{locale === 'ne' ? 'दिशा परिवर्तन गर्नुहोस्' : 'Swap Direction'}</span>

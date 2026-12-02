@@ -104,21 +104,21 @@ export const PlanetaryPositionsTable: React.FC<PlanetaryPositionsTableProps> = (
   return (
     <section
       aria-labelledby="planetary-positions-heading"
-      className="rounded-xl border border-stone-200 bg-white p-5 shadow-xs sm:p-6"
+      className="surface-raised"
     >
       <div className="flex items-center gap-2 mb-1">
-        <Sparkles className="h-5 w-5 text-[#9A3412]" aria-hidden="true" />
+        <Sparkles className="h-5 w-5 text-[#A52D25]" aria-hidden="true" />
         <h2
           id="planetary-positions-heading"
-          className="font-display text-xl font-semibold tracking-tight text-stone-900"
+          className="font-display text-xl font-semibold tracking-tight text-[#241D1B]"
         >
           {t('planetaryTable.title')}
         </h2>
       </div>
-      <p className="mt-1 text-sm text-stone-600">{t('planetaryTable.subtitle')}</p>
+      <p className="mt-1 text-sm text-[#514541]">{t('planetaryTable.subtitle')}</p>
       <div className="mt-4 overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-stone-200 text-xs uppercase tracking-wide text-stone-500">
+          <thead className="border-b border-[#E9DED7] text-xs uppercase tracking-wide text-[#82756F]">
             <tr>
               <th className="py-3 pr-4 font-medium">{t('planetaryTable.columns.graha')}</th>
               <th className="py-3 pr-4 font-medium">{t('planetaryTable.columns.rashi')}</th>
@@ -128,7 +128,7 @@ export const PlanetaryPositionsTable: React.FC<PlanetaryPositionsTableProps> = (
               <th className="py-3 font-medium">{t('planetaryTable.columns.dignity')}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-stone-100">
+          <tbody className="divide-y divide-[#E9DED7]">
             {rows.map((row) => {
               const dignity = row.dignity;
               const status = dignity?.status ?? 'neutral';
@@ -139,39 +139,39 @@ export const PlanetaryPositionsTable: React.FC<PlanetaryPositionsTableProps> = (
               return (
                 <tr
                   key={row.graha}
-                  className="border-b border-stone-100 last:border-0 hover:bg-[#FBF9F5] transition-colors cursor-pointer group"
+                  className="border-b border-[#E9DED7]/50 last:border-0 hover:bg-[#F8F3ED]/50 transition-colors cursor-pointer group"
                   onClick={() => handleRowClick(row.graha, row.rashiName, row.house)}
                 >
                   <td className="py-4 pr-4">
                     <div className="flex items-center gap-2">
-                      <span className="font-medium text-stone-900">{row.label}</span>
+                      <span className="font-medium text-[#241D1B]">{row.label}</span>
                       {row.isRetrograde && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-stone-200 bg-stone-50 px-2 py-0.5 text-[10px] font-semibold text-stone-600">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-[#E9DED7] bg-[#F8F3ED] px-2 py-0.5 text-[10px] font-semibold text-[#514541]">
                           <Clock className="h-3 w-3" aria-hidden="true" />
                           {t('planetaryTable.retrograde')}
                         </span>
                       )}
                       {row.isCombust && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-orange-200 bg-orange-50 px-2 py-0.5 text-[10px] font-semibold text-orange-800">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-[#D95A4D]/30 bg-[#FDF2EF] px-2 py-0.5 text-[10px] font-semibold text-[#84251F]">
                           <ShieldAlert className="h-3 w-3" aria-hidden="true" />
                           {t('planetaryTable.combust')}
                         </span>
                       )}
                     </div>
                     {isClickable && (
-                      <p className="mt-1 text-[10px] text-stone-400 uppercase tracking-wider">
+                      <p className="mt-1 text-[10px] text-[#82756F] uppercase tracking-wider">
                         {t('planetaryTable.askAboutPlanet').replace('{graha}', GRAHA_LABELS[row.graha].en)}
                       </p>
                     )}
                   </td>
-                  <td className="py-4 pr-4 text-stone-700">{row.rashiName}</td>
-                  <td className="py-4 pr-4 font-mono text-stone-700">
+                  <td className="py-4 pr-4 text-[#514541]">{row.rashiName}</td>
+                  <td className="py-4 pr-4 font-mono text-[#514541]">
                     {formatDegrees(row.degrees, language)}
                   </td>
-                  <td className="py-4 text-stone-700">
-                    {row.nakshatraName} <span className="text-stone-500">({t('planetaryTable.columns.pada')} {formatLocaleNumber(row.pada, language)})</span>
+                  <td className="py-4 text-[#514541]">
+                    {row.nakshatraName} <span className="text-[#82756F]">({t('planetaryTable.columns.pada')} {formatLocaleNumber(row.pada, language)})</span>
                   </td>
-                  <td className="py-4 pr-4 text-stone-700">
+                  <td className="py-4 pr-4 text-[#514541]">
                     {formatLocaleNumber(row.house, language)}
                   </td>
                   <td className="py-4">
@@ -187,7 +187,7 @@ export const PlanetaryPositionsTable: React.FC<PlanetaryPositionsTableProps> = (
           </tbody>
         </table>
       </div>
-      <footer className="mt-4 flex items-center gap-2 text-xs text-stone-500">
+      <footer className="mt-4 flex items-center gap-2 text-xs text-[#82756F]">
         <ChevronRight className="h-3 w-3" aria-hidden="true" />
         <span>Click any planet row to ask about its placement.</span>
       </footer>

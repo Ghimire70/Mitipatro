@@ -27,9 +27,9 @@ const ReadingSection: React.FC<{
   title: string;
   children: React.ReactNode;
 }> = ({ title, children }) => (
-  <article className="rounded-lg border border-stone-200 bg-[#FBF9F5] p-5">
-    <h3 className="font-display text-lg font-semibold text-stone-900">{title}</h3>
-    <div className="mt-2 text-sm leading-7 text-stone-700">{children}</div>
+  <article className="rounded-lg border border-[#E9DED7] bg-[#FFFFFF] p-5 shadow-xs">
+    <h3 className="font-display text-lg font-semibold text-[#241D1B]">{title}</h3>
+    <div className="mt-2 text-sm leading-7 text-[#514541]">{children}</div>
   </article>
 );
 
@@ -51,19 +51,19 @@ export const AiReadingPanel: React.FC<AiReadingPanelProps> = ({
   return (
     <section
       aria-labelledby="ai-jyotish-reading-heading"
-      className="rounded-xl border border-stone-200 bg-white p-5 shadow-xs sm:p-6"
+      className="surface-raised"
     >
-      <div className="flex flex-col gap-4 border-b border-stone-200 pb-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-[#E9DED7] pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-[#9A3412]" aria-hidden="true" />
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#9A3412]">
+            <Sparkles className="h-5 w-5 text-[#A52D25]" aria-hidden="true" />
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#A52D25]">
               {t('jyotish.aiTitle')}
             </p>
           </div>
           <h2
             id="ai-jyotish-reading-heading"
-            className="mt-1 font-display text-2xl font-semibold tracking-tight text-stone-900"
+            className="mt-1 font-display text-2xl font-semibold tracking-tight text-[#241D1B]"
           >
             {t('jyotish.traditionalGuidance')}
           </h2>
@@ -72,7 +72,7 @@ export const AiReadingPanel: React.FC<AiReadingPanelProps> = ({
           type="button"
           onClick={() => void generateReading()}
           disabled={loading || !birthDetails}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-[#9A3412] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#7C2D12] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#A52D25] px-4 py-2 text-sm font-semibold text-white border border-[#A52D25] transition-all hover:bg-[#84251F] active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] shadow-sm"
         >
           {loading ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -86,7 +86,7 @@ export const AiReadingPanel: React.FC<AiReadingPanelProps> = ({
       {error && (
         <div
           role="alert"
-          className="mt-5 flex flex-col gap-3 rounded-lg border border-[#B91C1C]/30 bg-[#FEF2F2] px-4 py-3 text-sm text-[#991B1B] sm:flex-row sm:items-center sm:justify-between"
+          className="mt-5 flex flex-col gap-3 rounded-lg border border-[#A52D25]/30 bg-[#FDF2EF] px-4 py-3 text-sm text-[#84251F] sm:flex-row sm:items-center sm:justify-between shadow-xs"
         >
           <div className="flex items-start gap-2">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
@@ -96,7 +96,7 @@ export const AiReadingPanel: React.FC<AiReadingPanelProps> = ({
             type="button"
             onClick={() => void generateReading()}
             disabled={loading || !birthDetails}
-            className="inline-flex min-h-[40px] items-center justify-center gap-2 self-start rounded-md border border-[#B91C1C]/30 bg-white px-3 py-1.5 text-xs font-semibold text-[#991B1B] hover:bg-[#FEF2F2]"
+            className="inline-flex min-h-[40px] items-center justify-center gap-2 self-start rounded-lg border border-[#A52D25]/30 bg-[#FFFFFF] px-3 py-1.5 text-xs font-semibold text-[#84251F] hover:bg-[#F8E4E0]"
           >
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             {t('jyotish.retry')}
@@ -107,11 +107,11 @@ export const AiReadingPanel: React.FC<AiReadingPanelProps> = ({
       {loading && (
         <div className="mt-5 grid gap-4" aria-label={t('jyotish.loading')} aria-busy="true">
           {[1, 2, 3, 4].map((item) => (
-            <div key={item} className="animate-pulse rounded-lg border border-stone-200 p-5">
-              <div className="h-5 w-40 rounded bg-stone-200" />
+            <div key={item} className="animate-pulse rounded-lg border border-[#E9DED7] bg-[#F8F3ED] p-5">
+              <div className="h-5 w-40 rounded bg-[#E9DED7]" />
               <div className="mt-3 space-y-2">
-                <div className="h-3.5 rounded bg-stone-100" />
-                <div className="h-3.5 w-5/6 rounded bg-stone-100" />
+                <div className="h-3.5 rounded bg-[#E9DED7]" />
+                <div className="h-3.5 w-5/6 rounded bg-[#E9DED7]" />
               </div>
             </div>
           ))}
@@ -127,7 +127,7 @@ export const AiReadingPanel: React.FC<AiReadingPanelProps> = ({
               {fullReading.detectedYogas.map((yoga) => (
                 <span
                   key={yoga}
-                  className="rounded-full border border-[#9A3412]/20 bg-[#FDF7F2] px-3 py-1 text-xs font-semibold text-[#7C2D12]"
+                  className="rounded-full border border-[#A52D25]/20 bg-[#FDF2EF] px-3 py-1 text-xs font-semibold text-[#84251F]"
                 >
                   Yoga: {yoga}
                 </span>
@@ -135,7 +135,7 @@ export const AiReadingPanel: React.FC<AiReadingPanelProps> = ({
               {grahaDignities.map((dignity) => (
                 <span
                   key={`${dignity.graha}-${dignity.status}`}
-                  className="rounded-full border border-stone-200 bg-stone-50 px-3 py-1 text-xs font-medium text-stone-700"
+                  className="rounded-full border border-[#E9DED7] bg-[#F8F3ED] px-3 py-1 text-xs font-medium text-[#514541]"
                 >
                   {dignity.graha}: {dignity.status.replace('_', ' ')} ({dignity.rashiName})
                 </span>
@@ -144,8 +144,8 @@ export const AiReadingPanel: React.FC<AiReadingPanelProps> = ({
                 <span
                   className={`rounded-full border px-3 py-1 text-xs font-medium ${
                     sadeSatiStatus.isActive
-                      ? 'border-amber-300 bg-amber-50 text-amber-800'
-                      : 'border-stone-200 bg-stone-50 text-stone-700'
+                      ? 'border-[#D99A32]/30 bg-[#F8EEDB] text-[#7A4B0C]'
+                      : 'border-[#E9DED7] bg-[#F8F3ED] text-[#514541]'
                   }`}
                 >
                   {t('jyotish.sadeSati')}: {sadeSatiStatus.isActive
@@ -172,20 +172,20 @@ export const AiReadingPanel: React.FC<AiReadingPanelProps> = ({
             </ReadingSection>
             <ReadingSection title={t('jyotish.remedies')}>
               {fullReading.practicalRemedies.length > 0 ? (
-                <ul className="list-disc space-y-1 pl-5">
+                <ul className="list-disc space-y-1 pl-5 text-sm text-[#514541] leading-6">
                   {fullReading.practicalRemedies.map((remedy, index) => (
                     <li key={`${index}-${remedy}`}>{remedy}</li>
                   ))}
                 </ul>
               ) : (
-                <p>{t('jyotish.noRemedies')}</p>
+                <p className="text-sm text-[#514541]">{t('jyotish.noRemedies')}</p>
               )}
             </ReadingSection>
           </div>
         </div>
       )}
 
-      <footer className="mt-6 border-t border-stone-200 pt-4 text-xs leading-5 text-stone-500">
+      <footer className="mt-6 border-t border-[#E9DED7] pt-4 text-xs leading-5 text-[#82756F]">
         {t('jyotish.disclaimer')}
       </footer>
     </section>
