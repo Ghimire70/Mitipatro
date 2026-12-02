@@ -19,6 +19,69 @@
   --color-card: #FFFFFF;
   --color-hairline: #E6E0D6;
   --color-sand: #F3EFEA;
+
+  /* Vermilion Glass - all mp-* tokens */
+  --mp-red-700: #84251F;
+  --mp-red-600: #A52D25;
+  --mp-red-500: #C23A30;
+  --mp-red-400: #D95A4D;
+  --mp-red-100: #F8E4E0;
+  --mp-red-050: #FDF2EF;
+
+  --mp-saffron-500: #D99A32;
+  --mp-saffron-100: #F8EEDB;
+
+  --mp-ivory-050: #FFFCF8;
+  --mp-ivory-100: #F8F3ED;
+  --mp-paper: #FFFFFF;
+
+  --mp-ink-900: #241D1B;
+  --mp-ink-700: #514541;
+  --mp-ink-500: #82756F;
+
+  --mp-line: #E9DED7;
+
+  --mp-success: #27627A; /* blue-teal */
+  --mp-warning: #A96816;
+  --mp-danger: #B42318;
+  --mp-info: #35658A;
+
+  --mp-glass-bg: rgba(255, 252, 248, 0.76);
+  --mp-glass-bg-strong: rgba(255, 252, 248, 0.90);
+  --mp-glass-bg-soft: rgba(255, 255, 255, 0.56);
+  --mp-glass-border: rgba(255, 255, 255, 0.72);
+  --mp-glass-shadow: 0 12px 36px rgba(75, 38, 28, 0.10);
+  --mp-glass-blur: 16px;
+  --mp-glass-blur-strong: 24px;
+
+  --mp-radius-sm: 8px;
+  --mp-radius-md: 12px;
+  --mp-radius-lg: 18px;
+  --mp-radius-xl: 24px;
+  --mp-radius-pill: 999px;
+  --mp-shadow-card: 0 2px 10px rgba(50, 30, 22, 0.05);
+  --mp-shadow-raised: 0 8px 24px rgba(50, 30, 22, 0.08);
+
+  --mp-font-display: "Fraunces", Georgia, serif;
+  --mp-font-ui: "Plus Jakarta Sans", sans-serif;
+  --mp-font-nepali: "Noto Sans Devanagari", sans-serif;
+  --mp-font-mono: "JetBrains Mono", monospace;
+
+  --mp-page-bg: var(--mp-ivory-050);
+  --mp-surface: var(--mp-paper);
+  --mp-surface-muted: var(--mp-ivory-100);
+  --mp-text: var(--mp-ink-900);
+  --mp-text-muted: var(--mp-ink-500);
+  --mp-border: var(--mp-line);
+  --mp-primary: var(--mp-red-600);
+  --mp-primary-hover: var(--mp-red-700);
+  --mp-primary-soft: var(--mp-red-100);
+}
+
+html {
+  color: var(--mp-text);
+  background: var(--mp-page-bg);
+  font-family: var(--mp-font-ui);
 }
 
 @layer base {

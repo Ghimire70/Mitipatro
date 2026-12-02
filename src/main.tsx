@@ -26,7 +26,7 @@ const viteJyotish = viteEnv.VITE_JYOTISH_INDEXING_ENABLED;
 const clientJyotishIndexingEnabled =
   viteJyotish !== undefined && viteJyotish !== null && viteJyotish !== ''
     ? !['false', '0', 'off', 'no'].includes(String(viteJyotish).trim().toLowerCase())
-    : false;
+    : true;
 
 const rashifalIndexingEnabled = ssrData?.rashifalIndexingEnabled ?? clientRashifalIndexingEnabled;
 const jyotishIndexingEnabled = ssrData?.jyotishIndexingEnabled ?? clientJyotishIndexingEnabled;
