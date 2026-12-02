@@ -2,7 +2,7 @@
   "intent": "holiday",
   "category": "saturday-rest-day",
   "count": 1,
-  "generatedAt": "2026-12-02T03:13:36.021Z",
+  "generatedAt": "2026-12-02T23:57:41.214Z",
   "faqs": [
     {
       "id": "88e5d4a5d37fa134362d8bfd9d2bfc629244dd63",
@@ -11,7 +11,7 @@
       "intent": "holiday",
       "category": "saturday-rest-day",
       "source": "editorial",
-      "generatedAt": "2026-12-02T03:13:17.053Z",
+      "generatedAt": "2026-12-02T23:57:15.992Z",
       "verified": true
     }
   ]
