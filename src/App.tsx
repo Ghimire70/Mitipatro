@@ -176,14 +176,14 @@ export default function App({
             <button
               type="button"
               onClick={() => navigate('/')}
-              className="rounded-md bg-[#9A3412] px-4 py-2 text-sm font-semibold text-white hover:bg-[#7C2D12]"
+              className="rounded-md bg-[#A52D25] px-4 py-2 text-sm font-semibold text-white hover:bg-[#84251F]"
             >
               Go to Current Month ({CURRENT_BS_YEAR} BS)
             </button>
             <button
               type="button"
               onClick={() => navigate('/date-converter')}
-              className="rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-50"
+              className="rounded-md border border-[#E9DED7] bg-[#FFFFFF] px-4 py-2 text-sm font-semibold text-[#241D1B] hover:bg-[#F8F3ED]"
             >
               Open BS–AD Converter
             </button>
@@ -380,7 +380,7 @@ export default function App({
   return (
     <LocaleProvider>
       <AdSettingsContext.Provider value={{ enabled: adsEnabled, clientId: adsenseClientId, slotLeaderboard: adSenseSlotLeaderboard, slotRectangle: adSenseSlotRectangle }}>
-        <div className="app-shell flex min-h-screen flex-col bg-[#FBF9F5] text-[#1C1917]">
+        <div className="app-shell flex min-h-screen flex-col bg-[#FFFCF8] text-[#241D1B]">
         <SeoHeadSync
           seo={seo}
           baseUrl={baseUrl}

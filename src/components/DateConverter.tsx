@@ -109,23 +109,23 @@ export const DateConverter: React.FC<DateConverterProps> = ({
   const activeResult = mode === 'bs-to-ad' ? bsResult : adResult;
 
   return (
-    <div className="rounded-xl border border-stone-200 bg-white p-5 shadow-xs sm:p-6">
-      <div className="flex flex-col gap-3 border-b border-stone-200 pb-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="rounded-2xl border border-[#E9DED7] bg-[#FFFFFF] shadow-raised p-5 sm:p-6">
+      <div className="flex flex-col gap-3 border-b border-[#E9DED7] pb-4 sm:flex-row sm:items-center sm:justify-between">
         {/* Mode Segmented Tabs */}
         <div
           role="tablist"
           aria-label="Conversion direction"
-          className="inline-flex rounded-lg bg-[#F3EFE6] p-1"
+          className="inline-flex rounded-xl border border-[#E9DED7]/40 bg-[#F8F3ED] p-1.5"
         >
           <button
             type="button"
             role="tab"
             aria-selected={mode === 'bs-to-ad'}
             onClick={() => handleModeSwitch('bs-to-ad')}
-            className={`min-h-[40px] rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#9A3412] ${
+            className={`min-h-[40px] rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] ${
               mode === 'bs-to-ad'
-                ? 'bg-white text-stone-900 shadow-xs'
-                : 'text-stone-600 hover:text-stone-900'
+                ? 'bg-[#FFFFFF] text-[#241D1B] shadow-xs border border-[#E9DED7]'
+                : 'text-[#82756F] hover:text-[#A52D25] hover:bg-[#FFFFFF]/40'
             }`}
           >
             {locale === 'ne' ? 'वि.सं.–ई.सं.' : 'BS to AD'}
@@ -135,10 +135,10 @@ export const DateConverter: React.FC<DateConverterProps> = ({
             role="tab"
             aria-selected={mode === 'ad-to-bs'}
             onClick={() => handleModeSwitch('ad-to-bs')}
-            className={`min-h-[40px] rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#9A3412] ${
+            className={`min-h-[40px] rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] ${
               mode === 'ad-to-bs'
-                ? 'bg-white text-stone-900 shadow-xs'
-                : 'text-stone-600 hover:text-stone-900'
+                ? 'bg-[#FFFFFF] text-[#241D1B] shadow-xs border border-[#E9DED7]'
+                : 'text-[#82756F] hover:text-[#A52D25] hover:bg-[#FFFFFF]/40'
             }`}
           >
             {locale === 'ne' ? 'ई.सं.–वि.सं.' : 'AD to BS'}
@@ -148,9 +148,9 @@ export const DateConverter: React.FC<DateConverterProps> = ({
         <button
           type="button"
           onClick={resetToToday}
-          className="inline-flex min-h-[40px] items-center gap-1.5 self-start rounded-md border border-stone-200 bg-[#FBF9F5] px-3 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-100 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#9A3412] sm:self-auto"
+          className="inline-flex min-h-[40px] items-center gap-1.5 self-start rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#514541] hover:bg-[#F8F3ED] hover:text-[#A52D25] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] sm:self-auto"
         >
-          <CalendarCheck className="h-3.5 w-3.5 text-[#9A3412]" aria-hidden="true" />
+          <CalendarCheck className="h-3.5 w-3.5 text-[#A52D25]" aria-hidden="true" />
           <span>{locale === 'ne' ? 'आज (नेपाल समय)' : compact ? 'Today (NPT)' : 'Today (Nepal Time)'}</span>
         </button>
       </div>
@@ -159,14 +159,14 @@ export const DateConverter: React.FC<DateConverterProps> = ({
       {mode === 'bs-to-ad' ? (
         <div className={`mt-5 grid gap-3.5 ${compact ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-3'}`}>
           <div>
-            <label htmlFor="conv-bs-year" className="block text-xs font-medium text-stone-600">
+            <label htmlFor="conv-bs-year" className="block text-xs font-medium text-[#82756F]">
               {locale === 'ne' ? 'वि.सं. वर्ष (२०००–२०९०)' : 'BS Year (2000–2090)'}
             </label>
             <select
               id="conv-bs-year"
               value={bsYear}
               onChange={(e) => setBsYear(e.target.value)}
-              className="mt-1.5 h-11 w-full rounded-md border border-stone-300 bg-white px-2.5 font-mono text-sm text-stone-900 focus:border-[#9A3412] focus:outline-none"
+              className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 font-mono text-sm text-[#241D1B] focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30"
             >
               {bsYearsList.map((y) => (
                 <option key={y} value={y}>
@@ -177,14 +177,14 @@ export const DateConverter: React.FC<DateConverterProps> = ({
           </div>
 
           <div className={compact ? 'col-span-2 order-first' : ''}>
-            <label htmlFor="conv-bs-month" className="block text-xs font-medium text-stone-600">
+            <label htmlFor="conv-bs-month" className="block text-xs font-medium text-[#82756F]">
               {locale === 'ne' ? 'वि.सं. महिना' : 'BS Month'}
             </label>
             <select
               id="conv-bs-month"
               value={bsMonth}
               onChange={(e) => setBsMonth(e.target.value)}
-              className="mt-1.5 h-11 w-full rounded-md border border-stone-300 bg-white px-2.5 text-sm text-stone-900 focus:border-[#9A3412] focus:outline-none"
+              className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 text-sm text-[#241D1B] focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30"
             >
               {BS_MONTHS.map((m) => (
                 <option key={m.index} value={m.index}>
@@ -195,7 +195,7 @@ export const DateConverter: React.FC<DateConverterProps> = ({
           </div>
 
           <div>
-            <label htmlFor="conv-bs-day" className="block text-xs font-medium text-stone-600">
+            <label htmlFor="conv-bs-day" className="block text-xs font-medium text-[#82756F]">
               {locale === 'ne' ? `वि.सं. तिथि (1–${formatLocaleNumber(selectedMonthMaxDays, locale)})` : `BS Day (1–${formatLocaleNumber(selectedMonthMaxDays, locale)})`}
             </label>
             <input
@@ -205,14 +205,14 @@ export const DateConverter: React.FC<DateConverterProps> = ({
               max={32}
               value={bsDay}
               onChange={(e) => setBsDay(e.target.value)}
-              className="mt-1.5 h-11 w-full rounded-md border border-stone-300 bg-white px-3 font-mono text-sm text-stone-900 tabular-nums focus:border-[#9A3412] focus:outline-none"
+              className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 font-mono text-sm text-[#241D1B] tabular-nums focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30"
             />
           </div>
         </div>
       ) : (
         <div className={`mt-5 grid gap-3.5 ${compact ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-3'}`}>
           <div>
-            <label htmlFor="conv-ad-year" className="block text-xs font-medium text-stone-600">
+            <label htmlFor="conv-ad-year" className="block text-xs font-medium text-[#82756F]">
               {locale === 'ne' ? 'ई.सं. वर्ष (१९४३–२०३४)' : 'AD Year (1943–2034)'}
             </label>
             <input
@@ -222,19 +222,19 @@ export const DateConverter: React.FC<DateConverterProps> = ({
               max={2034}
               value={adYear}
               onChange={(e) => setAdYear(e.target.value)}
-              className="mt-1.5 h-11 w-full rounded-md border border-stone-300 bg-white px-3 font-mono text-sm text-stone-900 tabular-nums focus:border-[#9A3412] focus:outline-none"
+              className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 font-mono text-sm text-[#241D1B] tabular-nums focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30"
             />
           </div>
 
           <div className={compact ? 'col-span-2 order-first' : ''}>
-            <label htmlFor="conv-ad-month" className="block text-xs font-medium text-stone-600">
+            <label htmlFor="conv-ad-month" className="block text-xs font-medium text-[#82756F]">
               {locale === 'ne' ? 'ई.सं. महिना' : 'AD Month'}
             </label>
             <select
               id="conv-ad-month"
               value={adMonth}
               onChange={(e) => setAdMonth(e.target.value)}
-              className="mt-1.5 h-11 w-full rounded-md border border-stone-300 bg-white px-2.5 text-sm text-stone-900 focus:border-[#9A3412] focus:outline-none"
+              className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 text-sm text-[#241D1B] focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30"
             >
               {[
                 'January', 'February', 'March', 'April', 'May', 'June',
@@ -248,7 +248,7 @@ export const DateConverter: React.FC<DateConverterProps> = ({
           </div>
 
           <div>
-            <label htmlFor="conv-ad-day" className="block text-xs font-medium text-stone-600">
+            <label htmlFor="conv-ad-day" className="block text-xs font-medium text-[#82756F]">
               {locale === 'ne' ? `ई.सं. तिथि (1–${formatLocaleNumber(31, locale)})` : `AD Day (1–${formatLocaleNumber(31, locale)})`}
             </label>
             <input
@@ -258,27 +258,27 @@ export const DateConverter: React.FC<DateConverterProps> = ({
               max={31}
               value={adDay}
               onChange={(e) => setAdDay(e.target.value)}
-              className="mt-1.5 h-11 w-full rounded-md border border-stone-300 bg-white px-3 font-mono text-sm text-stone-900 tabular-nums focus:border-[#9A3412] focus:outline-none"
+              className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 font-mono text-sm text-[#241D1B] tabular-nums focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30"
             />
           </div>
         </div>
       )}
 
       {/* Output or Validation Error */}
-      <div className="mt-6 border-t border-stone-200 pt-5" aria-live="polite">
+      <div className="mt-6 border-t border-[#E9DED7] pt-5" aria-live="polite">
         {!activeResult.ok ? (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-lg border border-[#B91C1C]/30 bg-[#FEF2F2] px-4 py-3 text-sm text-[#991B1B]"
+            className="flex items-start gap-2.5 rounded-lg border border-[#A52D25]/30 bg-[#FDF2EF] px-4 py-3 text-sm text-[#84251F]"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{activeResult.error}</span>
           </div>
         ) : (
-          <div className="rounded-lg bg-[#FBF9F5] p-4 sm:p-5">
+          <div className="rounded-2xl bg-[#FDF2EF] p-5 sm:p-6 border border-[#A52D25]/20">
             <div className={`flex flex-col gap-4 ${compact ? '' : 'sm:flex-row sm:items-center sm:justify-between'}`}>
               <div>
-                <p className="text-xs font-medium tracking-wide text-stone-500">
+                <p className="text-xs font-medium tracking-wide text-[#82756F] uppercase">
                   {locale === 'ne'
                     ? mode === 'bs-to-ad'
                       ? 'ग्रेगोरियन (ई.सं.) समकक्ष'
@@ -287,14 +287,14 @@ export const DateConverter: React.FC<DateConverterProps> = ({
                       ? 'Gregorian (AD) Equivalent'
                       : 'Bikram Sambat (BS) Equivalent'}
                 </p>
-                <p className="mt-1 font-display text-2xl font-semibold text-stone-900">
+                <p className="mt-1 font-display text-2xl font-semibold text-[#241D1B]">
                   {mode === 'bs-to-ad'
                     ? `${activeResult.ad.weekdayEn}, ${activeResult.ad.formattedEn}`
                     : `${activeResult.bs.formattedEn} (${activeResult.bs.weekdayEn})`}
                 </p>
-                <p className="mt-1 text-sm text-stone-600">
+                <p className="mt-1 text-sm text-[#82756F]">
                   {activeResult.bs.formattedNe} · {activeResult.bs.weekdayNe} · ISO{' '}
-                  <span className="font-mono text-xs tabular-nums">
+                  <span className="font-mono text-xs tabular-nums text-[#514541]">
                     {mode === 'bs-to-ad' ? activeResult.ad.iso : activeResult.bs.iso}
                   </span>
                 </p>
@@ -303,21 +303,21 @@ export const DateConverter: React.FC<DateConverterProps> = ({
               <button
                 type="button"
                 onClick={() => handleModeSwitch(mode === 'bs-to-ad' ? 'ad-to-bs' : 'bs-to-ad')}
-                className="inline-flex min-h-[40px] items-center gap-2 self-start rounded-md border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-50 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#9A3412]"
+                className="inline-flex min-h-[40px] items-center gap-2 self-start rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3.5 py-2 text-xs font-semibold text-[#241D1B] hover:bg-[#F8F3ED] hover:text-[#A52D25] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30]"
               >
-                <ArrowLeftRight className="h-3.5 w-3.5 text-[#9A3412]" aria-hidden="true" />
+                <ArrowLeftRight className="h-3.5 w-3.5 text-[#A52D25]" aria-hidden="true" />
                 <span>{locale === 'ne' ? 'दिशा परिवर्तन गर्नुहोस्' : 'Swap Direction'}</span>
               </button>
             </div>
 
             {!compact && onNavigate && (
-              <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-stone-200 pt-3 text-xs text-stone-600">
+              <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-[#E9DED7] pt-3 text-xs text-[#82756F]">
                 <span>
-                  {locale === 'ne' ? 'वि.सं. आइएसओ:' : 'BS ISO:'} <strong className="font-mono tabular-nums">{activeResult.bs.iso}</strong>
+                  {locale === 'ne' ? 'वि.सं. आइएसओ:' : 'BS ISO:'} <strong className="font-mono tabular-nums text-[#241D1B]">{activeResult.bs.iso}</strong>
                 </span>
                 <span aria-hidden="true">·</span>
                 <span>
-                  {locale === 'ne' ? 'ई.सं. आइएसओ:' : 'AD ISO:'} <strong className="font-mono tabular-nums">{activeResult.ad.iso}</strong>
+                  {locale === 'ne' ? 'ई.सं. आइएसओ:' : 'AD ISO:'} <strong className="font-mono tabular-nums text-[#241D1B]">{activeResult.ad.iso}</strong>
                 </span>
                 <span aria-hidden="true">·</span>
                 {activeResult.bs.year >= 2082 && activeResult.bs.year <= 2085 && (
@@ -327,7 +327,7 @@ export const DateConverter: React.FC<DateConverterProps> = ({
                       e.preventDefault();
                       onNavigate(`/calendar/${activeResult.bs.year}/${activeResult.bs.monthSlug}`);
                     }}
-                    className="font-semibold text-[#9A3412] hover:underline"
+                    className="font-semibold text-[#A52D25] hover:underline hover:text-[#84251F] transition-colors"
                   >
                     Open {activeResult.bs.monthNameEn} {activeResult.bs.year} Grid →
                   </a>

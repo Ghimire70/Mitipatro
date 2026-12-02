@@ -36,13 +36,13 @@ const GRAHA_LABELS: Record<GrahaId | 'Lagna', { en: string; ne: string }> = {
 };
 
 const DIGNITY_STYLE: Record<string, { border: string; bg: string; text: string }> = {
-  exalted: { border: 'border-green-200', bg: 'bg-green-50', text: 'text-green-800' },
-  debilitated: { border: 'border-red-200', bg: 'bg-red-50', text: 'text-red-800' },
-  own_sign: { border: 'border-blue-200', bg: 'bg-blue-50', text: 'text-blue-800' },
-  moolatrikona: { border: 'border-violet-200', bg: 'bg-violet-50', text: 'text-violet-800' },
-  friendly: { border: 'border-teal-200', bg: 'bg-teal-50', text: 'text-teal-800' },
-  neutral: { border: 'border-stone-200', bg: 'bg-stone-50', text: 'text-stone-700' },
-  enemy: { border: 'border-orange-200', bg: 'bg-orange-50', text: 'text-orange-800' },
+  exalted: { border: 'border-[#D99A32]/30', bg: 'bg-[#F8EEDB]', text: 'text-[#7A4B0C]' },
+  debilitated: { border: 'border-[#A52D25]/30', bg: 'bg-[#FDF2EF]', text: 'text-[#84251F]' },
+  own_sign: { border: 'border-[#241D1B]/20', bg: 'bg-[#F8F3ED]', text: 'text-[#241D1B]' },
+  moolatrikona: { border: 'border-[#A52D25]/20', bg: 'bg-[#FDF2EF]', text: 'text-[#A52D25]' },
+  friendly: { border: 'border-[#E9DED7]', bg: 'bg-[#F8F3ED]', text: 'text-[#514541]' },
+  neutral: { border: 'border-[#E9DED7]', bg: 'bg-[#F8F3ED]', text: 'text-[#82756F]' },
+  enemy: { border: 'border-[#D99A32]/30', bg: 'bg-[#F8EEDB]', text: 'text-[#7A4B0C]' },
 };
 
 function formatDegrees(degrees: number, locale: 'en' | 'ne'): string {

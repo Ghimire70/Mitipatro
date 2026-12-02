@@ -128,29 +128,29 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
   return (
     <section
       aria-label={`Print ${grid.monthMeta.en} ${bsYear} BS calendar`}
-      className={`print-month-page rounded-xl border border-stone-200 bg-white shadow-xs`}
+      className={`print-month-page rounded-xl border border-[#E9DED7] bg-[#FFFFFF] shadow-raised`}
     >
-      {/* Top Month Toolbar */}
-      <div className="flex flex-col gap-4 border-b border-stone-200 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      {/* Top Month Toolbar — glass surface */}
+      <div className="glass-surface border-b border-white/60 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 flex flex-col gap-4 sm:flex-row">
         <div>
           <div className="flex items-baseline gap-3">
-            <h2 className="font-display text-2xl font-semibold text-stone-900">
+            <h2 className="font-display text-2xl font-semibold text-[#241D1B]">
               {locale === 'ne'
                 ? `${grid.monthMeta.ne} ${formatLocaleNumber(bsYear, locale)} वि.सं.`
                 : `${grid.monthMeta.en} ${formatLocaleNumber(bsYear, locale)} BS`}
             </h2>
-            <span className="font-display text-xl text-stone-600">
+            <span className="font-display text-xl text-[#82756F]">
               {locale === 'ne'
                 ? `${grid.monthMeta.en} ${formatLocaleNumber(bsYear, locale)} BS`
                 : `${grid.monthMeta.ne} ${formatLocaleNumber(bsYear, locale)} वि.सं.`}
             </span>
           </div>
-          <p className="mt-1 text-xs text-stone-500">
+          <p className="mt-1.5 text-xs text-[#82756F]">
             {locale === 'ne'
               ? `${grid.adSpanLabel} · ${formatLocaleNumber(grid.totalDays, locale)} दिन · ${grid.monthMeta.seasonNe}`
               : `${grid.adSpanLabel} · ${formatLocaleNumber(grid.totalDays, locale)} days · ${grid.monthMeta.seasonEn}`}
           </p>
-          <p className="mt-0.5 text-[9px] font-semibold text-[#9A3412] uppercase tracking-tighter">
+          <p className="mt-0.5 text-[9px] font-semibold text-[#A52D25] uppercase tracking-tighter">
             mitipatro
           </p>
         </div>
@@ -168,7 +168,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
                   const y = Number(e.target.value);
                   navigateTo(`/calendar/${y}/${grid.monthMeta.slug}`);
                 }}
-                className="h-10 rounded-md border border-stone-200 bg-[#FBF9F5] px-2.5 text-sm font-medium text-stone-800 focus-visible:outline-2 focus-visible:outline-[#9A3412]"
+                className="h-11 rounded-xl border border-[#E9DED7] bg-[#FFFFFF] px-3 text-sm font-medium text-[#241D1B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] transition-colors"
               >
                 {PUBLISHED_BS_YEARS.map((y) => (
                   <option key={y} value={y}>
@@ -186,7 +186,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
                 onChange={(e) => {
                   navigateTo(`/calendar/${bsYear}/${e.target.value}`);
                 }}
-                className="h-10 rounded-md border border-stone-200 bg-[#FBF9F5] px-2.5 text-sm font-medium text-stone-800 focus-visible:outline-2 focus-visible:outline-[#9A3412]"
+                className="h-11 rounded-xl border border-[#E9DED7] bg-[#FFFFFF] px-3 text-sm font-medium text-[#241D1B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] transition-colors"
               >
                 {BS_MONTHS.map((m) => (
                   <option key={m.slug} value={m.slug}>
@@ -204,14 +204,14 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
                 onClick={(e) =>
                   handleLink(e, `/calendar/${grid.prevMonth!.year}/${grid.prevMonth!.slug}`)}
                 aria-label={locale === 'ne' ? `अघिल्लो महिना: ${grid.prevMonth.nameEn} ${formatLocaleNumber(grid.prevMonth.year, locale)}` : `Previous month: ${grid.prevMonth.nameEn} ${formatLocaleNumber(grid.prevMonth.year, locale)}`}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-stone-200 bg-white text-stone-700 transition-colors hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-[#9A3412]"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E9DED7] bg-[#FFFFFF] text-[#241D1B] hover:bg-[#F8F3ED] hover:border-[#A52D25] hover:text-[#A52D25] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30]"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </a>
             ) : (
               <span
                 aria-disabled="true"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-stone-100 bg-stone-50 text-stone-300"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E9DED7]/40 bg-[#F8F3ED]/50 text-[#82756F]/40"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </span>
@@ -223,14 +223,14 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
                 onClick={(e) =>
                   handleLink(e, `/calendar/${grid.nextMonth!.year}/${grid.nextMonth!.slug}`)}
                 aria-label={locale === 'ne' ? `अर्को महिना: ${grid.nextMonth.nameEn} ${formatLocaleNumber(grid.nextMonth.year, locale)}` : `Next month: ${grid.nextMonth.nameEn} ${formatLocaleNumber(grid.nextMonth.year, locale)}`}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-stone-200 bg-white text-stone-700 transition-colors hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-[#9A3412]"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E9DED7] bg-[#FFFFFF] text-[#241D1B] hover:bg-[#F8F3ED] hover:border-[#A52D25] hover:text-[#A52D25] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30]"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </a>
             ) : (
               <span
                 aria-disabled="true"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-stone-100 bg-stone-50 text-stone-300"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E9DED7]/40 bg-[#F8F3ED]/50 text-[#82756F]/40"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </span>
@@ -240,7 +240,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
           {/* Print button */}
           <button
             onClick={() => window.print()}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-stone-200 bg-white text-stone-700 transition-colors hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-[#9A3412]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E9DED7] bg-[#FFFFFF] text-[#241D1B] hover:bg-[#F8F3ED] hover:border-[#A52D25] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30]"
             aria-label={t('calendar.printCalendar')}
           >
             <Printer className="h-4 w-4" aria-hidden="true" />
@@ -249,19 +249,19 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
         </div>
       </div>
 
-      {/* 7-Day Weekday Header (Saturday is Nepal's Weekly Holiday Column) */}
+      {/* 7-Day Weekday Header */}
       <div role="grid" aria-label={`${grid.monthMeta.en} ${bsYear} days`}>
         <div
           role="row"
-          className="grid grid-cols-7 border-b border-stone-200 bg-[#F3EFE6]/60 text-center"
+          className="grid grid-cols-7 border-b border-[#E9DED7] bg-[#F8F3ED]/40 text-center"
         >
           {WEEKDAYS.map((wd) => (
             <div
               key={wd.index}
               role="columnheader"
               aria-label={locale === 'ne' ? wd.ne : wd.en}
-              className={`py-2.5 text-xs font-semibold tracking-wide ${
-                wd.isHoliday ? 'text-[#9A3412]' : 'text-stone-600'
+              className={`py-3 text-[10px] font-semibold tracking-wide uppercase ${
+                wd.isHoliday ? 'text-[#A52D25]' : 'text-[#82756F]'
               }`}
             >
               {locale === 'ne' ? (
@@ -274,12 +274,12 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
         </div>
 
         {/* Day Cells Grid */}
-        <div className="grid grid-cols-7 divide-x divide-y divide-stone-100 border-b border-stone-200">
+        <div className="grid grid-cols-7 divide-x divide-[#E9DED7] divide-y divide-[#E9DED7] border-b border-[#E9DED7]">
           {Array.from({ length: grid.startWeekday }).map((_, idx) => (
             <div
               key={`empty-start-${idx}`}
               aria-hidden="true"
-              className="min-h-[96px] bg-stone-50/60 sm:min-h-[112px]"
+              className="min-h-[112px] sm:min-h-[128px]"
             />
           ))}
 
@@ -317,7 +317,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
             <div
               key={`empty-end-${idx}`}
               aria-hidden="true"
-              className="min-h-[96px] bg-stone-50/60 sm:min-h-[112px]"
+              className="min-h-[112px] sm:min-h-[128px]"
             />
           ))}
         </div>
@@ -326,17 +326,17 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
       {/* Selected Day Detail Bar */}
       <div
         aria-live="polite"
-        className="print-hidden flex flex-col gap-3 bg-[#FBF9F5] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6"
+        className="print-hidden glass-surface border-t border-white/60 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 flex flex-col gap-4"
       >
         <div className="flex items-start gap-3">
-          <CalendarIcon className="mt-0.5 h-5 w-5 shrink-0 text-[#9A3412]" aria-hidden="true" />
+          <CalendarIcon className="mt-0.5 h-5 w-5 shrink-0 text-[#A52D25]" aria-hidden="true" />
           <div>
-            <p className="text-sm font-semibold text-stone-900">
+            <p className="text-sm font-semibold text-[#241D1B]">
               {locale === 'ne'
                 ? `${grid.monthMeta.ne} ${formatLocaleNumber(selectedCell.bsDay, locale)}, ${formatLocaleNumber(selectedCell.bsYear, locale)} वि.सं.`
                 : `${grid.monthMeta.en} ${formatLocaleNumber(selectedCell.bsDay, locale)}, ${formatLocaleNumber(selectedCell.bsYear, locale)} BS`}
             </p>
-            <p className="mt-0.5 text-xs text-stone-600">
+            <p className="mt-0.5 text-xs text-[#82756F]">
               {locale === 'ne'
                 ? `${selectedWeekday.ne} · ग्रेगोरियन: ${selectedCell.adMonthShort} ${formatLocaleNumber(selectedCell.adDay, locale)}, ${formatLocaleNumber(selectedCell.adYear, locale)} (${selectedCell.adIso})`
                 : `${selectedWeekday.en} · Gregorian: ${selectedCell.adMonthShort} ${formatLocaleNumber(selectedCell.adDay, locale)}, ${formatLocaleNumber(selectedCell.adYear, locale)} (${selectedCell.adIso})`}
@@ -344,12 +344,12 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3 text-xs text-stone-600">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 text-xs text-[#82756F]">
           <div>
             {selectedEvents.length > 0 ? (
               <div className="space-y-1">
                 {selectedEvents.map((e) => (
-                  <p key={e.id} className="font-medium text-[#9A3412]">
+                  <p key={e.id} className="font-medium text-[#A52D25]">
                     {locale === 'ne' ? e.nameNe : e.nameEn} {locale === 'ne' ? '' : `(${e.nameNe})`} · {locale === 'ne'
                       ? e.isPublicHoliday
                         ? 'सार्वजनिक बिदा'
@@ -361,9 +361,9 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
                 ))}
               </div>
             ) : selectedCell.isSaturday ? (
-              <p className="font-medium text-[#9A3412]">{t('calendar.weeklyRest')}</p>
+              <p className="font-medium text-[#A52D25]">{t('calendar.weeklyRest')}</p>
             ) : (
-              <p className="text-stone-500">{t('calendar.noHolidayListed')}</p>
+              <p className="text-[#82756F]">{t('calendar.noHolidayListed')}</p>
             )}
           </div>
 
@@ -371,7 +371,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
             <a
               href="/rashifal"
               onClick={(e) => handleLink(e, '/rashifal')}
-              className="inline-flex items-center gap-1.5 font-semibold text-[#9A3412] hover:underline whitespace-nowrap self-start sm:self-auto sm:border-l sm:border-stone-200 sm:pl-3"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#A52D25] hover:underline whitespace-nowrap self-start sm:self-auto sm:border-l sm:border-[#E9DED7] sm:pl-3"
             >
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               राशिफल हेर्नुहोस्
@@ -382,8 +382,8 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
 
       {/* Month Events Summary Strip */}
       {monthEvents.length > 0 && (
-        <div className="border-t border-stone-200 px-4 py-4 sm:px-6">
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-stone-500">
+        <div className="border-t border-[#E9DED7] px-5 py-5 sm:px-6">
+          <h3 className="text-[10px] font-semibold uppercase tracking-widest text-[#82756F]">
             {locale === 'ne'
               ? `${grid.monthMeta.ne} ${formatLocaleNumber(bsYear, locale)} वि.सं.मा कार्यक्रम र अवलोकन`
               : `Events & Observances in ${grid.monthMeta.en} ${formatLocaleNumber(bsYear, locale)}`}
@@ -395,25 +395,25 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
             {monthEvents.map((e) => (
               <li
                 key={e.id}
-                className="flex items-baseline justify-between gap-3 border-b border-stone-100 pb-2 text-sm last:border-b-0"
+                className="flex items-baseline justify-between gap-3 border-b border-[#E9DED7]/40 pb-2 text-sm last:border-b-0"
               >
-                <span className="text-stone-800">
-                  <strong className="font-mono font-semibold tabular-nums text-[#9A3412]">
+                <span className="text-[#241D1B]">
+                  <strong className="font-mono font-semibold tabular-nums text-[#A52D25]">
                     {locale === 'ne' ? grid.monthMeta.ne : grid.monthMeta.en.slice(0, 3)} {formatLocaleNumber(e.bsDay, locale)}
                   </strong>
                   {' · '}
                   {locale === 'ne' ? e.nameNe : e.nameEn}
                   {e.isPublicHoliday ? (
-                    <span className="text-xs text-[#9A3412]">
+                    <span className="text-xs text-[#A52D25]">
                       {locale === 'ne' ? ' (सार्वजनिक बिदा)' : ' (Public Holiday)'}
                     </span>
                   ) : (
-                    <span className="text-xs text-stone-500">
+                    <span className="text-xs text-[#82756F]">
                       {locale === 'ne' ? ' (अवलोकन)' : ' (Observance)'}
                     </span>
                   )}
                 </span>
-                <span className="shrink-0 text-xs text-stone-500">
+                <span className="shrink-0 text-xs text-[#82756F]">
                   {locale === 'ne' ? e.nameEn : e.nameNe}
                 </span>
               </li>

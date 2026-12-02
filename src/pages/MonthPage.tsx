@@ -132,9 +132,9 @@ export const MonthPage: React.FC<MonthPageProps> = ({
       </button>
 
       {/* Two-column workspace: calendar + converter panel */}
-      <div className="print-month-layout mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {/* Left: Calendar (8 cols) */}
-        <div className="print-calendar-container lg:col-span-8">
+      <div className="print-month-layout mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[1.6fr_0.9fr]">
+        {/* Left: Calendar (dominant column) */}
+        <div className="print-calendar-container lg:col-span-1">
           <div className="print-calendar">
             <CalendarGrid
               bsYear={year}
@@ -146,8 +146,8 @@ export const MonthPage: React.FC<MonthPageProps> = ({
           </div>
         </div>
 
-        {/* Right: Quick Converter Panel (4 cols) */}
-        <aside className="print-hidden lg:col-span-4">
+        {/* Right: Quick Converter Panel (secondary column) */}
+        <aside className="print-hidden self-start lg:col-span-1">
           <QuickConverterPanel nowMs={nowMs} onNavigate={onNavigate} />
         </aside>
       </div>

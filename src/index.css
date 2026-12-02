@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @theme {
+  /* Fonts */
   --font-display: "Fraunces", "Noto Sans Devanagari", Georgia, serif;
   --font-serif: "Newsreader", "Noto Sans Devanagari", Georgia, serif;
   --font-devanagari: "Noto Sans Devanagari", sans-serif;
@@ -9,64 +10,58 @@
     sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-terracotta: #9E2A0B;
-  --color-terracotta-hover: #822108;
-  --color-terracotta-soft: #FDF4F1;
-  --color-terracotta-border: #E5B8AC;
-  --color-ink: #1C1917;
-  --color-slatewarm: #6B645C;
-  --color-paper: #FAF8F5;
-  --color-card: #FFFFFF;
-  --color-hairline: #E6E0D6;
-  --color-sand: #F3EFEA;
+  /* Vermilion Glass brand reds (single source of truth) */
+  --color-mp-red-700: #84251F;
+  --color-mp-red-600: #A52D25;
+  --color-mp-red-500: #C23A30;
+  --color-mp-red-400: #D95A4D;
+  --color-mp-red-100: #F8E4E0;
+  --color-mp-red-050: #FDF2EF;
 
-  /* Vermilion Glass - all mp-* tokens */
-  --mp-red-700: #84251F;
-  --mp-red-600: #A52D25;
-  --mp-red-500: #C23A30;
-  --mp-red-400: #D95A4D;
-  --mp-red-100: #F8E4E0;
-  --mp-red-050: #FDF2EF;
+  /* Cultural saffron accent */
+  --color-mp-saffron-500: #D99A32;
+  --color-mp-saffron-100: #F8EEDB;
 
-  --mp-saffron-500: #D99A32;
-  --mp-saffron-100: #F8EEDB;
+  /* Warm ivory neutrals */
+  --color-mp-ivory-050: #FFFCF8;
+  --color-mp-ivory-100: #F8F3ED;
+  --color-mp-paper: #FFFFFF;
 
-  --mp-ivory-050: #FFFCF8;
-  --mp-ivory-100: #F8F3ED;
-  --mp-paper: #FFFFFF;
+  /* Deep ink text */
+  --color-mp-ink-900: #241D1B;
+  --color-mp-ink-700: #514541;
+  --color-mp-ink-500: #82756F;
 
-  --mp-ink-900: #241D1B;
-  --mp-ink-700: #514541;
-  --mp-ink-500: #82756F;
+  /* Borders */
+  --color-mp-line: #E9DED7;
 
-  --mp-line: #E9DED7;
+  /* Semantic states: intentionally no green */
+  --color-mp-success: #27627A;
+  --color-mp-warning: #A96816;
+  --color-mp-danger: #B42318;
+  --color-mp-info: #35658A;
 
-  --mp-success: #27627A; /* blue-teal */
-  --mp-warning: #A96816;
-  --mp-danger: #B42318;
-  --mp-info: #35658A;
-
-  --mp-glass-bg: rgba(255, 252, 248, 0.76);
-  --mp-glass-bg-strong: rgba(255, 252, 248, 0.90);
-  --mp-glass-bg-soft: rgba(255, 255, 255, 0.56);
-  --mp-glass-border: rgba(255, 255, 255, 0.72);
-  --mp-glass-shadow: 0 12px 36px rgba(75, 38, 28, 0.10);
+  /* Glass system */
+  --color-mp-glass-bg: rgba(255, 252, 248, 0.76);
+  --color-mp-glass-bg-strong: rgba(255, 252, 248, 0.90);
+  --color-mp-glass-bg-soft: rgba(255, 255, 255, 0.56);
+  --color-mp-glass-border: rgba(255, 255, 255, 0.72);
+  --color-mp-glass-shadow: 0 12px 36px rgba(75, 38, 28, 0.10);
   --mp-glass-blur: 16px;
   --mp-glass-blur-strong: 24px;
 
+  /* Shape */
   --mp-radius-sm: 8px;
   --mp-radius-md: 12px;
   --mp-radius-lg: 18px;
   --mp-radius-xl: 24px;
   --mp-radius-pill: 999px;
+
+  /* Elevation */
   --mp-shadow-card: 0 2px 10px rgba(50, 30, 22, 0.05);
   --mp-shadow-raised: 0 8px 24px rgba(50, 30, 22, 0.08);
 
-  --mp-font-display: "Fraunces", Georgia, serif;
-  --mp-font-ui: "Plus Jakarta Sans", sans-serif;
-  --mp-font-nepali: "Noto Sans Devanagari", sans-serif;
-  --mp-font-mono: "JetBrains Mono", monospace;
-
+  /* Semantic component tokens */
   --mp-page-bg: var(--mp-ivory-050);
   --mp-surface: var(--mp-paper);
   --mp-surface-muted: var(--mp-ivory-100);
@@ -87,8 +82,8 @@ html {
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-paper);
-    color: var(--color-ink);
+    background-color: var(--mp-page-bg);
+    color: var(--mp-text);
     scroll-behavior: smooth;
   }
 
@@ -96,6 +91,7 @@ html {
   h2,
   h3 {
     text-wrap: balance;
+    font-family: var(--font-display);
   }
 
   .tabular-nums {
@@ -104,18 +100,41 @@ html {
 
   .editorial-select {
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231C1917' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23241D1B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.65rem center;
     background-size: 0.85rem;
     padding-right: 1.9rem;
   }
+
+  /* Focus-visible ring utility for all interactive elements */
+  button,
+  a,
+  [role="button"],
+  [role="tab"],
+  select,
+  input,
+  textarea {
+    outline: none;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  [role="button"]:focus-visible,
+  [role="tab"]:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--mp-red-400);
+    outline-offset: 3px;
+    box-shadow: none;
+  }
 }
 
 @keyframes todayPulse {
-  0% { box-shadow: 0 0 0 0 rgba(158, 42, 11, 0.45); }
-  70% { box-shadow: 0 0 0 10px rgba(158, 42, 11, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(158, 42, 11, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(165, 45, 37, 0.45); }
+  70% { box-shadow: 0 0 0 10px rgba(165, 45, 37, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(165, 45, 37, 0); }
 }
 
 .pulse-today {
@@ -130,6 +149,207 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ── Glassmorphism utilities ── */
+
+.glass-surface {
+  background: var(--mp-glass-bg);
+  border: 1px solid var(--mp-glass-border);
+  box-shadow: var(--mp-glass-shadow);
+  -webkit-backdrop-filter: blur(var(--mp-glass-blur));
+  backdrop-filter: blur(var(--mp-glass-blur));
+}
+
+@supports not ((backdrop-filter: blur(1px))) {
+  .glass-surface {
+    background: var(--mp-glass-bg-strong);
+  }
+}
+
+.glass-surface--strong {
+  background: var(--mp-glass-bg-strong);
+  border: 1px solid var(--mp-glass-border);
+  box-shadow: var(--mp-glass-shadow);
+  -webkit-backdrop-filter: blur(var(--mp-glass-blur-strong));
+  backdrop-filter: blur(var(--mp-glass-blur-strong));
+}
+
+.glass-surface--soft {
+  background: var(--mp-glass-bg-soft);
+  border: 1px solid var(--mp-glass-border);
+  box-shadow: var(--mp-glass-shadow);
+  -webkit-backdrop-filter: blur(var(--mp-glass-blur));
+  backdrop-filter: blur(var(--mp-glass-blur));
+}
+
+@supports not ((backdrop-filter: blur(1px))) {
+  .glass-surface--strong {
+    background: var(--mp-glass-bg-strong);
+  }
+  .glass-surface--soft {
+    background: var(--mp-paper);
+  }
+}
+
+/* ── Button primitives ── */
+
+.button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border-radius: var(--mp-radius-md);
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--mp-primary);
+  border: 1px solid var(--mp-primary);
+  transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.button-primary:hover {
+  background: var(--mp-primary-hover);
+  border-color: var(--mp-primary-hover);
+}
+
+.button-primary:active {
+  transform: scale(0.985);
+}
+
+.button-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border-radius: var(--mp-radius-md);
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--mp-ink-900);
+  background: var(--mp-paper);
+  border: 1px solid var(--mp-border);
+  transition: background-color 160ms ease, border-color 160ms ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.button-secondary:hover {
+  background: var(--mp-primary-soft);
+  border-color: var(--mp-primary);
+}
+
+.button-tertiary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: var(--mp-radius-md);
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--mp-primary);
+  background: transparent;
+  border: none;
+  transition: background-color 160ms ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.button-tertiary:hover {
+  background: var(--mp-primary-soft);
+}
+
+.button-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--mp-radius-md);
+  border: 1px solid var(--mp-border);
+  background: var(--mp-paper);
+  color: var(--mp-ink-900);
+  transition: background-color 160ms ease, border-color 160ms ease;
+  cursor: pointer;
+}
+
+.button-icon:hover {
+  background: var(--mp-surface-muted);
+  border-color: var(--mp-primary);
+}
+
+.button-icon--active {
+  background: var(--mp-primary);
+  border-color: var(--mp-primary);
+  color: #ffffff;
+}
+
+/* ── Shadow utilities ── */
+
+.shadow-card {
+  box-shadow: var(--mp-shadow-card);
+}
+
+.shadow-raised {
+  box-shadow: var(--mp-shadow-raised);
+}
+
+.shadow-glass {
+  box-shadow: var(--mp-glass-shadow);
+}
+
+/* ── Calendar cell surface utilities ── */
+
+.calendar-cell-base {
+  background: var(--mp-paper);
+  border-radius: var(--mp-radius-md);
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.calendar-cell--today {
+  background: var(--mp-red-050);
+  box-shadow: inset 0 0 0 1.5px var(--mp-red-500);
+  border-radius: var(--mp-radius-md);
+}
+
+.calendar-cell--selected {
+  background: var(--mp-red-100);
+  box-shadow: inset 0 0 0 1.5px var(--mp-red-600);
+  border-radius: var(--mp-radius-md);
+}
+
+.calendar-cell--saturday {
+  background: var(--mp-surface-muted);
+  border-radius: var(--mp-radius-md);
+}
+
+.calendar-cell--hover:hover:not(.calendar-cell--today):not(.calendar-cell--selected) {
+  background: var(--mp-primary-soft);
+}
+
+.calendar-event--festival {
+  color: #7A4B0C;
+  background: var(--mp-saffron-100);
+  border: 1px solid rgba(217, 154, 50, 0.25);
+  border-radius: 4px;
+}
+
+.calendar-event--holiday {
+  color: var(--mp-red-600);
+  background: var(--mp-red-050);
+  border-radius: 4px;
 }
 
 @page {
