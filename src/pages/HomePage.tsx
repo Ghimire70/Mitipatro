@@ -87,7 +87,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href="/aaja-ko-miti"
+              href="/aaja-ko-miti" 
               onClick={(e) => handleLink(e, '/aaja-ko-miti')}
               className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#9A3412] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#7C2D12] whitespace-nowrap shrink-0"
             >
