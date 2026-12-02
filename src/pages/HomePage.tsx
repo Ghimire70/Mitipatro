@@ -18,6 +18,7 @@ interface HomePageProps {
   nowMs?: number;
   onNavigate: (path: string) => void;
   rashifalIndexingEnabled?: boolean;
+  jyotishIndexingEnabled?: boolean;
 }
 
 export const HomePage: React.FC<HomePageProps> = ({
@@ -25,6 +26,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   nowMs,
   onNavigate,
   rashifalIndexingEnabled = false,
+  jyotishIndexingEnabled = false,
 }) => {
   const today = useMemo(() => getTodayNepal(nowMs !== undefined ? new Date(nowMs) : undefined), [nowMs]);
   const { locale, t } = useLocale();
@@ -115,6 +117,30 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* Reserved Top Leaderboard Ad Slot (Zero CLS) */}
+      {jyotishIndexingEnabled && (
+        <div className="mt-8 rounded-xl border border-stone-200 bg-white p-6 shadow-xs sm:p-6 lg:p-8">
+          <h2 className="font-display text-xl font-semibold text-stone-900 mb-4">
+            {locale === 'ne' ? 'एआई ज्योतिष' : 'AI Jyotish'}
+          </h2>
+          <p className="text-sm text-stone-600 mb-4">
+            {locale === 'ne'
+              ? 'अपनी जन्मपत्री गणना गर्नुहोस् - लग्न, ग्रहस्थिति, दशा र योगहरू देखि एआईले संचालित फलादेश'
+              : 'Generate your Janma Patree (Birth Chart) - See Lagna, planetary positions, dashas, and yogas with AI-powered guidance'}
+          </p>
+          <div className="flex gap-3">
+            <a
+              href="/kundali"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/kundali');
+              }}
+              className="flex-1 rounded-md bg-[#9A3412] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#7C2D12] whitespace-nowrap shrink-0"
+            >
+              {locale === 'ne' ? 'कुण्डली बनाउनुहोस्' : 'Generate Kundali'}
+            </a>
+          </div>
+        </div>
+      )}
       <div className="mt-6">
         <AdSlot variant="leaderboard" />
       </div>
