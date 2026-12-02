@@ -9,6 +9,7 @@ interface HeaderProps {
   onNavigate: (path: string) => void;
   rashifalIndexingEnabled?: boolean;
   panchangIndexingEnabled?: boolean;
+  jyotishIndexingEnabled?: boolean;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -16,6 +17,7 @@ export const Header: React.FC<HeaderProps> = ({
   onNavigate,
   rashifalIndexingEnabled = false,
   panchangIndexingEnabled = false,
+  jyotishIndexingEnabled = false,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { locale, toggleLocale, t } = useLocale();
@@ -26,6 +28,7 @@ export const Header: React.FC<HeaderProps> = ({
     { label: t('navigation.holidays'), path: `/holidays/${CURRENT_BS_YEAR}` },
     ...(rashifalIndexingEnabled ? [{ label: t('navigation.rashifal'), path: '/rashifal' }] : []),
     ...(panchangIndexingEnabled ? [{ label: t('navigation.panchang'), path: '/panchang' }] : []),
+    ...(jyotishIndexingEnabled ? [{ label: t('navigation.kundali'), path: '/kundali' }] : []),
     { label: t('navigation.about'), path: '/about' },
     { label: t('navigation.contact'), path: '/contact' },
   ];

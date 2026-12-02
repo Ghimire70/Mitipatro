@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { AlertCircle, Calendar, Clock, MapPin, Sparkles } from 'lucide-react';
+import { AlertCircle, Calendar, Clock, Loader2, MapPin, Sparkles, Sun, Moon } from 'lucide-react';
 import { calculateJyotishChart } from '../../lib/jyotish/ephemeris.js';
+import { bsToAd, getTodayNepal } from '../../lib/bsConverter.js';
 import type {
   BirthDetails,
   JyotishCalculationResult,
@@ -37,7 +38,12 @@ function formatAngle(value: number): string {
 
 export const KundaliPage: React.FC<KundaliPageProps> = () => {
   const { locale, t } = useLocale();
+  const today = useMemo(() => getTodayNepal(), []);
+  const [useBs, setUseBs] = useState(locale === 'ne');
   const [adDate, setAdDate] = useState('2000-01-01');
+  const [bsYear, setBsYear] = useState(String(today.bs.year));
+  const [bsMonth, setBsMonth] = useState(String(today.bs.month).padStart(2, '0'));
+  const [bsDay, setBsDay] = useState(String(today.bs.day).padStart(2, '0'));
   const [birthTime, setBirthTime] = useState('06:00');
   const [locationName, setLocationName] = useState('Kathmandu');
   const [chart, setChart] = useState<{
@@ -46,6 +52,7 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
     clientChart: JyotishClientChart;
   } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [isCalculating, setIsCalculating] = useState(false);
 
   const location = useMemo(
     () => ALL_LOCATIONS.find((item) => item.name === locationName) ?? ALL_LOCATIONS[0],
@@ -54,25 +61,58 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
 
   const calculateChart = () => {
     setError(null);
-    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(adDate);
-    if (!match || !/^([01]\d|2[0-3]):[0-5]\d$/.test(birthTime)) {
-      setError(t('errors.invalidBirthDetails'));
-      return;
-    }
-
-    const birthDetails: BirthDetails = {
-      birthDateAd: {
-        year: Number(match[1]),
-        month: Number(match[2]),
-        day: Number(match[3]),
-      },
-      birthDateBs: null,
-      birthTime,
-      timeZone: location.timezone,
-      location,
-    };
-
+    setIsCalculating(true);
     try {
+      let birthDateAd: { year: number; month: number; day: number } | null = null;
+      let birthDateBs: { year: number; month: number; day: number } | null = null;
+
+      if (useBs) {
+        const by = Number(bsYear);
+        const bm = Number(bsMonth);
+        const bd = Number(bsDay);
+        if (!/^\d{4}$/.test(bsYear) || !/^\d{1,2}$/.test(bsMonth) || !/^\d{1,2}$/.test(bsDay)) {
+          setError(t('errors.invalidBirthDetails'));
+          setIsCalculating(false);
+          return;
+        }
+        if (by < 2000 || by > 2090 || bm < 1 || bm > 12 || bd < 1 || bd > 32) {
+          setError(t('errors.invalidBirthDetails'));
+          setIsCalculating(false);
+          return;
+        }
+        let ad: { year: number; month: number; day: number };
+        try {
+          const converted = bsToAd(by, bm, bd);
+          ad = { year: converted.year, month: converted.month, day: converted.day };
+        } catch {
+          setError(t('errors.invalidBirthDetails'));
+          setIsCalculating(false);
+          return;
+        }
+        birthDateAd = ad;
+        birthDateBs = { year: by, month: bm, day: bd };
+      } else {
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(adDate);
+        if (!match || !/^([01]\d|2[0-3]):[0-5]\d$/.test(birthTime)) {
+          setError(t('errors.invalidBirthDetails'));
+          setIsCalculating(false);
+          return;
+        }
+        birthDateAd = {
+          year: Number(match[1]),
+          month: Number(match[2]),
+          day: Number(match[3]),
+        };
+      }
+
+      const birthDetails: BirthDetails = {
+        birthDateAd,
+        birthDateBs,
+        birthTime,
+        timeZone: location.timezone,
+        location,
+      };
+
       const result = calculateJyotishChart(birthDetails, {
         ayanamshaMode: 'lahiri',
         referenceNow: new Date(),
@@ -89,6 +129,8 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
       });
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : t('errors.chartCalculationFailed'));
+    } finally {
+      setIsCalculating(false);
     }
   };
 
@@ -129,20 +171,88 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
 
       <section className="mt-8 rounded-xl border border-stone-200 bg-white p-5 shadow-xs sm:p-6">
         <h2 className="font-display text-xl font-semibold text-stone-900">{t('kundali.birthDetails')}</h2>
+        <div className="mt-4 flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setUseBs(false)}
+            className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+              useBs
+                ? 'border-stone-200 bg-stone-100 text-stone-600'
+                : 'border-[#9A3412] bg-[#9A3412]/10 text-[#9A3412]'
+            }`}
+          >
+            <Sun className="h-4 w-4 mr-1.5" aria-hidden="true" /> AD
+          </button>
+          <button
+            type="button"
+            onClick={() => setUseBs(true)}
+            className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
+              useBs
+                ? 'border-[#9A3412] bg-[#9A3412]/10 text-[#9A3412]'
+                : 'border-stone-200 bg-stone-100 text-stone-600'
+            }`}
+          >
+            <Moon className="h-4 w-4 mr-1.5" aria-hidden="true" /> BS
+          </button>
+          <span className="text-xs text-stone-400 ml-auto">
+            {useBs ? 'विक्रम संवत्' : 'Gregorian (AD)'}
+          </span>
+        </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <div>
-            <label htmlFor="kundali-date" className="block text-xs font-medium text-stone-600">
-              <Calendar className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />
-              {t('kundali.birthDate')} (AD)
-            </label>
-            <input
-              id="kundali-date"
-              type="date"
-              value={adDate}
-              onChange={(event) => setAdDate(event.target.value)}
-              className="mt-1.5 h-11 w-full rounded-md border border-stone-300 bg-white px-3 text-sm text-stone-900 focus:border-[#9A3412] focus:outline-none"
-            />
-          </div>
+          {useBs ? (
+            <>
+              <div>
+                <label htmlFor="kundali-bs-year" className="block text-xs font-medium text-stone-600">
+                  {t('kundali.bsYear')}
+                </label>
+                <input
+                  id="kundali-bs-year"
+                  type="text"
+                  value={bsYear}
+                  onChange={(event) => setBsYear(event.target.value.replace(/\D/g, ''))}
+                  className="mt-1.5 h-11 w-full rounded-md border border-stone-300 bg-white px-3 text-sm text-stone-900 focus:border-[#9A3412] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label htmlFor="kundali-bs-month" className="block text-xs font-medium text-stone-600">
+                  {t('kundali.bsMonth')}
+                </label>
+                <input
+                  id="kundali-bs-month"
+                  type="text"
+                  value={bsMonth}
+                  onChange={(event) => setBsMonth(event.target.value.replace(/\D/g, ''))}
+                  className="mt-1.5 h-11 w-full rounded-md border border-stone-300 bg-white px-3 text-sm text-stone-900 focus:border-[#9A3412] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label htmlFor="kundali-bs-day" className="block text-xs font-medium text-stone-600">
+                  {t('kundali.bsDay')}
+                </label>
+                <input
+                  id="kundali-bs-day"
+                  type="text"
+                  value={bsDay}
+                  onChange={(event) => setBsDay(event.target.value.replace(/\D/g, ''))}
+                  className="mt-1.5 h-11 w-full rounded-md border border-stone-300 bg-white px-3 text-sm text-stone-900 focus:border-[#9A3412] focus:outline-none"
+                />
+              </div>
+            </>
+          ) : (
+            <div>
+              <label htmlFor="kundali-date" className="block text-xs font-medium text-stone-600">
+                <Calendar className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />
+                {t('kundali.birthDate')} (AD)
+              </label>
+              <input
+                id="kundali-date"
+                type="date"
+                value={adDate}
+                onChange={(event) => setAdDate(event.target.value)}
+                className="mt-1.5 h-11 w-full rounded-md border border-stone-300 bg-white px-3 text-sm text-stone-900 focus:border-[#9A3412] focus:outline-none"
+              />
+            </div>
+          )}
           <div>
             <label htmlFor="kundali-time" className="block text-xs font-medium text-stone-600">
               <Clock className="mr-1 inline h-3.5 w-3.5" aria-hidden="true" />
@@ -182,9 +292,24 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
         <button
           type="button"
           onClick={calculateChart}
-          className="mt-5 inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#9A3412] px-4 py-2 text-sm font-semibold text-white hover:bg-[#7C2D12]"
+          disabled={isCalculating}
+          className={`mt-5 inline-flex min-h-[44px] items-center justify-center rounded-md px-4 py-2 text-sm font-semibold transition-colors ${
+            isCalculating
+              ? 'border-stone-200 bg-stone-100 text-stone-400 disabled:cursor-not-allowed disabled:opacity-60'
+              : 'bg-[#9A3412] text-white hover:bg-[#7C2D12]'
+          }`}
         >
-          {t('kundali.calculate')}
+          {isCalculating ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin mr-2" aria-hidden="true" />
+              {t('loadingStates.chart')}
+            </>
+          ) : (
+            <>
+              <Sparkles className="h-4 w-4 mr-2" aria-hidden="true" />
+              {t('kundali.calculate')}
+            </>
+          )}
         </button>
       </section>
 

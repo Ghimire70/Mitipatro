@@ -10,6 +10,7 @@ interface FooterProps {
   onNavigate: (path: string) => void;
   rashifalIndexingEnabled?: boolean;
   panchangIndexingEnabled?: boolean;
+  jyotishIndexingEnabled?: boolean;
 }
 
 export const Footer: React.FC<FooterProps> = ({
@@ -17,6 +18,7 @@ export const Footer: React.FC<FooterProps> = ({
   onNavigate,
   rashifalIndexingEnabled = false,
   panchangIndexingEnabled = false,
+  jyotishIndexingEnabled = false,
 }) => {
   const { locale, t } = useLocale();
   const copyrightYear = getTodayNepal(nowMs !== undefined ? new Date(nowMs) : undefined).ad.year;
@@ -67,6 +69,13 @@ export const Footer: React.FC<FooterProps> = ({
                 <li>
                   <a href="/panchang" onClick={(e) => handleLink(e, '/panchang')} className="hover:text-terracotta hover:underline transition-colors">
                     {t('footer.panchang')}
+                  </a>
+                </li>
+              )}
+              {jyotishIndexingEnabled && (
+                <li>
+                  <a href="/kundali" onClick={(e) => handleLink(e, '/kundali')} className="hover:text-terracotta hover:underline transition-colors whitespace-nowrap shrink-0">
+                    {t('footer.kundali')}
                   </a>
                 </li>
               )}

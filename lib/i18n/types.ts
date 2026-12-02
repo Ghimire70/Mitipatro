@@ -29,6 +29,9 @@ export interface LocaleDictionary {
     birthDate: string;
     birthTime: string;
     birthPlace: string;
+    bsYear: string;
+    bsMonth: string;
+    bsDay: string;
     calculate: string;
     chartSummary: string;
     lagna: string;
@@ -74,6 +77,7 @@ export interface LocaleDictionary {
     rashifal: string;
     panchang: string;
     converter: string;
+    kundali: string;
     dateDifference: string;
     ageCalculator: string;
     numberConverter: string;

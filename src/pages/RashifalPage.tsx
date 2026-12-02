@@ -50,7 +50,8 @@ export const RashifalPage: React.FC<{
   nowMs?: number;
   onNavigate: (path: string) => void;
   rashifalIndexingEnabled?: boolean;
-}> = ({ faqs, nowMs, onNavigate, rashifalIndexingEnabled = false }) => {
+  jyotishIndexingEnabled?: boolean;
+}> = ({ faqs, nowMs, onNavigate, rashifalIndexingEnabled = false, jyotishIndexingEnabled = false }) => {
   const { locale, t } = useLocale();
   const today = useMemo(
     () => getTodayNepal(nowMs !== undefined ? new Date(nowMs) : undefined),
@@ -303,6 +304,23 @@ export const RashifalPage: React.FC<{
               २००० देखि २०९० वि.सं. सम्मका मिति रूपान्तरण
             </span>
           </a>
+          {jyotishIndexingEnabled && (
+            <a
+              href="/kundali"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/kundali');
+              }}
+              className="rounded-lg border border-stone-200 bg-white p-4 transition-colors hover:border-[#9A3412]"
+            >
+              <span className="block font-semibold text-stone-900 text-sm">
+                तपाईंको कुण्डली बनाउनुहोस् (Create your Kundali)
+              </span>
+              <span className="block text-xs text-stone-500 mt-1">
+                लग्न, ग्रहस्थिति र दशा सहितको जन्मपत्री गणना गर्नुहोस्
+              </span>
+            </a>
+          )}
         </div>
       </section>
 

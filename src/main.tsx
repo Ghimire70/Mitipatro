@@ -22,7 +22,14 @@ const clientRashifalIndexingEnabled =
     ? true
     : !['false', '0', 'off', 'no'].includes(String(viteRashifal).trim().toLowerCase());
 
+const viteJyotish = viteEnv.VITE_JYOTISH_INDEXING_ENABLED;
+const clientJyotishIndexingEnabled =
+  viteJyotish !== undefined && viteJyotish !== null && viteJyotish !== ''
+    ? !['false', '0', 'off', 'no'].includes(String(viteJyotish).trim().toLowerCase())
+    : false;
+
 const rashifalIndexingEnabled = ssrData?.rashifalIndexingEnabled ?? clientRashifalIndexingEnabled;
+const jyotishIndexingEnabled = ssrData?.jyotishIndexingEnabled ?? clientJyotishIndexingEnabled;
 
 const appElement = (
   <App
@@ -38,7 +45,7 @@ const appElement = (
     converterToolsIndexingEnabled={ssrData?.converterToolsIndexingEnabled}
     rashifalIndexingEnabled={rashifalIndexingEnabled}
     panchangIndexingEnabled={ssrData?.panchangIndexingEnabled}
-    jyotishIndexingEnabled={ssrData?.jyotishIndexingEnabled}
+    jyotishIndexingEnabled={jyotishIndexingEnabled}
   />
 );
 

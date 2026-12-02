@@ -228,13 +228,13 @@ export default function App({
       return <KundaliPage onNavigate={navigate} />;
     }
     if (currentPath === '/rashifal' || currentPath === '/rashifal/daily') {
-      return <RashifalPage faqs={seo.faqs} nowMs={nowMs} onNavigate={navigate} rashifalIndexingEnabled={rashifalIndexingEnabled} />;
+      return <RashifalPage faqs={seo.faqs} nowMs={nowMs} onNavigate={navigate} rashifalIndexingEnabled={rashifalIndexingEnabled} jyotishIndexingEnabled={jyotishIndexingEnabled} />;
     }
     if (currentPath === '/rashifal/weekly') {
-      return <RashifalPage faqs={seo.faqs} nowMs={nowMs} onNavigate={navigate} rashifalIndexingEnabled={rashifalIndexingEnabled} />;
+      return <RashifalPage faqs={seo.faqs} nowMs={nowMs} onNavigate={navigate} rashifalIndexingEnabled={rashifalIndexingEnabled} jyotishIndexingEnabled={jyotishIndexingEnabled} />;
     }
     if (currentPath === '/rashifal/monthly') {
-      return <RashifalPage faqs={seo.faqs} nowMs={nowMs} onNavigate={navigate} rashifalIndexingEnabled={rashifalIndexingEnabled} />;
+      return <RashifalPage faqs={seo.faqs} nowMs={nowMs} onNavigate={navigate} rashifalIndexingEnabled={rashifalIndexingEnabled} jyotishIndexingEnabled={jyotishIndexingEnabled} />;
     }
     const periodRashiMatch = /^\/rashifal\/(daily|weekly|monthly)\/([a-z]+)$/i.exec(currentPath);
     if (periodRashiMatch) {
@@ -247,6 +247,7 @@ export default function App({
             nowMs={nowMs}
             onNavigate={navigate}
             rashifalIndexingEnabled={rashifalIndexingEnabled}
+            jyotishIndexingEnabled={jyotishIndexingEnabled}
           />
         );
       }
@@ -261,6 +262,7 @@ export default function App({
             nowMs={nowMs}
             onNavigate={navigate}
             rashifalIndexingEnabled={rashifalIndexingEnabled}
+            jyotishIndexingEnabled={jyotishIndexingEnabled}
           />
         );
       }
@@ -395,6 +397,7 @@ export default function App({
           onNavigate={navigate}
           rashifalIndexingEnabled={rashifalIndexingEnabled}
           panchangIndexingEnabled={panchangIndexingEnabled}
+          jyotishIndexingEnabled={jyotishIndexingEnabled}
         />
         <main id="main-content" className="flex-1">
           {renderPage()}
@@ -404,6 +407,7 @@ export default function App({
           onNavigate={navigate}
           rashifalIndexingEnabled={rashifalIndexingEnabled}
           panchangIndexingEnabled={panchangIndexingEnabled}
+          jyotishIndexingEnabled={jyotishIndexingEnabled}
         />
         </div>
       </AdSettingsContext.Provider>
