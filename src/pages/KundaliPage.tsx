@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { AlertCircle, Calendar, Clock, Loader2, MapPin, Sparkles, Sun, Moon } from 'lucide-react';
 import { calculateJyotishChart } from '../../lib/jyotish/ephemeris.js';
 import { bsToAd, getTodayNepal } from '../../lib/bsConverter.js';
@@ -13,6 +13,8 @@ import { AiReadingPanel } from '../components/jyotish/AiReadingPanel.js';
 import { AskJyotishBox } from '../components/jyotish/AskJyotishBox.js';
 import { MultiDashaTabs } from '../components/jyotish/MultiDashaTabs.js';
 import { PlanetaryPositionsTable } from '../components/jyotish/PlanetaryPositionsTable.js';
+import { KundaliModeTabs, type KundaliMode } from '../components/jyotish/KundaliModeTabs.js';
+import { KundaliMatchPanel } from '../components/jyotish/KundaliMatchPanel.js';
 import { useLocale } from '../../contexts/LocaleContext';
 import { formatLocaleNumber } from '../../lib/i18n/format';
 import { useJyotishReading } from '../../hooks/useJyotishReading.js';
@@ -53,6 +55,22 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
   } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
+  const [mode, setMode] = useState<KundaliMode>('single');
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('tab') === 'match') setMode('match');
+    if (params.has('tab')) {
+      params.delete('tab');
+      const query = params.toString();
+      window.history.replaceState(
+        null,
+        '',
+        `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`,
+      );
+    }
+  }, []);
 
   const location = useMemo(
     () => ALL_LOCATIONS.find((item) => item.name === locationName) ?? ALL_LOCATIONS[0],
@@ -162,13 +180,19 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
           id="kundali-heading"
           className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#241D1B] sm:text-4xl"
         >
-          {t('kundali.title')}
+          {mode === 'match' ? t('kundali.match.title') : t('kundali.title')}
         </h1>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-[#514541]">
-          {t('kundali.subtitle')}
+          {mode === 'match' ? t('kundali.match.subtitle') : t('kundali.subtitle')}
         </p>
       </section>
 
+      <div className="mt-6">
+        <KundaliModeTabs mode={mode} onChange={setMode} />
+      </div>
+
+      {mode === 'single' && (
+        <div role="tabpanel" id="kundali-panel-single" aria-labelledby="kundali-tab-single">
       <section className="mt-8 surface-raised">
         <h2 className="font-display text-xl font-semibold text-[#241D1B]">{t('kundali.birthDetails')}</h2>
         <div className="mt-4 flex items-center gap-3">
@@ -381,6 +405,10 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
           </div>
         </div>
       )}
+        </div>
+      )}
+
+      {mode === 'match' && <KundaliMatchPanel />}
     </div>
   );
 };

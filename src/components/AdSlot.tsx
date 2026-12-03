@@ -45,7 +45,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({ variant, slotLabel = 'Advertisem
   return (
     <aside
       aria-label={slotLabel}
-      className={`${dimensions} flex flex-col items-center justify-center rounded-xl border border-hairline bg-sand/70 px-4 py-5 text-center`}
+      className={`${dimensions} flex flex-col items-center justify-center rounded-xl border border-[#E9DED7] bg-[#F8F3ED]/70 px-4 py-5 text-center`}
     >
       <ins
         className="adsbygoogle"

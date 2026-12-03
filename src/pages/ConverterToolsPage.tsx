@@ -76,8 +76,8 @@ const BsDateFields: React.FC<BsDateFieldsProps> = ({ id, label, value, onChange 
   };
 
   return (
-    <fieldset className="rounded-lg border border-stone-200 p-4">
-      <legend className="px-1 text-sm font-semibold text-stone-800">{label}</legend>
+    <fieldset className="surface-card p-4 sm:p-5">
+      <legend className="px-1 text-xs font-semibold tracking-wider uppercase text-[#82756F]">{label}</legend>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div>
           <label htmlFor={`${id}-year`} className="block text-xs font-medium text-stone-600">
@@ -237,7 +237,7 @@ export const ConverterToolsPage: React.FC<ConverterToolsPageProps> = ({
           <BsDateFields id="difference-to" label="To date" value={toDate} onChange={setToDate} />
           <div className="border-t border-stone-200 pt-4" aria-live="polite">
             {calculationError ? (
-              <p role="alert" className="text-sm font-medium text-red-800">{calculationError}</p>
+              <p role="alert" className="text-sm font-medium text-[#84251F]">{calculationError}</p>
             ) : (
               <p className="text-lg font-semibold text-stone-900">
                 {typeof dateResult === 'number' ? dateResult : null} elapsed {dateResult === 1 ? 'day' : 'days'}
@@ -259,7 +259,7 @@ export const ConverterToolsPage: React.FC<ConverterToolsPageProps> = ({
           </p>
           <div className="border-t border-stone-200 pt-4" aria-live="polite">
             {calculationError ? (
-              <p role="alert" className="text-sm font-medium text-red-800">{calculationError}</p>
+              <p role="alert" className="text-sm font-medium text-[#84251F]">{calculationError}</p>
             ) : (
               <p className="text-lg font-semibold text-stone-900">
                 {dateResult && typeof dateResult !== 'number' && (
@@ -293,14 +293,14 @@ export const ConverterToolsPage: React.FC<ConverterToolsPageProps> = ({
               />
               <button
                 type="submit"
-                className="min-h-11 rounded-md bg-[#9A3412] px-4 py-2 text-sm font-semibold text-white hover:bg-[#7C2D12] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A3412]"
+                className="button-primary min-h-11 rounded-md px-4 py-2 text-sm font-semibold whitespace-nowrap shrink-0"
               >
                 Convert number
               </button>
             </div>
           </form>
           {numberError ? (
-            <p role="alert" className="mt-4 text-sm font-medium text-red-800">{numberError}</p>
+            <p role="alert" className="mt-4 text-sm font-medium text-[#84251F]">{numberError}</p>
           ) : (
             <dl className="mt-5 grid gap-3 border-t border-stone-200 pt-5 sm:grid-cols-3" aria-live="polite">
               <div>

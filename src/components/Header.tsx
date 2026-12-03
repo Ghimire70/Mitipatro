@@ -42,8 +42,8 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="print-hidden sticky top-0 z-40 glass-surface--prominent glass-edge-highlight border-b border-white/60 shadow-ambient">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8 h-20">
-        {/* Zone 1: Brand wordmark + BS-year badge */}
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8 h-20">
+        {/* Zone 1: Brand wordmark + BS-year badge — shifted left */}
         <a
           href="/"
           onClick={(e) => handleLinkClick(e, '/')}
@@ -58,10 +58,10 @@ export const Header: React.FC<HeaderProps> = ({
           </span>
         </a>
 
-        {/* Zone 2: Centered nav links */}
+        {/* Zone 2: Nav links — balanced with balanced spacing */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-1 text-sm font-medium text-[#514541] whitespace-nowrap shrink-0 lg:gap-3"
+          className="hidden md:flex items-center gap-2 text-sm font-medium text-[#514541] whitespace-nowrap shrink-0 lg:gap-3"
         >
           {navLinks.map((item) => {
             const isActive =
@@ -93,7 +93,7 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={toggleLocale}
             aria-label={locale === 'en' ? 'Switch to Nepali' : 'Switch to English'}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 py-2 text-xs font-semibold text-[#241D1B] hover:bg-[#F8F3ED] hover:border-[#A52D25] transition-colors focus-visible:outline-none"
+            className="button-secondary inline-flex min-h-[44px] items-center justify-center rounded-lg px-3 py-2 text-xs font-semibold focus-visible:outline-none"
           >
             {locale === 'en' ? 'EN | नेपाली' : 'नेपाली | EN'}
           </button>
@@ -101,16 +101,16 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Open navigation drawer"
-            className="md:hidden inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 py-2 text-xs font-semibold text-[#241D1B] hover:bg-[#F8F3ED] transition-colors focus-visible:outline-none"
+            className="button-secondary md:hidden inline-flex min-h-[44px] items-center justify-center rounded-lg px-3 py-2 text-xs font-semibold transition-colors focus-visible:outline-none"
           >
-            {t('navigation.holidays')}
+            Holidays
           </button>
           <a
             href="/date-converter"
             onClick={(e) => handleLinkClick(e, '/date-converter')}
-            className="hidden sm:inline-flex min-h-[46px] items-center justify-center px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#A52D25] border border-[#A52D25] rounded-lg shadow-sm hover:bg-[#84251F] hover:border-[#84251F] active:scale-[0.985] whitespace-nowrap shrink-0 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30]"
+            className="button-primary sm:inline-flex min-h-[46px] items-center justify-center px-4 py-2 text-sm sm:text-sm font-semibold text-white rounded-lg whitespace-nowrap shrink-0 transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30]"
           >
-            {t('navigation.dateConverter')}
+            Date Converter
           </a>
         </div>
       </div>
@@ -143,7 +143,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="mt-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E9DED7] bg-[#FFFFFF] text-[#241D1B] hover:bg-[#F8F3ED] transition-colors focus-visible:outline-none"
+            className="button-secondary mt-4 inline-flex h-11 w-11 items-center justify-center rounded-xl focus-visible:outline-none"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>

@@ -290,7 +290,7 @@ export const PanchangPage: React.FC<PanchangPageProps> = ({
               )}
               {elementCard(
                 locale === 'ne' ? 'नक्षत्र' : 'Nakshatra',
-                <Star className="h-5 w-5 text-amber-500" aria-hidden="true" />,
+                <Star className="h-5 w-5 text-[#D99A32]" aria-hidden="true" />,
                 `${panchanga.nakshatra.name} (${locale === 'ne' ? 'पाद' : 'Pada'} ${panchanga.nakshatra.pada})`,
                 locale === 'ne'
                   ? `अन्त्य: ${formatKathmanduTime(panchanga.nakshatra.end?.kathmanduDisplay)} · अर्को: ${panchanga.nakshatra.nextName}`
@@ -299,7 +299,7 @@ export const PanchangPage: React.FC<PanchangPageProps> = ({
               )}
               {elementCard(
                 locale === 'ne' ? 'योग' : 'Yoga',
-                <Star className="h-5 w-5 text-violet-500" aria-hidden="true" />,
+                <Star className="h-5 w-5 text-[#A52D25]" aria-hidden="true" />,
                 panchanga.yoga.name,
                 locale === 'ne'
                   ? `अन्त्य: ${formatKathmanduTime(panchanga.yoga.end?.kathmanduDisplay)} · अर्को: ${panchanga.yoga.nextName}`

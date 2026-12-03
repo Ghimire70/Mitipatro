@@ -191,7 +191,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
             <button
               disabled={page >= totalPages - 1}
               onClick={() => setPage((p) => Math.min(p + 1, totalPages - 1))}
-              className="px-3 py-1.5 rounded-md text-sm font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none bg-[#9A3412] text-white hover:bg-[#7C2D12]"
+              className="button-primary px-3 py-1.5 rounded-md text-sm font-semibold text-white whitespace-nowrap shrink-0"
             >
               Next
             </button>

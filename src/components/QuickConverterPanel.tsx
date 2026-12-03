@@ -379,8 +379,8 @@ export const QuickConverterPanel: React.FC<QuickConverterPanelProps> = ({
             <span>{activeResult.error}</span>
           </div>
         ) : (
-          <div className="rounded-xl bg-[#FFFFFF] border border-[#E9DED7] p-4 sm:p-5 shadow-xs">
-            <div className="flex flex-col gap-4">
+          <div className="rounded-xl bg-[#FFFFFF] border border-[#E9DED7] p-4 sm:p-5 shadow-xs pb-2">
+            <div className="flex flex-col gap-4 pt-1">
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#82756F]">

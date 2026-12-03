@@ -16,11 +16,11 @@ Working rules
 
 Status (update after each stage)
 - Stages 1 to 7 are committed.
-- Stage 8 modules (planetaryTransitions, retrograde, lunarNodes) are committed on branch stage8-salvage (commit e7b45f5) with internal tests only, not validated against any external source, and are not accepted.
+- Stage 8 modules (planetaryTransitions, retrograde, lunarNodes) are present on branch main (also identical on salvage branch stage8-salvage) with BOTH internal non-independent tests AND partial independent reference tests (vedicmarga.com, Kathmandu, NPT, Lahiri; day-granularity; site disclaims not official patro); modules are not exported from lib/astronomy/index.ts; no consumers wired; NOT accepted, NOT official, NOT fully validated.
 - The round-botany worktree is retired; a backup zip is on the Desktop.
 - Open items:
   - Stage 7 element assertions — DONE: tithi, nakshatra, yoga, karana asserted at sunrise (name, paksha/pada, end within 3 min) against vedicmarga.com reference rows in tests/astronomy/panchanga.reference.test.ts (6 rows, all pass). Stale test.todo stub removed from tests/astronomy/planetaryTransitions.test.ts (file restored to its committed planetary-transition tests).
-  - Stage 8 independent references — DONE against vedicmarga.com (Kathmandu, NPT, Lahiri ayanamsa, day-granularity dates; site says "computed to the minute" but publishes dates only):
+  - Stage 8 independent references — PARTIAL; listed checks pass against vedicmarga.com (Kathmandu, NPT, Lahiri ayanamsa, day-granularity dates; site says "computed to the minute" but publishes dates only; not exhaustive; NOT accepted, NOT official, NOT fully validated):
       * Saturn retrograde 2026: Jul 27 – Dec 11 in Pisces (tests/astronomy/retrograde.reference.test.ts, 3 rows pass).
       * Planet ingress dates: Saturn→Pisces 29 Mar 2025, Jupiter→Leo 31 Oct 2026, Venus→Virgo 6 Nov 2026, Mars→Leo 12 Nov 2026, Mercury→Libra 26 Sep 2026, Sun→Scorpio 16 Nov 2026, Moon→Pisces 20 Nov 2026 (tests/astronomy/planetaryTransitions.reference.test.ts, 7 ingress rows pass).
       * Rahu sign & entry date: Rahu Aquarius→Capricorn and Ketu Leo→Cancer on 5 Dec 2026 (tests/astronomy/lunarNodes.reference.test.ts).

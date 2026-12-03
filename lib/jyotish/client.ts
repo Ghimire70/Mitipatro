@@ -1,5 +1,6 @@
 import type { BirthDetails } from './types.js';
 import type { Locale } from '../i18n/types.js';
+import type { GunMilanResult, KootaId } from './matching.js';
 
 export interface JyotishClientChart {
   lagnaRashiIndex?: number;
@@ -28,6 +29,30 @@ export interface AskQuestionRequest extends JyotishRequestBase {
 
 export type JyotishRequest = FullReadingRequest | AskQuestionRequest;
 
+export interface MatchPartnerPayload {
+  birthDetails: BirthDetails;
+  chart?: JyotishClientChart;
+}
+
+export interface MatchReadingRequest {
+  mode: 'match_reading';
+  partnerA: MatchPartnerPayload;
+  partnerB: MatchPartnerPayload;
+  language?: string;
+  locale?: Locale;
+}
+
+export interface MatchQuestionRequest {
+  mode: 'match_question';
+  partnerA: MatchPartnerPayload;
+  partnerB: MatchPartnerPayload;
+  language?: string;
+  locale?: Locale;
+  question: string;
+}
+
+export type MatchRequest = MatchReadingRequest | MatchQuestionRequest;
+
 export interface FullReadingResponse {
   overview: string;
   personalityAndStrengths: string;
@@ -44,6 +69,25 @@ export interface AskQuestionResponse {
   relevantHouses: number[];
   relevantDashas: string[];
   language: string;
+}
+
+export interface MatchReadingResponse {
+  overallVerdict: string;
+  strengths: string[];
+  challenges: string[];
+  doshaGuidance: string;
+  practicalAdvice: string[];
+  language: string;
+  /** Authoritative score recomputed by the server. Do not trust any client score. */
+  score: GunMilanResult;
+}
+
+export interface MatchQuestionResponse {
+  answer: string;
+  relevantKootas: KootaId[];
+  language: string;
+  /** Authoritative score recomputed by the server. Do not trust any client score. */
+  score: GunMilanResult;
 }
 
 export interface JyotishApiErrorResponse {
@@ -63,7 +107,7 @@ export class JyotishApiError extends Error {
   }
 }
 
-async function postJyotish<T>(payload: JyotishRequest): Promise<T> {
+async function postJyotish<T>(payload: JyotishRequest | MatchRequest): Promise<T> {
   let response: Response;
   try {
     response = await fetch('/api/jyotish', {
@@ -129,4 +173,16 @@ export async function askJyotishQuestion(
   payload: AskQuestionRequest,
 ): Promise<AskQuestionResponse> {
   return postJyotish<AskQuestionResponse>(payload);
+}
+
+export async function fetchMatchReading(
+  payload: MatchReadingRequest,
+): Promise<MatchReadingResponse> {
+  return postJyotish<MatchReadingResponse>(payload);
+}
+
+export async function askMatchQuestion(
+  payload: MatchQuestionRequest,
+): Promise<MatchQuestionResponse> {
+  return postJyotish<MatchQuestionResponse>(payload);
 }

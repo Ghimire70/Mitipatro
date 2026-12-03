@@ -135,7 +135,7 @@ export const TodayPage: React.FC<TodayPageProps> = ({
           <a
             href={`/calendar/${today.bs.year}/${today.bs.monthSlug}`}
             onClick={(e) => handleLink(e, `/calendar/${today.bs.year}/${today.bs.monthSlug}`)}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#9A3412] px-4 py-2 text-sm font-semibold text-white hover:bg-[#7C2D12]"
+            className="button-primary inline-flex min-h-[44px] items-center gap-2 px-4 py-2 text-sm font-semibold whitespace-nowrap shrink-0"
           >
             <Calendar className="h-4 w-4" aria-hidden="true" />
             {locale === 'ne'
@@ -146,7 +146,7 @@ export const TodayPage: React.FC<TodayPageProps> = ({
             <a
               href="/rashifal"
               onClick={(e) => handleLink(e, '/rashifal')}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-50"
+              className="button-secondary inline-flex min-h-[44px] items-center gap-2 px-4 py-2 text-sm font-semibold whitespace-nowrap shrink-0"
             >
               <Sparkles className="h-4 w-4 text-[#9A3412]" aria-hidden="true" />
               आजको राशिफल हेर्नुहोस्
@@ -155,7 +155,7 @@ export const TodayPage: React.FC<TodayPageProps> = ({
           <a
             href="/date-converter"
             onClick={(e) => handleLink(e, '/date-converter')}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-50"
+            className="button-secondary inline-flex min-h-[44px] items-center gap-2 px-4 py-2 text-sm font-semibold whitespace-nowrap shrink-0"
           >
             {locale === 'ne' ? 'अर्को मिति रूपान्तरण गर्नुहोस्' : 'Convert Another Date'}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -155,7 +155,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-col sm:flex-row items-center gap-2">
           {showYearMonthControls && (
             <>
               <label htmlFor="cal-year-select" className="sr-only">
@@ -253,15 +253,15 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
       <div role="grid" aria-label={`${grid.monthMeta.en} ${bsYear} days`}>
         <div
           role="row"
-          className="grid grid-cols-7 border-b border-[#E9DED7] bg-[#F8F3ED]/40 text-center"
+          className="grid grid-cols-7 border-b border-[#E9DED7] bg-[#F8F3ED]/50 text-center"
         >
           {WEEKDAYS.map((wd) => (
             <div
               key={wd.index}
               role="columnheader"
               aria-label={locale === 'ne' ? wd.ne : wd.en}
-              className={`py-3 text-[10px] font-semibold tracking-wide uppercase ${
-                wd.isHoliday ? 'text-[#A52D25]' : 'text-[#82756F]'
+              className={`py-3.5 text-[10px] font-bold tracking-widest uppercase ${
+                wd.isHoliday ? 'text-[#A52D25]' : 'text-[#514541]'
               }`}
             >
               {locale === 'ne' ? (

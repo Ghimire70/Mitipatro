@@ -46,6 +46,96 @@ export interface LocaleDictionary {
     aiReading: string;
     generateReading: string;
     askJyotish: string;
+    match: {
+      modes: {
+        label: string;
+        single: string;
+        match: string;
+      };
+      dateSystem: {
+        ad: string;
+        bs: string;
+      };
+      title: string;
+      subtitle: string;
+      partnerA: string;
+      partnerB: string;
+      partnerAHint: string;
+      partnerBHint: string;
+      calculate: string;
+      calculating: string;
+      scoreTitle: string;
+      scoreOf: string;
+      percentLabel: string;
+      tiers: {
+        low: string;
+        fair: string;
+        good: string;
+        excellent: string;
+      };
+      doshaTitle: string;
+      doshas: {
+        nadi: string;
+        bhakoot: string;
+        gana: string;
+        none: string;
+        cancelled: string;
+        active: string;
+      };
+      cancellations: {
+        sameNakshatra: string;
+        sameLord: string;
+        friendlyLords: string;
+      };
+      manglik: {
+        title: string;
+        none: string;
+        one: string;
+        both: string;
+        partial: string;
+        full: string;
+        cancelled: string;
+        active: string;
+        house: string;
+      };
+      kootaTitle: string;
+      kootaNames: {
+        varna: string;
+        vashya: string;
+        tara: string;
+        yoni: string;
+        grahaMaitri: string;
+        gana: string;
+        bhakoot: string;
+        nadi: string;
+      };
+      pointsOf: string;
+      summaryTitle: string;
+      moonLine: string;
+      lagnaLine: string;
+      marsLine: string;
+      emptyScore: string;
+      insightsTitle: string;
+      generateInsights: string;
+      generatingInsights: string;
+      regenerateInsights: string;
+      verdictTitle: string;
+      strengthsTitle: string;
+      challengesTitle: string;
+      doshaGuidanceTitle: string;
+      adviceTitle: string;
+      insightsUnavailable: string;
+      qaTitle: string;
+      qaHint: string;
+      qaPlaceholder: string;
+      ask: string;
+      askingLabel: string;
+      suggestedTitle: string;
+      suggestion1: string;
+      suggestion2: string;
+      suggestion3: string;
+      disclaimer: string;
+    };
   };
   dasha: {
     unavailable: string;
@@ -63,11 +153,13 @@ export interface LocaleDictionary {
     invalidResponse: string;
     readingFailed: string;
     questionFailed: string;
+    matchFailed: string;
   };
   loadingStates: {
     chart: string;
     reading: string;
     asking: string;
+    matching: string;
   };
   footer: {
     description: string;

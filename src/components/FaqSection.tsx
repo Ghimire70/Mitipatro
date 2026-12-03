@@ -74,8 +74,8 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
               onClick={() => setPage((p) => Math.max(p - 1, 0))}
               className="px-3 py-1.5 rounded-md text-sm font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none ${
                 page === 0
-                  ? 'bg-white border border-stone-200 text-stone-400'
-                  : 'bg-[#9A3412] text-white hover:bg-[#7C2D12]'
+                  ? 'border border-stone-200 text-stone-400 bg-white'
+                  : 'button-primary px-3 py-1.5 text-white'
               }"
             >
               Prev
@@ -85,8 +85,8 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
               onClick={() => setPage((p) => Math.min(p + 1, totalPages - 1))}
               className="px-3 py-1.5 rounded-md text-sm font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none ${
                 page >= totalPages - 1
-                  ? 'bg-white border border-stone-200 text-stone-400'
-                  : 'bg-[#9A3412] text-white hover:bg-[#7C2D12]'
+                  ? 'border border-stone-200 text-stone-400 bg-white'
+                  : 'button-primary px-3 py-1.5 text-white'
               }"
             >
               Next

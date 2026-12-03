@@ -32,6 +32,12 @@ import { GoogleGenAI } from '@google/genai';
 
 import { calculateJyotishChart } from '../lib/jyotish/ephemeris.js';
 import { buildInterpreterContext, type InterpreterContext, serializeInterpreterContext } from '../lib/jyotish/interpreter-context.js';
+import {
+  buildMatchProfile,
+  matchGunMilan,
+  type GunMilanResult,
+  type KootaId,
+} from '../lib/jyotish/matching.js';
 import type { BirthDetails, JyotishCalculationResult, JyotishConfig } from '../lib/jyotish/types.js';
 
 /* ------------------------------------------------------------------ */
@@ -54,6 +60,11 @@ interface ApiBirthDetails {
   location?: { name?: string; latitude?: number; longitude?: number; timezone?: string; district?: string };
 }
 
+interface ApiPartnerBody {
+  birthDetails?: ApiBirthDetails;
+  chart?: ClientChart;
+}
+
 interface ApiRequestBody {
   birthDetails?: ApiBirthDetails;
   chart?: ClientChart;
@@ -61,6 +72,8 @@ interface ApiRequestBody {
   language?: string;
   locale?: 'en' | 'ne';
   question?: string;
+  partnerA?: ApiPartnerBody;
+  partnerB?: ApiPartnerBody;
 }
 
 interface FullReadingResponse {
@@ -80,6 +93,27 @@ interface AskQuestionResponse {
   relevantDashas: string[];
   language: string;
 }
+
+interface MatchReadingResponse {
+  overallVerdict: string;
+  strengths: string[];
+  challenges: string[];
+  doshaGuidance: string;
+  practicalAdvice: string[];
+  language: string;
+  /** Authoritative score computed on the server; never taken from the client. */
+  score: GunMilanResult;
+}
+
+interface MatchQuestionResponse {
+  answer: string;
+  relevantKootas: KootaId[];
+  language: string;
+  /** Authoritative score computed on the server; never taken from the client. */
+  score: GunMilanResult;
+}
+
+type ResolvedMode = 'full_reading' | 'ask_question' | 'match_reading' | 'match_question';
 
 interface ApiErrorResponse {
   error: string;
@@ -226,11 +260,79 @@ function normalizeBirthDetails(bd: ApiBirthDetails): { valid: boolean; errors: s
   };
 }
 
-function validateMode(mode: unknown): { valid: boolean; mode?: 'full_reading' | 'ask_question'; error?: string } {
-  if (mode !== 'full_reading' && mode !== 'ask_question') {
-    return { valid: false, error: "mode must be 'full_reading' or 'ask_question'" };
+function validateMode(mode: unknown): { valid: boolean; mode?: ResolvedMode; error?: string } {
+  if (
+    mode !== 'full_reading' &&
+    mode !== 'ask_question' &&
+    mode !== 'match_reading' &&
+    mode !== 'match_question'
+  ) {
+    return {
+      valid: false,
+      error: "mode must be 'full_reading', 'ask_question', 'match_reading', or 'match_question'",
+    };
   }
   return { valid: true, mode };
+}
+
+function isMatchMode(mode: ResolvedMode): mode is 'match_reading' | 'match_question' {
+  return mode === 'match_reading' || mode === 'match_question';
+}
+
+/* ------------------------------------------------------------------ */
+/* CHART COMPUTATION                                                  */
+/* ------------------------------------------------------------------ */
+
+interface ChartComputation {
+  ok: boolean;
+  result?: JyotishCalculationResult;
+  status?: number;
+  error?: string;
+  details?: string[];
+}
+
+/** Validate birth details, recompute the chart, and revalidate any client chart. */
+function computeServerChart(bd: ApiBirthDetails, chart?: ClientChart): ChartComputation {
+  const birthValidation = normalizeBirthDetails(bd);
+  if (!birthValidation.valid) {
+    return {
+      ok: false,
+      status: 400,
+      error: 'Invalid birth details.',
+      details: birthValidation.errors,
+    };
+  }
+
+  const config: JyotishConfig = {
+    ayanamshaMode: 'lahiri',
+    referenceNow: new Date(),
+  };
+
+  let result: JyotishCalculationResult;
+  try {
+    result = calculateJyotishChart(birthValidation.normalized!, config);
+  } catch (err) {
+    return {
+      ok: false,
+      status: 400,
+      error: 'Failed to compute chart.',
+      details: [err instanceof Error ? err.message : String(err)],
+    };
+  }
+
+  if (chart) {
+    const validation = validateClientChart(result, chart);
+    if (!validation.match) {
+      return {
+        ok: false,
+        status: 400,
+        error: 'Provided chart does not match server-side computation.',
+        details: validation.mismatches,
+      };
+    }
+  }
+
+  return { ok: true, result };
 }
 
 /* ------------------------------------------------------------------ */
@@ -305,6 +407,112 @@ relevantDashas: names of grahas running current Mahadasha/Antardasha relevant to
 Keep the answer concise, respectful, practical, and non-fatalistic.
 language must match the user's requested language code (default 'en').`;
 
+const SYSTEM_PROMPT_MATCH_READING = `You are an expert Vedic (Jyotish) astrologer specializing in Nepali (Bikram Sambat) calendar traditions and the traditional Ashta Koota (Gun Milan) 36-point compatibility method.
+You receive a deterministic JSON payload containing two birth charts, the authoritative eight-koota score, dosha flags with their cancellation conditions, and Manglik (Kuja) status.
+Partner A is the groom and Partner B is the bride; the koota tables are asymmetric, so never swap them.
+Quote the authoritative total, percentage, tier, koota points, doshas, and Manglik status exactly as provided. Do not recompute, adjust, or invent any score, planet, house, nakshatra, or dasha.
+Nadi and Bhakoot doshas are separate from the 36-point score. When a dosha is marked cancelled, say so and name the cancellation. Do not treat a low score or a dosha as a prohibition or a verdict on the couple.
+Keep the tone respectful, practical, and non-fatalistic. Do not give medical, legal, or financial advice.
+Respond ONLY with valid JSON matching this schema:
+{
+  "overallVerdict": string,
+  "strengths": string[],
+  "challenges": string[],
+  "doshaGuidance": string,
+  "practicalAdvice": string[],
+  "language": string
+}
+language must match the user's requested language code (default 'en').`;
+
+const SYSTEM_PROMPT_MATCH_QUESTION = `You are an expert Vedic (Jyotish) astrologer answering a question about a couple's Ashta Koota (Gun Milan) compatibility.
+You receive a deterministic JSON payload with two birth charts, the authoritative eight-koota score, dosha flags and cancellations, Manglik (Kuja) status, and a user question.
+Partner A is the groom and Partner B is the bride. Use ONLY the provided facts. Quote the authoritative score exactly as given; never recompute or change it.
+Name only kootas from this list when they are relevant: varna, vashya, tara, yoni, grahaMaitri, gana, bhakoot, nadi.
+Keep the answer concise, respectful, practical, and non-fatalistic. Do not give medical, legal, or financial advice.
+Respond ONLY with valid JSON matching this schema:
+{
+  "answer": string,
+  "relevantKootas": string[],
+  "language": string
+}
+language must match the user's requested language code (default 'en').`;
+
+/* ------------------------------------------------------------------ */
+/* MATCH CONTEXT                                                      */
+/* ------------------------------------------------------------------ */
+
+const KOOTA_IDS: readonly KootaId[] = [
+  'varna', 'vashya', 'tara', 'yoni', 'grahaMaitri', 'gana', 'bhakoot', 'nadi',
+];
+
+interface MatchPartnerContext {
+  role: 'groom' | 'bride';
+  lagnaRashi: string;
+  moonNakshatra: string;
+  moonPada: number;
+  moonRashi: string;
+  marsRashi: string;
+  jupiterRashi: string;
+}
+
+interface MatchContext {
+  partnerA: MatchPartnerContext;
+  partnerB: MatchPartnerContext;
+  score: {
+    kootas: Array<{ id: KootaId; points: number; maxPoints: number }>;
+    totalPoints: number;
+    maxPoints: number;
+    percentage: number;
+    tier: string;
+  };
+  doshas: GunMilanResult['doshas'];
+  manglik: GunMilanResult['manglik'];
+  tara: GunMilanResult['tara'];
+}
+
+function partnerContext(
+  result: JyotishCalculationResult,
+  role: MatchPartnerContext['role'],
+): MatchPartnerContext {
+  const moon = result.planets.find((planet) => planet.graha === 'Moon');
+  const mars = result.planets.find((planet) => planet.graha === 'Mars');
+  const jupiter = result.planets.find((planet) => planet.graha === 'Jupiter');
+  if (!moon || !mars || !jupiter) {
+    throw new Error(`Chart is missing Moon, Mars, or Jupiter for ${role}.`);
+  }
+  return {
+    role,
+    lagnaRashi: result.houses.lagnaRashiName,
+    moonNakshatra: moon.nakshatraName,
+    moonPada: moon.pada,
+    moonRashi: moon.rashiName,
+    marsRashi: mars.rashiName,
+    jupiterRashi: jupiter.rashiName,
+  };
+}
+
+function serializeMatchContext(
+  resultA: JyotishCalculationResult,
+  resultB: JyotishCalculationResult,
+  score: GunMilanResult,
+): string {
+  const context: MatchContext = {
+    partnerA: partnerContext(resultA, 'groom'),
+    partnerB: partnerContext(resultB, 'bride'),
+    score: {
+      kootas: score.kootas,
+      totalPoints: score.totalPoints,
+      maxPoints: score.maxPoints,
+      percentage: score.percentage,
+      tier: score.tier,
+    },
+    doshas: score.doshas,
+    manglik: score.manglik,
+    tara: score.tara,
+  };
+  return JSON.stringify(context);
+}
+
 /* ------------------------------------------------------------------ */
 /* LLM INTEGRATION                                                    */
 /* ------------------------------------------------------------------ */
@@ -367,6 +575,41 @@ function formatAskQuestion(raw: Record<string, unknown>, language: string): AskQ
   };
 }
 
+function toStringArray(value: unknown): string[] {
+  return Array.isArray(value) ? value.map(String) : [];
+}
+
+function formatMatchReading(
+  raw: Record<string, unknown>,
+  score: GunMilanResult,
+  language: string,
+): MatchReadingResponse {
+  return {
+    overallVerdict: String(raw.overallVerdict ?? ''),
+    strengths: toStringArray(raw.strengths),
+    challenges: toStringArray(raw.challenges),
+    doshaGuidance: String(raw.doshaGuidance ?? ''),
+    practicalAdvice: toStringArray(raw.practicalAdvice),
+    language,
+    score,
+  };
+}
+
+function formatMatchQuestion(
+  raw: Record<string, unknown>,
+  score: GunMilanResult,
+  language: string,
+): MatchQuestionResponse {
+  const relevantKootas = toStringArray(raw.relevantKootas)
+    .filter((value): value is KootaId => (KOOTA_IDS as readonly string[]).includes(value));
+  return {
+    answer: String(raw.answer ?? ''),
+    relevantKootas,
+    language,
+    score,
+  };
+}
+
 /* ------------------------------------------------------------------ */
 /* MAIN HANDLER                                                       */
 /* ------------------------------------------------------------------ */
@@ -406,7 +649,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
     return;
   }
 
-  const { birthDetails, chart, mode, question } = body;
+  const { birthDetails, chart, mode, question, partnerA, partnerB } = body;
   const language = body.locale ?? body.language ?? 'en';
 
   // Validate mode
@@ -417,39 +660,113 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
   }
   const resolvedMode = modeValidation.mode!;
 
+  // ---- MATCH MODES -------------------------------------------------
+  // Both charts and the 36-point score are always recomputed here. Any
+  // score supplied by the client is ignored; the response carries the
+  // authoritative server-side score.
+  if (isMatchMode(resolvedMode)) {
+    if (!partnerA?.birthDetails) {
+      res.status(400).json({ error: 'partnerA.birthDetails is required for match modes.' } as ApiErrorResponse);
+      return;
+    }
+    if (!partnerB?.birthDetails) {
+      res.status(400).json({ error: 'partnerB.birthDetails is required for match modes.' } as ApiErrorResponse);
+      return;
+    }
+
+    const computationA = computeServerChart(partnerA.birthDetails, partnerA.chart);
+    if (!computationA.ok) {
+      res.status(computationA.status ?? 400).json({
+        error: `Partner A: ${computationA.error ?? 'invalid chart.'}`,
+        details: computationA.details,
+      } as ApiErrorResponse);
+      return;
+    }
+    const computationB = computeServerChart(partnerB.birthDetails, partnerB.chart);
+    if (!computationB.ok) {
+      res.status(computationB.status ?? 400).json({
+        error: `Partner B: ${computationB.error ?? 'invalid chart.'}`,
+        details: computationB.details,
+      } as ApiErrorResponse);
+      return;
+    }
+
+    const resultA = computationA.result!;
+    const resultB = computationB.result!;
+
+    let score: GunMilanResult;
+    try {
+      score = matchGunMilan(buildMatchProfile(resultA), buildMatchProfile(resultB));
+    } catch (err) {
+      res.status(400).json({
+        error: 'Failed to compute the Gun Milan score.',
+        details: [err instanceof Error ? err.message : String(err)],
+      } as ApiErrorResponse);
+      return;
+    }
+
+    let matchContext: string;
+    try {
+      matchContext = serializeMatchContext(resultA, resultB, score);
+    } catch (err) {
+      res.status(500).json({
+        error: 'Failed to build the match context.',
+        details: [err instanceof Error ? err.message : String(err)],
+      } as ApiErrorResponse);
+      return;
+    }
+
+    let matchAiText: string;
+    try {
+      if (resolvedMode === 'match_reading') {
+        matchAiText = await generateInterpretation(SYSTEM_PROMPT_MATCH_READING, matchContext);
+      } else {
+        const userContent = `${matchContext}\n\nUser question: ${question ?? ''}`;
+        matchAiText = await generateInterpretation(SYSTEM_PROMPT_MATCH_QUESTION, userContent);
+      }
+    } catch (err) {
+      res.status(502).json({
+        error: 'AI interpretation failed.',
+        details: [err instanceof Error ? err.message : String(err)],
+      } as ApiErrorResponse);
+      return;
+    }
+
+    let matchRaw: Record<string, unknown>;
+    try {
+      matchRaw = parseJsonResponse(matchAiText);
+    } catch {
+      res.status(502).json({
+        error: 'AI returned invalid JSON.',
+        details: [matchAiText.slice(0, 200)],
+      } as ApiErrorResponse);
+      return;
+    }
+
+    const matchResponse = resolvedMode === 'match_reading'
+      ? formatMatchReading(matchRaw, score, String(language))
+      : formatMatchQuestion(matchRaw, score, String(language));
+
+    res.status(200).json(matchResponse);
+    return;
+  }
+
+  // ---- SINGLE-CHART MODES ------------------------------------------
   // Validate birth details
   if (!birthDetails) {
     res.status(400).json({ error: 'birthDetails is required.' } as ApiErrorResponse);
     return;
   }
-  const birthValidation = normalizeBirthDetails(birthDetails);
-  if (!birthValidation.valid) {
-    res.status(400).json({ error: 'Invalid birth details.', details: birthValidation.errors } as ApiErrorResponse);
+
+  const computation = computeServerChart(birthDetails, chart);
+  if (!computation.ok) {
+    res.status(computation.status ?? 400).json({
+      error: computation.error ?? 'Failed to compute chart.',
+      details: computation.details,
+    } as ApiErrorResponse);
     return;
   }
-  const normalizedBirthDetails = birthValidation.normalized!;
-
-  // Compute chart server-side
-  const config: JyotishConfig = {
-    ayanamshaMode: 'lahiri',
-    referenceNow: new Date(),
-  };
-  let serverResult: JyotishCalculationResult;
-  try {
-    serverResult = calculateJyotishChart(normalizedBirthDetails, config);
-  } catch (err) {
-    res.status(400).json({ error: 'Failed to compute chart.', details: [err instanceof Error ? err.message : String(err)] } as ApiErrorResponse);
-    return;
-  }
-
-  // Revalidate client-provided chart
-  if (chart) {
-    const validation = validateClientChart(serverResult, chart);
-    if (!validation.match) {
-      res.status(400).json({ error: 'Provided chart does not match server-side computation.', details: validation.mismatches } as ApiErrorResponse);
-      return;
-    }
-  }
+  const serverResult = computation.result!;
 
   // Build interpreter context
   const ctx = buildInterpreterContext(serverResult);

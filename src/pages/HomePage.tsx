@@ -146,8 +146,8 @@ export const HomePage: React.FC<HomePageProps> = ({
       </div>
 
       {/* Main 2-Column Workspace: Calendar Grid + Converter/Holidays Sidebar */}
-      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-8">
+      <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-12">
+        <div className="xl:col-span-8">
           <CalendarGrid
             bsYear={today.bs.year}
             bsMonth={today.bs.month}
@@ -167,7 +167,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <a
                 href={`/calendar/${today.bs.year}`}
                 onClick={(e) => handleLink(e, `/calendar/${today.bs.year}`)}
-                className="text-xs font-semibold text-[#9A3412] hover:underline"
+                className="whitespace-nowrap inline-flex items-center gap-1 text-xs font-semibold text-[#9A3412] hover:underline"
               >
                 {locale === 'ne' ? `पूर्ण ${formatLocaleNumber(today.bs.year, locale)} अवलोकन →` : `Full ${formatLocaleNumber(today.bs.year, locale)} Overview →`}
               </a>
@@ -196,7 +196,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         {/* Right Sidebar */}
-        <aside className="space-y-8 lg:col-span-4">
+        <aside className="space-y-8 xl:col-span-4">
           <section aria-labelledby="quick-converter-heading">
             <div className="flex items-baseline justify-between">
               <h2 id="quick-converter-heading" className="font-display text-xl font-semibold text-stone-900">

@@ -81,8 +81,8 @@ export const RashifalPage: React.FC<{
         <h1 className="font-display text-3xl font-bold text-stone-900 mt-6 mb-4">
           {locale === 'ne' ? `${DAILY_TITLE_NE}` : `${DAILY_TITLE_EN}`}
         </h1>
-        <div className="rounded-xl border border-stone-200 bg-amber-50 p-6 shadow-xs">
-          <Compass className="mx-auto h-10 w-10 text-amber-400" aria-hidden="true" />
+        <div className="rounded-xl border border-stone-200 bg-[#FBF5E8] p-6 shadow-xs">
+          <Compass className="mx-auto h-10 w-10 text-[#D99A32]" aria-hidden="true" />
           <h2 className="mt-3 font-display text-xl font-semibold text-stone-900">
             {t('routes.rashifalSampleTitle')}
           </h2>

@@ -125,7 +125,7 @@ export const PrintCalendarPage: React.FC<PrintCalendarPageProps> = ({
             <button
               type="button"
               onClick={() => handlePrintAll(selectedYear)}
-              className="print-hidden inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#9A3412] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#7C2D12] whitespace-nowrap shrink-0"
+              className="print-hidden button-primary min-h-[44px] items-center gap-2 whitespace-nowrap shrink-0"
             >
               <Calendar className="h-4 w-4" aria-hidden="true" />
               View First Month
@@ -217,7 +217,7 @@ export const PrintCalendarPage: React.FC<PrintCalendarPageProps> = ({
                     <button
                       type="button"
                       onClick={() => handlePrintMonth(selectedYear, monthMeta.index)}
-                      className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 rounded-md border border-stone-300 bg-white px-3 py-2 text-sm font-semibold text-stone-800 hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+                      className="button-secondary inline-flex min-h-[40px] flex-1 items-center justify-center gap-2 whitespace-nowrap shrink-0"
                     >
                       <Printer className="h-4 w-4" aria-hidden="true" />
                       Print Month
