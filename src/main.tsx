@@ -1,4 +1,5 @@
 import { createRoot, hydrateRoot } from 'react-dom/client';
+import { Analytics } from '@vercel/analytics/react';
 import App, { type AppProps } from './App.tsx';
 import './index.css';
 
@@ -32,21 +33,24 @@ const rashifalIndexingEnabled = ssrData?.rashifalIndexingEnabled ?? clientRashif
 const jyotishIndexingEnabled = ssrData?.jyotishIndexingEnabled ?? clientJyotishIndexingEnabled;
 
 const appElement = (
-  <App
-    initialPath={ssrData?.initialPath}
-    initialOrigin={ssrData?.initialOrigin}
-    initialNowMs={ssrData?.initialNowMs}
-    noindexSite={ssrData?.noindexSite}
-    adsEnabled={ssrData?.adsEnabled}
-    adsenseClientId={ssrData?.adsenseClientId}
-    adSenseSlotLeaderboard={ssrData?.adSenseSlotLeaderboard ?? ''}
-    adSenseSlotRectangle={ssrData?.adSenseSlotRectangle ?? ''}
-    googleSiteVerification={ssrData?.googleSiteVerification}
-    converterToolsIndexingEnabled={ssrData?.converterToolsIndexingEnabled}
-    rashifalIndexingEnabled={rashifalIndexingEnabled}
-    panchangIndexingEnabled={ssrData?.panchangIndexingEnabled}
-    jyotishIndexingEnabled={jyotishIndexingEnabled}
-  />
+  <>
+    <App
+      initialPath={ssrData?.initialPath}
+      initialOrigin={ssrData?.initialOrigin}
+      initialNowMs={ssrData?.initialNowMs}
+      noindexSite={ssrData?.noindexSite}
+      adsEnabled={ssrData?.adsEnabled}
+      adsenseClientId={ssrData?.adsenseClientId}
+      adSenseSlotLeaderboard={ssrData?.adSenseSlotLeaderboard ?? ''}
+      adSenseSlotRectangle={ssrData?.adSenseSlotRectangle ?? ''}
+      googleSiteVerification={ssrData?.googleSiteVerification}
+      converterToolsIndexingEnabled={ssrData?.converterToolsIndexingEnabled}
+      rashifalIndexingEnabled={rashifalIndexingEnabled}
+      panchangIndexingEnabled={ssrData?.panchangIndexingEnabled}
+      jyotishIndexingEnabled={jyotishIndexingEnabled}
+    />
+    <Analytics />
+  </>
 );
 
 if (rootEl.firstElementChild) {
