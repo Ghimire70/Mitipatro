@@ -15,6 +15,7 @@ export function render(
   adSenseSlotLeaderboard = '',
   adSenseSlotRectangle = '',
   jyotishIndexingEnabled = false,
+  nepaliCalendarGuideIndexingEnabled = false,
 ): string {
   return renderToString(
     <App
@@ -31,6 +32,7 @@ export function render(
       rashifalIndexingEnabled={rashifalIndexingEnabled}
       panchangIndexingEnabled={panchangIndexingEnabled}
       jyotishIndexingEnabled={jyotishIndexingEnabled}
+      nepaliCalendarGuideIndexingEnabled={nepaliCalendarGuideIndexingEnabled}
     />,
   ).replace(/</g, '\\u003c');
 }

@@ -20,6 +20,7 @@ import { PanchangPage } from "./pages/PanchangPage";
 import { RashifalPage } from "./pages/RashifalPage";
 import { FaqPage } from "./pages/FaqPage";
 import { PrintCalendarPage } from "./pages/PrintCalendarPage";
+import { NepaliCalendarGuidePage } from "./pages/NepaliCalendarGuidePage";
 import { KundaliPage } from "./pages/KundaliPage";
 import { getRashiById } from "../lib/rashifal";
 import { parseRashifalRoute } from "../lib/rashifalRoute";
@@ -58,6 +59,7 @@ export interface AppProps {
   rashifalIndexingEnabled?: boolean;
   panchangIndexingEnabled?: boolean;
   jyotishIndexingEnabled?: boolean;
+  nepaliCalendarGuideIndexingEnabled?: boolean;
 }
 
 export default function App({
@@ -74,6 +76,7 @@ export default function App({
   rashifalIndexingEnabled = false,
   panchangIndexingEnabled = false,
   jyotishIndexingEnabled = false,
+  nepaliCalendarGuideIndexingEnabled = false,
 }: AppProps = {}) {
   const [currentPath, setCurrentPath] = useState<string>(() =>
     normalizePath(
@@ -165,6 +168,7 @@ export default function App({
         rashifalIndexingEnabled,
         panchangIndexingEnabled,
         jyotishIndexingEnabled,
+        nepaliCalendarGuideIndexingEnabled,
       ),
     [
       currentPath,
@@ -175,6 +179,7 @@ export default function App({
       rashifalIndexingEnabled,
       panchangIndexingEnabled,
       jyotishIndexingEnabled,
+      nepaliCalendarGuideIndexingEnabled,
     ],
   );
 
@@ -224,6 +229,7 @@ export default function App({
           nowMs={nowMs}
           onNavigate={navigate}
           rashifalIndexingEnabled={rashifalIndexingEnabled}
+          jyotishIndexingEnabled={jyotishIndexingEnabled}
         />
       );
     }
@@ -352,6 +358,11 @@ export default function App({
     if (currentPath === "/faq") {
       return <FaqPage onNavigate={navigate} />;
     }
+    if (currentPath === "/nepali-calendar-guide") {
+      return (
+        <NepaliCalendarGuidePage faqs={seo.faqs} onNavigate={navigate} />
+      );
+    }
     if (currentPath === "/print-nepali-calendar") {
       return (
         <PrintCalendarPage
@@ -426,7 +437,7 @@ export default function App({
             panchangIndexingEnabled={panchangIndexingEnabled}
             jyotishIndexingEnabled={jyotishIndexingEnabled}
           />
-          <main id="main-content" className="flex-1">
+          <main id="main-content" className="flex-1 overflow-x-hidden">
             {renderPage()}
           </main>
           <Footer

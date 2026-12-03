@@ -7,10 +7,19 @@ export type KundaliMode = 'single' | 'match';
 interface KundaliModeTabsProps {
   mode: KundaliMode;
   onChange: (mode: KundaliMode) => void;
+  idPrefix?: string;
 }
 
-export const KundaliModeTabs: React.FC<KundaliModeTabsProps> = ({ mode, onChange }) => {
+export const KundaliModeTabs: React.FC<KundaliModeTabsProps> = ({
+  mode,
+  onChange,
+  idPrefix = 'kundali',
+}) => {
   const { t } = useLocale();
+  const singleId = `${idPrefix}-tab-single`;
+  const matchId = `${idPrefix}-tab-match`;
+  const singlePanelId = `${idPrefix}-panel-single`;
+  const matchPanelId = `${idPrefix}-panel-match`;
 
   return (
     <div
@@ -21,9 +30,9 @@ export const KundaliModeTabs: React.FC<KundaliModeTabsProps> = ({ mode, onChange
       <button
         type="button"
         role="tab"
-        id="kundali-tab-single"
+        id={singleId}
         aria-selected={mode === 'single'}
-        aria-controls="kundali-panel-single"
+        aria-controls={singlePanelId}
         onClick={() => onChange('single')}
         className={`segmented-control__item flex-1 sm:flex-none ${mode === 'single' ? 'segmented-control__item--active' : ''}`}
       >
@@ -33,9 +42,9 @@ export const KundaliModeTabs: React.FC<KundaliModeTabsProps> = ({ mode, onChange
       <button
         type="button"
         role="tab"
-        id="kundali-tab-match"
+        id={matchId}
         aria-selected={mode === 'match'}
-        aria-controls="kundali-panel-match"
+        aria-controls={matchPanelId}
         onClick={() => onChange('match')}
         className={`segmented-control__item flex-1 sm:flex-none ${mode === 'match' ? 'segmented-control__item--active' : ''}`}
       >

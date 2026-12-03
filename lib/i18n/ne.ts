@@ -21,6 +21,7 @@ export const ne: LocaleDictionary = {
     kundali: 'कुण्डली',
     about: 'हाम्रो बारे',
     contact: 'सम्पर्क',
+    menu: 'मेनु',
     dateConverter: 'वि.सं.–ई.सं. रूपान्तरण',
   },
   kundali: {
@@ -47,6 +48,10 @@ export const ne: LocaleDictionary = {
     aiReading: 'एआई ज्योतिष फलादेश',
     generateReading: 'एआई ज्योतिष फलादेश उत्पन्न गर्नुहोस्',
     askJyotish: 'ज्योतिषलाई सोध्नुहोस्',
+    dashboard: {
+      heading: 'कुण्डली र जन्मपत्री',
+      description: 'एकल कुण्डली बनाउन सक्नुहुन्छ वा दम्पतीको कुण्डली मिलान छिटो जन्म विवरणबाट सुरु गर्नुहोस्।',
+    },
     match: {
       modes: {
         label: 'कुण्डली मोड',

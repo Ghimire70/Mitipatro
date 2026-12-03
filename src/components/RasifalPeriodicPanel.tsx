@@ -13,6 +13,8 @@ import { splitPeriodIntoPhases, phaseForInstant, type RashifalPhase } from '../.
 
 export type PeriodicKind = 'monthly' | 'yearly';
 
+type TimelineItem = { kind: 'sign' | 'station' | 'node'; body: string; utcIso: string; kathmanduDisplay: string; title: string; house: number };
+
 export const RashifalPeriodicPanel: React.FC<{
   kind: PeriodicKind;
   rashiId?: string;
@@ -87,97 +89,100 @@ export const RashifalPeriodicPanel: React.FC<{
   const phases = useMemo(() => (period ? splitPeriodIntoPhases(period) : []), [period]);
 
   if (!period || !transit || !factOnly) {
-    return <section className="mt-6 rounded-xl border border-stone-200 bg-white p-6"><p>{t('routes.rashifalUnavailable')}</p><p className="mt-2 text-xs text-stone-500">{FACT_ONLY_DISCLAIMER}</p></section>;
+    return (
+      <section className="mt-6 rounded-xl border border-stone-200 bg-[#FFFCF8] p-5 shadow-xs sm:p-6" role="status">
+        <p className="text-sm font-semibold text-stone-900">{t('routes.rashifalUnavailable')}</p>
+        <p className="mt-2 max-w-2xl text-xs leading-5 text-stone-600">{FACT_ONLY_DISCLAIMER}</p>
+        <p className="mt-2 text-xs text-stone-500">No unsupported period, missing event, or unavailable calculation is shown as zero or fabricated data.</p>
+      </section>
+    );
   }
 
   const label = locale === 'ne' ? period.labelNe : period.labelEn;
   const adRange = `${period.adStart.year}-${String(period.adStart.month).padStart(2, '0')}-${String(period.adStart.day).padStart(2, '0')} → ${period.adEnd.year}-${String(period.adEnd.month).padStart(2, '0')}-${String(period.adEnd.day).padStart(2, '0')}`;
   const bsRange = `${period.bsStart.year}-${period.bsStart.month}-${period.bsStart.day} → ${period.bsEnd.year}-${period.bsEnd.month}-${period.bsEnd.day}`;
 
-  // Chronological fact timeline (not concatenated monthly text; not prediction).
-  const timeline = [
-    ...transit.events.map((e) => ({ kind: 'sign' as const, body: e.body, utcIso: e.utcIso, kathmanduDisplay: e.kathmanduDisplay, title: `${e.body} ${RASHIS[e.fromRashiIndex]?.nameEn ?? e.fromRashiIndex} → ${e.nextRashiName} (${e.direction})`, house: houseFromRashi(activeIndex, e.nextRashiIndex) })),
+  const timeline: TimelineItem[] = [
+    ...transit.events.map((e) => ({ kind: 'sign' as const, body: e.body, utcIso: e.utcIso, kathmanduDisplay: e.kathmanduDisplay, title: `${e.body} ${RASHIS[e.fromRashiIndex]?.nameEn ?? e.fromRashiIndex} → ${RASHIS[e.nextRashiIndex]?.nameEn ?? e.nextRashiName} (${e.direction})`, house: houseFromRashi(activeIndex, e.nextRashiIndex) })),
     ...stations.map((s) => ({ kind: 'station' as const, body: s.body, utcIso: s.utcIso, kathmanduDisplay: s.kathmanduDisplay, title: `${s.body} ${s.type}`, house: 0 })),
     ...nodeEvents.map((n) => ({ kind: 'node' as const, body: n.body, utcIso: n.utcIso, kathmanduDisplay: n.kathmanduDisplay, title: `${n.body} ${n.fromRashiName} → ${n.nextRashiName} mean-node`, house: n.houseFromRashi })),
   ].sort((a, b) => a.utcIso.localeCompare(b.utcIso));
 
   return (
-    <section className="mt-6 rounded-xl border border-stone-200 bg-white p-4 sm:p-6">
-      <h2 className="font-display text-2xl font-bold text-stone-900">{t('routes.rashifalTransitTitle')}</h2>
-      <p className="mt-1 text-sm text-stone-600">{label} · {activeRashi.nameNe} ({activeRashi.englishSign}) · {t('routes.rashifalCalculatedFacts')}</p>
-      <p className="mt-1 text-xs text-stone-500">BS {bsRange} · AD {adRange} · Asia/Kathmandu · Lahiri · Chandra Rashi house {houseFromRashi(activeIndex, activeIndex)}</p>
-      <p className="mt-2 text-xs text-[#9A3412]">{t('routes.rashifalNoPrediction')}</p>
+    <section className="surface-raised mt-6 min-w-0 max-w-full overflow-hidden p-4 sm:p-6" aria-labelledby="rashifal-transit-heading">
+      <header className="border-b border-[#E9DED7] pb-4">
+        <h2 id="rashifal-transit-heading" className="font-display text-2xl font-bold text-stone-900">{t('routes.rashifalTransitTitle')}</h2>
+        <p className="mt-1 text-sm text-stone-600">{label} · {activeRashi.nameNe} ({activeRashi.englishSign}) · {t('routes.rashifalCalculatedFacts')}</p>
+        <p className="mt-1 text-xs text-stone-500">BS {bsRange} · AD {adRange} · Asia/Kathmandu · Lahiri · Chandra Rashi house {houseFromRashi(activeIndex, activeIndex)}</p>
+      </header>
 
-      {/* fact-only flags */}
-      <div className="mt-3 flex flex-wrap gap-2 text-xs">
-        <span className="rounded-full border border-stone-200 px-2 py-1">effect=neutral</span>
-        <span className="rounded-full border border-stone-200 px-2 py-1">interpretationLabel=calculated-fact</span>
-        <span className="rounded-full border border-stone-200 px-2 py-1">no auspicious/favorable/challenging</span>
-        <span className="rounded-full border border-stone-200 px-2 py-1">no Vedha/Shadbala/natal/Dasha</span>
-        <span className="rounded-full border border-stone-200 px-2 py-1">mode={factOnly.mode}</span>
+      <div className="mt-4 rounded-lg border border-[#E9DED7] bg-[#FFFCF8] p-3" aria-label="fact-only status">
+        <p className="text-xs font-semibold text-stone-800">{t('routes.rashifalNoPrediction')}</p>
+        <ul className="mt-2 flex flex-wrap gap-1.5 text-[11px] text-stone-600" aria-label="calculated fact mode">
+          <li className="rounded-full border border-stone-200 bg-white px-2 py-1">effect=neutral</li>
+          <li className="rounded-full border border-stone-200 bg-white px-2 py-1">interpretationLabel=calculated-fact</li>
+          <li className="rounded-full border border-stone-200 bg-white px-2 py-1">mode={factOnly.mode}</li>
+          <li className="rounded-full border border-stone-200 bg-white px-2 py-1">no auspicious/favorable/challenging</li>
+          <li className="rounded-full border border-stone-200 bg-white px-2 py-1">no Vedha/Shadbala/natal/Dasha</li>
+          <li className="rounded-full border border-stone-200 bg-white px-2 py-1">traditional interpretation deferred</li>
+        </ul>
+        <p className="mt-2 text-xs leading-5 text-stone-500">{FACT_ONLY_DISCLAIMER}</p>
       </div>
-      <p className="mt-2 text-xs text-stone-500">{FACT_ONLY_DISCLAIMER}</p>
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <label className="text-xs font-semibold text-stone-600">BS year
-          <input type="number" value={year} onChange={(e) => setYear(Number(e.target.value))} className="mt-1 h-10 w-full rounded-lg border border-stone-200 px-2" />
+          <input type="number" value={year} onChange={(e) => setYear(Number(e.target.value))} className="mt-1 h-10 w-full rounded-lg border border-stone-200 bg-white px-2 text-sm text-stone-900 focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30" />
         </label>
         {kind === 'monthly' && (
           <label className="text-xs font-semibold text-stone-600">BS month
-            <input type="number" min={1} max={12} value={month} onChange={(e) => setMonth(Number(e.target.value))} className="mt-1 h-10 w-full rounded-lg border border-stone-200 px-2" />
+            <input type="number" min={1} max={12} value={month} onChange={(e) => setMonth(Number(e.target.value))} className="mt-1 h-10 w-full rounded-lg border border-stone-200 bg-white px-2 text-sm text-stone-900 focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30" />
           </label>
         )}
         <label className="text-xs font-semibold text-stone-600">Rashi
-          <select value={selectedRashi} onChange={(e) => { const id = getRashiById(e.target.value)?.id ?? activeRashi.id; setSelectedRashi(id); onNavigate(`/rashifal/${kind}/${id}`); }} className="mt-1 h-10 w-full rounded-lg border border-stone-200 px-2">
+          <select value={selectedRashi} onChange={(e) => { const id = getRashiById(e.target.value)?.id ?? activeRashi.id; setSelectedRashi(id); onNavigate(`/rashifal/${kind}/${id}`); }} className="mt-1 h-10 w-full rounded-lg border border-stone-200 bg-white px-2 text-sm text-stone-900 focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30">
             {RASHIS.map((r) => <option key={r.id} value={r.id}>{r.nameNe} / {r.englishSign}</option>)}
           </select>
         </label>
       </div>
 
       <div className="mt-5 space-y-5">
-        {/* Overall planetary overview */}
-        <section aria-labelledby="rashifal-overview">
+        <section aria-labelledby="rashifal-overview" className="rounded-lg border border-[#E9DED7] bg-white p-3 sm:p-4">
           <h3 id="rashifal-overview" className="text-sm font-semibold text-stone-800">Overall planetary overview</h3>
-          <p className="mt-1 text-xs text-stone-500">RuleHits={factOnly.hits.length}; effect=neutral; interpretationLabel=calculated-fact; traditional interpretation deferred.</p>
-          <div className="mt-2 overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead><tr className="border-b border-stone-200"><th className="py-1">Planet</th><th>Transit Rashi</th><th>House from selected Rashi</th><th>Direction</th><th>Period start</th><th>Period end</th></tr></thead>
+          <p className="mt-1 text-xs text-stone-500">RuleHits={factOnly.hits.length}; effect=neutral; interpretationLabel=calculated-fact; traditional interpretation deferred. Calculated facts are not interpretation.</p>
+          <div className="mt-3 max-w-full">
+            <table className="w-full max-w-full table-fixed break-words text-left text-xs">
+              <thead><tr className="border-b border-stone-200 text-stone-500"><th scope="col" className="py-2 pr-2">Planet</th><th scope="col" className="py-2 pr-2">Transit Rashi</th><th scope="col" className="py-2 pr-2">House</th><th scope="col" className="py-2 pr-2">Direction</th><th scope="col" className="py-2 pr-2">Period start</th><th scope="col" className="py-2">Period end</th></tr></thead>
               <tbody>
-                {transit.atStart.map((p) => <tr key={`start-${p.body}`} className="border-b border-stone-100"><td className="py-1 font-semibold">{p.body}</td><td>{p.signName}</td><td>{p.houseFromRashi}</td><td>{p.direction ?? 'n/a'}</td><td>{transit.period.bsStart.year}-{transit.period.bsStart.month}-{transit.period.bsStart.day}</td><td>{transit.period.bsEnd.year}-{transit.period.bsEnd.month}-{transit.period.bsEnd.day}</td></tr>)}
+                {transit.atStart.map((p) => <tr key={`start-${p.body}`} className="border-b border-stone-100"><td className="py-2 pr-2 font-semibold">{p.body}</td><td className="py-2 pr-2">{p.signName}</td><td className="py-2 pr-2">{p.houseFromRashi}</td><td className="py-2 pr-2">{p.direction ?? 'n/a'}</td><td className="py-2 pr-2">{period.bsStart.year}-{period.bsStart.month}-{period.bsStart.day}</td><td className="py-2">{period.bsEnd.year}-{period.bsEnd.month}-{period.bsEnd.day}</td></tr>)}
               </tbody>
             </table>
           </div>
-          <details className="mt-2 rounded-lg border border-stone-100 p-2"><summary className="cursor-pointer text-xs">Period end facts</summary><ul className="mt-1 text-xs">{transit.atEnd.map((p) => <li key={`end-${p.body}`}>{p.body}: {p.signName}, house {p.houseFromRashi}, {p.direction ?? 'n/a'}</li>)}</ul></details>
-          <details className="mt-2 rounded-lg border border-stone-100 p-2"><summary className="cursor-pointer text-xs">Fact-only RuleHits</summary><pre className="mt-1 max-h-64 overflow-auto text-xs">{JSON.stringify(factOnly.hits.map((h: RuleHit) => ({ ruleId: h.ruleId, planet: h.planet, transitRashi: h.transitRashiName, houseFromRashi: h.houseFromRashi, effect: h.effect, interpretationLabel: h.interpretationLabel, eventIds: h.eventIds, astronomicalFacts: h.explanation.astronomicalFacts })), null, 2)}</pre></details>
+          <details className="mt-2 rounded-lg border border-stone-100 p-2"><summary className="cursor-pointer text-xs font-medium text-stone-700">Period end facts</summary><ul className="mt-1 space-y-1 text-xs text-stone-600">{transit.atEnd.map((p) => <li key={`end-${p.body}`}>{p.body}: {p.signName}, house {p.houseFromRashi}, {p.direction ?? 'n/a'}</li>)}</ul></details>
+          <details className="mt-2 rounded-lg border border-stone-100 p-2"><summary className="cursor-pointer text-xs font-medium text-stone-700">Fact-only RuleHits</summary><pre className="mt-1 max-h-64 max-w-full overflow-auto rounded-md bg-[#F8F3ED] p-2 break-words whitespace-pre-wrap text-xs text-stone-600">{JSON.stringify(factOnly.hits.map((h: RuleHit) => ({ ruleId: h.ruleId, planet: h.planet, transitRashi: h.transitRashiName, houseFromRashi: h.houseFromRashi, effect: h.effect, interpretationLabel: h.interpretationLabel, eventIds: h.eventIds, astronomicalFacts: h.explanation.astronomicalFacts })), null, 2)}</pre></details>
         </section>
 
-        {/* Relevant period phases */}
-        <section><h3 className="text-sm font-semibold text-stone-800">Period phases</h3><PhaseList phases={phases} timeline={timeline} locale={locale} /></section>
-
-        {/* Planetary movements */}
+        <section aria-labelledby="rashifal-phases"><h3 id="rashifal-phases" className="text-sm font-semibold text-stone-800">Period phases</h3><PhaseList phases={phases} timeline={timeline} locale={locale} /></section>
         <TransitList title={t('routes.rashifalSignTransitions')} events={transit.events} activeIndex={activeIndex} />
+        <section aria-labelledby="rashifal-retrograde"><h3 id="rashifal-retrograde" className="text-sm font-semibold text-stone-800">Retrograde activity</h3><StationList title={t('routes.rashifalRetrograde')} events={stations} /><RetrogradeWindowList windows={retrogradeWindows} /></section>
+        <section aria-labelledby="rashifal-nodes"><h3 id="rashifal-nodes" className="text-sm font-semibold text-stone-800">Rahu/Ketu movements (mean node)</h3><NodeList title={t('routes.rashifalMeanNode')} events={nodeEvents} /><p className="text-xs text-stone-500">Current atStart: Rahu house {transit.lunarNodesAtStart.rahuHouseFromRashi}, Ketu house {transit.lunarNodesAtStart.ketuHouseFromRashi}; convention={transit.lunarNodesAtStart.convention}; not true-node; not scientific influence.</p></section>
+        <section aria-labelledby="rashifal-timeline"><h3 id="rashifal-timeline" className="text-sm font-semibold text-stone-800">Period timeline{kind === 'yearly' ? ' (chronological across BS year)' : ''}</h3><TimelineList timeline={timeline} /></section>
 
-        {/* Retrograde activity */}
-        <section><h3 className="text-sm font-semibold text-stone-800">Retrograde activity</h3><StationList title={t('routes.rashifalRetrograde')} events={stations} /><RetrogradeWindowList windows={retrogradeWindows} /></section>
-
-        {/* Rahu/Ketu movements */}
-        <section><h3 className="text-sm font-semibold text-stone-800">Rahu/Ketu movements (mean node)</h3><NodeList title={t('routes.rashifalMeanNode')} events={nodeEvents} /><p className="text-xs text-stone-500">Current atStart: Rahu house {transit.lunarNodesAtStart.rahuHouseFromRashi}, Ketu house {transit.lunarNodesAtStart.ketuHouseFromRashi}; convention={transit.lunarNodesAtStart.convention}; not true-node; not scientific influence.</p></section>
-
-        {/* Period timeline; yearly chronological across BS year; not concatenated monthly */}
-        <section><h3 className="text-sm font-semibold text-stone-800">Period timeline{kind === 'yearly' ? ' (chronological across BS year)' : ''}</h3><TimelineList timeline={timeline} /></section>
-
-        {/* Previous-period comparison */}
-        {comparison && (
-          <details className="rounded-lg border border-stone-200 p-3">
-            <summary className="cursor-pointer text-sm font-semibold">{t('routes.rashifalComparison')}</summary>
-            <div className="mt-2 space-y-1 text-xs text-stone-600">
-              <p>Calculated facts only. No career/wealth/health/relationship changes inferred.</p>
-              <p>placementChanges={comparison.placementChanges.length}; added={comparison.placementsAdded.length}; removed={comparison.placementsRemoved.length}</p>
-              <p>transitEvents previous={comparison.transitEventCountPrevious} current={comparison.transitEventCountCurrent}</p>
-              <p>retrogradeStations previous={comparison.retrogradeStationsPrevious} current={comparison.retrogradeStationsCurrent}</p>
-              <pre className="mt-2 overflow-x-auto">{JSON.stringify({ placementChanges: comparison.placementChanges, notes: comparison.notes }, null, 2)}</pre>
+        {comparison ? (
+          <details className="rounded-lg border border-stone-200 bg-white p-3" aria-labelledby="rashifal-comparison">
+            <summary id="rashifal-comparison" className="cursor-pointer text-sm font-semibold">{t('routes.rashifalComparison')}</summary>
+            <div className="mt-3 space-y-2 text-xs text-stone-600">
+              <p className="font-medium text-stone-800">Calculated facts only. No career/wealth/health/relationship changes inferred.</p>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <p className="rounded-lg bg-[#F8F3ED] p-2">placementChanges={comparison.placementChanges.length}; added={comparison.placementsAdded.length}; removed={comparison.placementsRemoved.length}</p>
+                <p className="rounded-lg bg-[#F8F3ED] p-2">transitEvents previous={comparison.transitEventCountPrevious} current={comparison.transitEventCountCurrent}</p>
+                <p className="rounded-lg bg-[#F8F3ED] p-2">retrogradeStations previous={comparison.retrogradeStationsPrevious} current={comparison.retrogradeStationsCurrent}</p>
+                <p className="rounded-lg bg-[#F8F3ED] p-2">period previous={comparison.previous.bsStart.year}-{comparison.previous.bsStart.month}-{comparison.previous.bsStart.day} current={comparison.current.bsStart.year}-{comparison.current.bsStart.month}-{comparison.current.bsStart.day}</p>
+              </div>
+              <pre className="max-h-64 max-w-full overflow-auto rounded-md bg-[#F8F3ED] p-2 break-words whitespace-pre-wrap">{JSON.stringify({ placementChanges: comparison.placementChanges, notes: comparison.notes }, null, 2)}</pre>
             </div>
           </details>
+        ) : (
+          <section aria-labelledby="rashifal-comparison-empty" className="rounded-lg border border-stone-200 bg-white p-3"><h3 id="rashifal-comparison-empty" className="text-sm font-semibold text-stone-800">Previous-period comparison</h3><p className="mt-1 text-sm text-stone-500">Previous period comparison unavailable for this period. No data invented.</p></section>
         )}
       </div>
     </section>
@@ -187,52 +192,48 @@ export const RashifalPeriodicPanel: React.FC<{
 function houseFromRashi(sel: number, sign: number): number { return ((sign - sel + 12) % 12) + 1; }
 
 const PhaseList: React.FC<{ phases: RashifalPhase[]; timeline: { utcIso: string }[]; locale: string }> = ({ phases, timeline, locale }) => (
-  <ul className="mt-2 space-y-1 text-xs text-stone-600">
-    {phases.map((p) => { const count = timeline.filter((e) => phaseForInstant(phases, e.utcIso) === p.id).length; return <li key={p.id}><span className="font-semibold">{locale === 'ne' ? p.labelNe : p.labelEn}</span> {p.startUtcIso} → {p.endUtcIso} · events={count}</li>; })}
-  </ul>
+  <ol className="mt-2 space-y-2 text-xs text-stone-600">
+    {phases.map((p) => { const count = timeline.filter((e) => phaseForInstant(phases, e.utcIso) === p.id).length; const start = formatTransitionDate(p.startUtcIso); const end = formatTransitionDate(p.endUtcIso); return <li key={p.id} className="rounded-lg border border-stone-100 p-2"><span className="font-semibold">{locale === 'ne' ? p.labelNe : p.labelEn}</span> <time dateTime={p.startUtcIso}>{start.bsDate} BS / {start.adDate} AD</time> → <time dateTime={p.endUtcIso}>{end.bsDate} BS / {end.adDate} AD</time> · events={count}</li>; })}
+  </ol>
 );
 
-const TimelineList: React.FC<{ timeline: { kind: string; body: string; utcIso: string; kathmanduDisplay: string; title: string; house: number }[] }> = ({ timeline }) => {
-  if (timeline.length === 0) return <p className="mt-1 text-sm text-stone-500">—</p>;
-  return <ol className="mt-2 space-y-1 text-xs text-stone-600">{timeline.map((e, i) => { const d = formatTransitionDate(e.utcIso, e.kathmanduDisplay); return <li key={`${e.kind}-${e.body}-${e.utcIso}-${i}`}><span className="font-semibold">{e.title}</span> · {d.bsDate} BS · {d.adDate} AD · NPT {e.kathmanduDisplay}{e.house ? ` · house ${e.house}` : ''}</li>; })}</ol>;
+const TimelineList: React.FC<{ timeline: TimelineItem[] }> = ({ timeline }) => {
+  if (timeline.length === 0) return <p className="mt-2 rounded-lg border border-stone-100 p-3 text-sm text-stone-500">No calculated sign/station/node events in this period. No events invented.</p>;
+  return <ol className="mt-2 space-y-2 text-xs text-stone-600">{timeline.map((e, i) => { const d = formatTransitionDate(e.utcIso, e.kathmanduDisplay); return <li key={`${e.kind}-${e.body}-${e.utcIso}-${i}`} className="rounded-lg border border-stone-100 p-2"><span className="font-semibold">{e.title}</span> · <time dateTime={e.utcIso}>{d.bsDate} BS · {d.adDate} AD · NPT {e.kathmanduDisplay}</time>{e.house ? ` · house ${e.house}` : ''}</li>; })}</ol>;
 };
 
 const TransitList: React.FC<{ title: string; events: TransitEvent[]; activeIndex: number }> = ({ title, events, activeIndex }) => (
-  <div>
-    <h3 className="text-sm font-semibold text-stone-800">{title}</h3>
-    {events.length === 0 ? <p className="mt-1 text-sm text-stone-500">—</p> : (
+  <section aria-labelledby="rashifal-movements" className="rounded-lg border border-[#E9DED7] bg-white p-3 sm:p-4">
+    <h3 id="rashifal-movements" className="text-sm font-semibold text-stone-800">Planetary movements</h3><h4 className="mt-1 text-xs font-medium text-stone-500">{title}</h4>
+    {events.length === 0 ? <p className="mt-2 rounded-lg border border-stone-100 p-3 text-sm text-stone-500">No calculated sign transitions in this period. No events invented.</p> : (
       <ul className="mt-2 space-y-2">
         {events.slice(0, 80).map((e, i) => { const d = formatTransitionDate(e.utcIso, e.kathmanduDisplay); return (
           <li key={`${e.body}-${e.utcIso}-${i}`} className="rounded-lg border border-stone-100 p-3 text-sm">
             <details>
-              <summary className="cursor-pointer"><span className="font-semibold">{e.body}</span> {RASHIS[e.fromRashiIndex]?.nameEn ?? e.fromRashiIndex} → {e.nextRashiName} · {d.bsDate} BS · {d.adDate} AD · {e.direction}</summary>
-              <div className="mt-2 text-xs text-stone-600">
-                <p>Planet: {e.body}</p>
-                <p>Transit Rashi: {e.nextRashiName}</p>
-                <p>House from selected Moon sign: {houseFromRashi(activeIndex, e.nextRashiIndex)}</p>
-                <p>Astronomical facts: sidereal sign boundary; NPT {e.kathmanduDisplay}; direction={e.direction}</p>
-                <p>effect=neutral; interpretationLabel=calculated-fact; traditional interpretation not included; not auspicious.</p>
+              <summary className="cursor-pointer"><span className="font-semibold">{e.body}</span> {RASHIS[e.fromRashiIndex]?.nameEn ?? e.fromRashiIndex} → {RASHIS[e.nextRashiIndex]?.nameEn ?? e.nextRashiName} · {d.bsDate} BS · {d.adDate} AD · {e.direction}</summary>
+              <div className="mt-2 space-y-1 text-xs text-stone-600">
+                <p>Planet: {e.body}</p><p>Transit Rashi: {RASHIS[e.nextRashiIndex]?.nameEn ?? e.nextRashiName}</p><p>House from selected Moon sign: {houseFromRashi(activeIndex, e.nextRashiIndex)}</p><p>Astronomical facts: sidereal sign boundary; NPT {e.kathmanduDisplay}; direction={e.direction}</p><p>effect=neutral; interpretationLabel=calculated-fact; traditional interpretation not included; not auspicious.</p>
               </div>
             </details>
           </li>); })}
       </ul>)}
-  </div>
+  </section>
 );
 
 const StationList: React.FC<{ title: string; events: StationEvent[] }> = ({ title, events }) => (
-  <div>
+  <div className="mt-1">
     <h4 className="text-sm font-semibold text-stone-800">{title}</h4>
-    {events.length === 0 ? <p className="mt-1 text-sm text-stone-500">—</p> : <ul className="mt-2 space-y-1 text-sm">{events.map((e, i) => { const d = formatTransitionDate(e.utcIso, e.kathmanduDisplay); return <li key={`${e.body}-${e.type}-${e.utcIso}-${i}`}>{e.body} {e.type} · {d.bsDate} BS · {d.adDate} AD · NPT {e.kathmanduDisplay} · effect=neutral</li>; })}</ul>}
+    {events.length === 0 ? <p className="mt-2 text-sm text-stone-500">No converged retrograde/direct station in period. Not proof of no retrograde.</p> : <ul className="mt-2 space-y-2 text-sm">{events.map((e, i) => { const d = formatTransitionDate(e.utcIso, e.kathmanduDisplay); const retro = e.type === 'direct_to_retrograde'; return <li key={`${e.body}-${e.type}-${e.utcIso}-${i}`} className="rounded-lg border p-2" style={{ borderColor: retro ? '#C23A3060' : '#82756F40', backgroundColor: retro ? '#FDF2EF' : '#F8F3ED' }}><span className="font-semibold">{e.body}</span> <span>{e.type}</span> · <time dateTime={e.utcIso}>{d.bsDate} BS · {d.adDate} AD · NPT {e.kathmanduDisplay}</time> · effect=neutral</li>; })}</ul>}
   </div>
 );
 
 const RetrogradeWindowList: React.FC<{ windows: RetrogradeWindow[] }> = ({ windows }) => (
-  windows.length === 0 ? <p className="mt-2 text-sm text-stone-500">No converged retrograde window in period; not proof of no retrograde (see stations + direction facts).</p> : <ul className="mt-2 space-y-1 text-xs text-stone-600">{windows.map((w, i) => { const startD = w.startUtcIso ? formatTransitionDate(w.startUtcIso, w.start?.kathmanduDisplay) : null; const endD = w.endUtcIso ? formatTransitionDate(w.endUtcIso, w.end?.kathmanduDisplay) : null; return <li key={`${w.body}-${w.startUtcIso}-${w.endUtcIso}-${i}`}>{w.body} retrograde window: start={startD ? `${startD.bsDate} BS / ${startD.adDate} AD / NPT ${w.start?.kathmanduDisplay ?? startD.kathmanduDisplay ?? startD.adDate}` : 'before period/unavailable'} end={endD ? `${endD.bsDate} BS / ${endD.adDate} AD / NPT ${w.end?.kathmanduDisplay ?? endD.kathmanduDisplay ?? endD.adDate}` : 'after period/unavailable'} converged={String(w.converged)}</li>; })}</ul>
+  windows.length === 0 ? <p className="mt-2 text-sm text-stone-500">No converged retrograde window in period; not proof of no retrograde (see stations + direction facts).</p> : <ul className="mt-2 space-y-2 text-xs text-stone-600">{windows.map((w, i) => { const startD = w.startUtcIso ? formatTransitionDate(w.startUtcIso, w.start?.kathmanduDisplay) : null; const endD = w.endUtcIso ? formatTransitionDate(w.endUtcIso, w.end?.kathmanduDisplay) : null; return <li key={`${w.body}-${w.startUtcIso}-${w.endUtcIso}-${i}`} className="rounded-lg border border-stone-100 p-2">{w.body} retrograde window: start={startD ? `${startD.bsDate} BS / ${startD.adDate} AD / NPT ${w.start?.kathmanduDisplay ?? startD.kathmanduDisplay ?? startD.adDate}` : 'before period/unavailable'} end={endD ? `${endD.bsDate} BS / ${endD.adDate} AD / NPT ${w.end?.kathmanduDisplay ?? endD.kathmanduDisplay ?? endD.adDate}` : 'after period/unavailable'} converged={String(w.converged)}</li>; })}</ul>
 );
 
 const NodeList: React.FC<{ title: string; events: NodeTransition[] }> = ({ title, events }) => (
-  <div>
+  <div className="mt-1">
     <h4 className="text-sm font-semibold text-stone-800">{title}</h4><p className="text-xs text-stone-500">mean-node results; not true-node; not scientific influence; effect=neutral</p>
-    {events.length === 0 ? <p className="mt-1 text-sm text-stone-500">—</p> : <ul className="mt-2 space-y-1 text-sm">{events.map((e, i) => { const d = formatTransitionDate(e.utcIso, e.kathmanduDisplay); return <li key={`${e.body}-${e.utcIso}-${i}`}>{e.body} {e.fromRashiName} → {e.nextRashiName} · {d.bsDate} BS · {d.adDate} AD · house {e.houseFromRashi} · mean-node</li>; })}</ul>}
+    {events.length === 0 ? <p className="mt-2 text-sm text-stone-500">No mean-node sign transition in period. No events invented.</p> : <ul className="mt-2 space-y-2 text-sm">{events.map((e, i) => { const d = formatTransitionDate(e.utcIso, e.kathmanduDisplay); return <li key={`${e.body}-${e.utcIso}-${i}`} className="rounded-lg border border-stone-100 p-2">{e.body} {e.fromRashiName} → {e.nextRashiName} · <time dateTime={e.utcIso}>{d.bsDate} BS · {d.adDate} AD</time> · house {e.houseFromRashi} · mean-node</li>; })}</ul>}
   </div>
 );

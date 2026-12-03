@@ -20,6 +20,7 @@ export const en: LocaleDictionary = {
     kundali: 'Kundali',
     about: 'About',
     contact: 'Contact',
+    menu: 'Menu',
     dateConverter: 'BS-AD Converter',
   },
   kundali: {
@@ -46,6 +47,10 @@ export const en: LocaleDictionary = {
     aiReading: 'AI Jyotish Reading',
     generateReading: 'Generate AI Jyotish Reading',
     askJyotish: 'Ask Jyotish',
+    dashboard: {
+      heading: 'Kundali & Birth Chart',
+      description: 'Generate a single Kundali or begin a couples Kundali match from quick birth details.',
+    },
     match: {
       modes: {
         label: 'Kundali mode',

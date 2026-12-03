@@ -21,6 +21,7 @@ export interface LocaleDictionary {
     about: string;
     contact: string;
     dateConverter: string;
+    menu: string;
   };
   kundali: {
     title: string;
@@ -46,6 +47,10 @@ export interface LocaleDictionary {
     aiReading: string;
     generateReading: string;
     askJyotish: string;
+    dashboard: {
+      heading: string;
+      description: string;
+    };
     match: {
       modes: {
         label: string;

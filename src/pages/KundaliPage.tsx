@@ -60,9 +60,46 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
-    if (params.get('tab') === 'match') setMode('match');
-    if (params.has('tab')) {
+    let hasChanges = false;
+
+    if (params.get('tab') === 'match') {
+      setMode('match');
       params.delete('tab');
+      hasChanges = true;
+    }
+
+    const dateSystem = params.get('dateSystem');
+    const queryAdDate = params.get('adDate');
+    const queryBirthTime = params.get('birthTime');
+    const queryBirthPlace = params.get('birthPlace');
+
+    if (dateSystem === 'ad' || dateSystem === 'bs') {
+      setUseBs(dateSystem === 'bs');
+      params.delete('dateSystem');
+      hasChanges = true;
+    }
+    if (queryAdDate && /^\d{4}-\d{2}-\d{2}$/.test(queryAdDate)) {
+      setAdDate(queryAdDate);
+      params.delete('adDate');
+      hasChanges = true;
+    }
+    if (queryBirthTime && /^([01]\d|2[0-3]):[0-5]\d$/.test(queryBirthTime)) {
+      setBirthTime(queryBirthTime);
+      params.delete('birthTime');
+      hasChanges = true;
+    }
+    if (queryBirthPlace) {
+      const matchedLocation = ALL_LOCATIONS.find(
+        (item) => item.name.toLowerCase() === queryBirthPlace.toLowerCase(),
+      );
+      if (matchedLocation) {
+        setLocationName(matchedLocation.name);
+      }
+      params.delete('birthPlace');
+      hasChanges = true;
+    }
+
+    if (hasChanges) {
       const query = params.toString();
       window.history.replaceState(
         null,
@@ -317,10 +354,10 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
           type="button"
           onClick={calculateChart}
           disabled={isCalculating}
-          className={`mt-5 inline-flex min-h-[46px] items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-all ${
+          className={`mt-5 inline-flex min-h-[48px] w-full items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition-all sm:w-auto ${
             isCalculating
               ? 'border-[#E9DED7] bg-[#F8F3ED] text-[#82756F] disabled:cursor-not-allowed disabled:opacity-60'
-              : 'bg-[#A52D25] text-white border border-[#A52D25] hover:bg-[#84251F] active:scale-[0.985] shadow-sm'
+              : 'bg-[#A52D25] text-[#F8F3ED] border border-[#A52D25] hover:bg-[#8F221B] active:scale-[0.985] shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30]'
           }`}
         >
           {isCalculating ? (

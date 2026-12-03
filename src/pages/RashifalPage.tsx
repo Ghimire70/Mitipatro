@@ -112,7 +112,10 @@ export const RashifalPage: React.FC<{
   // Monthly / Yearly: calculated transit facts (no unsupported narrative predictions).
   if (period === 'monthly' || period === 'yearly') {
     return (
-      <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] min-w-0 px-4 py-8 sm:px-6 lg:px-8">
+        <nav aria-label="Breadcrumb" className="text-xs text-stone-500"><a href="/rashifal" onClick={(e) => { e.preventDefault(); onNavigate('/rashifal'); }} className="hover:text-[#9A3412] hover:underline">Rashifal</a></nav>
+        <h1 className="mt-3 font-display text-3xl font-bold text-stone-900 sm:text-4xl">{period === 'monthly' ? 'Monthly Rashifal' : 'Yearly Rashifal'}</h1>
+        <p className="mt-1 text-sm text-stone-600">Calculated facts only; no traditional prediction.</p>
         <RashifalPeriodSwitcher period={period} rashiId={rashiId} onNavigate={onNavigate} />
         <RashifalPeriodicPanel
           kind={period}

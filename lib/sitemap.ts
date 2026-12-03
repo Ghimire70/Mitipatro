@@ -17,6 +17,7 @@ export function generateSitemapXml(
   rashifalIndexingEnabled = false,
   panchangIndexingEnabled = false,
   jyotishIndexingEnabled = false,
+  nepaliCalendarGuideIndexingEnabled = false,
 ): string {
   const todayIso = now.toISOString().split('T')[0];
   const urls = generateSitemapPaths(
@@ -24,6 +25,7 @@ export function generateSitemapXml(
     rashifalIndexingEnabled,
     panchangIndexingEnabled,
     jyotishIndexingEnabled,
+    nepaliCalendarGuideIndexingEnabled,
   )
     .map((route) => {
       const priority =

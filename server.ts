@@ -19,6 +19,7 @@ import {
   isRashifalIndexingEnabled,
   isPanchangIndexingEnabled,
   isJyotishIndexingEnabled,
+  isNepaliCalendarGuideIndexingEnabled,
 } from './lib/siteConfig';
 
 const PORT = 3000;
@@ -33,6 +34,7 @@ const CONVERTER_TOOLS_INDEXING_ENABLED = isConverterToolsIndexingEnabled();
 const RASHIFAL_INDEXING_ENABLED = isRashifalIndexingEnabled();
 const PANCHANG_INDEXING_ENABLED = isPanchangIndexingEnabled();
 const JYOTISH_INDEXING_ENABLED = isJyotishIndexingEnabled();
+const NEPALI_CALENDAR_GUIDE_INDEXING_ENABLED = isNepaliCalendarGuideIndexingEnabled();
 
 function escapeHtml(str: string): string {
   return str
@@ -56,6 +58,7 @@ function injectRouteSeo(
   rashifalIndexingEnabled: boolean,
   panchangIndexingEnabled: boolean,
   jyotishIndexingEnabled: boolean,
+  nepaliCalendarGuideIndexingEnabled: boolean,
 ): { html: string; status: number } {
   const seo = getSeoForRoute(
     pathname,
@@ -66,6 +69,7 @@ function injectRouteSeo(
     rashifalIndexingEnabled,
     panchangIndexingEnabled,
     jyotishIndexingEnabled,
+    nepaliCalendarGuideIndexingEnabled,
   );
   const canonicalUrl = buildCanonicalUrl(seo.canonicalPath, origin);
   const jsonLdScripts = seo.jsonLd
@@ -187,6 +191,7 @@ async function startServer() {
         RASHIFAL_INDEXING_ENABLED,
         PANCHANG_INDEXING_ENABLED,
         JYOTISH_INDEXING_ENABLED,
+        NEPALI_CALENDAR_GUIDE_INDEXING_ENABLED,
       ));
   });
 
@@ -225,6 +230,7 @@ async function startServer() {
         adSenseSlotLeaderboard: string,
         adSenseSlotRectangle: string,
         jyotishIndexingEnabled: boolean,
+        nepaliCalendarGuideIndexingEnabled: boolean,
       ) => string;
 
       if (vite) {
@@ -254,6 +260,7 @@ async function startServer() {
         AD_SENSE_SLOT_LEADERBOARD,
         AD_SENSE_SLOT_RECTANGLE,
         JYOTISH_INDEXING_ENABLED,
+        NEPALI_CALENDAR_GUIDE_INDEXING_ENABLED,
       );
       const rendered = injectRouteSeo(
         html,
@@ -269,6 +276,7 @@ async function startServer() {
         RASHIFAL_INDEXING_ENABLED,
         PANCHANG_INDEXING_ENABLED,
         JYOTISH_INDEXING_ENABLED,
+        NEPALI_CALENDAR_GUIDE_INDEXING_ENABLED,
       );
       const isRashifalRoute = req.path === '/rashifal' || req.path.startsWith('/rashifal/');
       // Rashifal must never be served stale from a browser/CDN cache past
