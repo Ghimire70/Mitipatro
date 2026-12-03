@@ -3,6 +3,7 @@ import { ArrowRight, CalendarDays, Printer, Sparkles } from 'lucide-react';
 import { BS_MONTHS } from '../../lib/bsData';
 import type { FaqItem } from '../../lib/seo';
 import { FaqSection } from '../components/FaqSection';
+import { useLocale } from '../../contexts/LocaleContext';
 
 interface NepaliCalendarGuidePageProps {
   faqs: FaqItem[];
@@ -55,6 +56,19 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
   faqs,
   onNavigate,
 }) => {
+  const { locale } = useLocale();
+  const ne = locale === 'ne';
+  const neFaqs: FaqItem[] = [
+    { question: 'नेपाली पात्रो के हो?', answer: 'नेपाली पात्रो, जसलाई बिक्रम संवत् (BS) वा नेपाल बिक्रम संवत् भनिन्छ, नेपालको नागरिक पात्रो हो। यो सौर पात्रो हो जसको नयाँ वर्ष मध्य-अप्रिलमा १ बैशाखबाट सुरु हुन्छ र ग्रेगोरियन पात्रोभन्दा लगभग ५६ देखि ५७ वर्ष अगाडि हुन्छ।' },
+    { question: 'बिक्रम संवत् के हो?', answer: 'बिक्रम संवत् (BS), जसलाई विक्रम सम्वत् पनि भनिन्छ, नेपालमा प्रयोग हुने हिन्दू सौर पात्रो संवत् हो। BS को पूरा रूप बिक्रम संवत् हो।' },
+    { question: 'नेपाली पात्रोमा कति महिना हुन्छन्?', answer: 'नेपाली पात्रोमा बाह्र महिना हुन्छन् — बैशाखदेखि चैतसम्म।' },
+    { question: 'नेपाली महिनामा दिन संख्या किन फरक हुन्छ?', answer: 'बिक्रम संवत् सौर पात्रो भएकाले सूर्यको संक्रमणका आधारमा महिनाको लम्बाइ लगभग २९ देखि ३२ दिनसम्म फरक हुन्छ। सामान्य वर्षमा ३६५ दिन र अधिवर्षमा ३६६ दिन हुन्छन्।' },
+    { question: 'नेपाली नयाँ वर्ष कहिले सुरु हुन्छ?', answer: 'नेपाली नयाँ वर्ष १ बैशाखबाट सुरु हुन्छ, जुन ग्रेगोरियन पात्रोमा प्रायः १३ वा १४ अप्रिलमा पर्छ। उदाहरणका लागि, १ बैशाख २०८३ BS = १४ अप्रिल २०२६ AD।' },
+    { question: 'BS देखि AD वा AD देखि BS कसरी रूपान्तरण गर्ने?', answer: 'MitiPatro को BS देखि AD कन्भर्टर प्रयोग गर्नुहोस्, जसको आधार १ बैशाख २००० BS = १४ अप्रिल १९४३ AD हो र यसले २०००–२०९० BS समर्थन गर्छ। उदाहरणका लागि, १४ अप्रिल २०२६ AD = १ बैशाख २०८३ BS।' },
+    { question: 'नेपाली पात्रो सौर हो वा चन्द्र?', answer: 'नेपालको नागरिक पात्रो सौर हो, तर परम्परागत धार्मिक अवसरहरू प्रायः तिथि र नक्षत्र जस्ता चन्द्र स्थितिमा आधारित हुन्छन्।' },
+    { question: 'नेपाली पात्रो र पञ्चाङ्गमा के फरक छ?', answer: 'पात्रो परम्परागत छापिएको नेपाली पञ्जिका हो, जबकि पञ्चाङ्ग तिथि, नक्षत्र, योग, करण आदि दैनिक विवरण दिने पञ्जिका हो।' },
+    { question: 'तिथि के हो?', answer: 'तिथि चन्द्र दिनको एक तीसौं भाग हो, जुन व्रत, पर्व तथा शुभ/निषेध समय निर्धारणमा प्रयोग हुन्छ। यसलाई शुक्ल पक्ष र कृष्ण पक्षमा विभाजित गरिन्छ।' },
+  ];
   const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
@@ -63,33 +77,33 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" className="text-xs text-stone-500">
+      <nav aria-label="Breadcrumb" className="text-xs text-[#514541]">
         <a
           href="/"
           onClick={(e) => handleLink(e, '/')}
-          className="hover:text-[#9A3412] hover:underline"
+          className="hover:text-[#A52D25] hover:underline"
         >
           Home
         </a>
         <span className="mx-2">/</span>
-        <span className="text-stone-800">Nepali Calendar Guide</span>
+        <span className="text-[#241D1B]">{ne ? 'नेपाली पात्रो मार्गदर्शन' : 'Nepali Calendar Guide'}</span>
       </nav>
 
-      <h1 className="mt-4 font-display text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl">
-        Complete Guide to the Nepali Calendar (Bikram Sambat)
+      <h1 className="mt-4 font-display text-3xl font-semibold tracking-tight text-[#241D1B] sm:text-4xl">
+        {ne ? 'नेपाली पात्रो (बिक्रम संवत्) को पूर्ण मार्गदर्शन' : 'Complete Guide to the Nepali Calendar (Bikram Sambat)'}
       </h1>
-      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-stone-600">
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#514541]">
         What the Bikram Sambat is, how its twelve months work, how it compares with the Gregorian
         calendar, and how Nepali festivals and rituals are calculated.
       </p>
 
       {/* Intro */}
       <section aria-labelledby="guide-intro" className="mt-8">
-        <div className="rounded-xl border border-stone-200 bg-white p-6 shadow-xs sm:p-8">
-          <h2 id="guide-intro" className="font-display text-2xl font-semibold text-stone-900">
+        <div className="rounded-xl border border-[#E9DED7] bg-[#FFFFFF] p-6 shadow-xs sm:p-8">
+          <h2 id="guide-intro" className="font-display text-2xl font-semibold text-[#241D1B]">
             What Is the Nepali Calendar?
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-stone-700">
+          <p className="mt-4 text-base leading-relaxed text-[#514541]">
             The Nepali calendar is the civil calendar that structures timekeeping in Nepal and is
             best known outside the country by its Bikram Sambat designation. Also called the Vikram
             Samvat in Sanskrit, the Bikram Sambat is a solar calendar whose new year begins in
@@ -97,7 +111,7 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
             the basis of the Nepali date, the printed Patro, and the daily Panchang used for cultural
             and religious observances.
           </p>
-          <p className="mt-4 text-base leading-relaxed text-stone-700">
+          <p className="mt-4 text-base leading-relaxed text-[#514541]">
             This guide explains how the calendar is built, how its months and leap years work, how
             Bikram Sambat dates relate to Gregorian dates, and how festivals are fixed. Where a
             question touches astronomy or astrology, the distinction between the civil calendar and
@@ -108,46 +122,46 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
 
       {/* Quick facts */}
       <section aria-labelledby="guide-quick-facts" className="mt-8">
-        <div className="rounded-xl border border-stone-200 bg-white p-6 shadow-xs sm:p-8">
-          <h2 id="guide-quick-facts" className="font-display text-xl font-semibold text-stone-900">
+        <div className="rounded-xl border border-[#E9DED7] bg-[#FFFFFF] p-6 shadow-xs sm:p-8">
+          <h2 id="guide-quick-facts" className="font-display text-xl font-semibold text-[#241D1B]">
             Quick Facts
           </h2>
           <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-[#514541]">
                 Calendar name
               </dt>
-              <dd className="mt-1 text-base font-semibold text-stone-900">
+              <dd className="mt-1 text-base font-semibold text-[#241D1B]">
                 Bikram Sambat (BS) / Nepal Bikram Sambat
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-[#514541]">
                 New year
               </dt>
-              <dd className="mt-1 text-base font-semibold text-stone-900">1 Baisakh (mid-April)</dd>
+              <dd className="mt-1 text-base font-semibold text-[#241D1B]">1 Baisakh (mid-April)</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-[#514541]">
                 Days per year
               </dt>
-              <dd className="mt-1 text-base font-semibold text-stone-900">365 days (common year), 366 days (leap year)</dd>
+              <dd className="mt-1 text-base font-semibold text-[#241D1B]">365 days (common year), 366 days (leap year)</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+              <dt className="text-xs font-semibold uppercase tracking-wider text-[#514541]">
                 Offset from Gregorian
               </dt>
-              <dd className="mt-1 text-base font-semibold text-stone-900">About 56 to 57 years ahead</dd>
+              <dd className="mt-1 text-base font-semibold text-[#241D1B]">About 56 to 57 years ahead</dd>
             </div>
           </dl>
         </div>
       </section>
       {/* H2: What Is the Bikram Sambat */}
       <section aria-labelledby="guide-what-is-bikram-sambat" className="mt-12">
-        <h2 id="guide-what-is-bikram-sambat" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-what-is-bikram-sambat" className="font-display text-2xl font-semibold text-[#241D1B]">
           What Is the Bikram Sambat?
         </h2>
-        <div className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <div className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           <p>
             The abbreviation <strong>BS</strong> stands for <strong>Bikram Sambat</strong>. The word
             combines <em>Bikram</em>, meaning &ldquo;strong&rdquo;, and <em>Sambat</em>, a Sanskrit term
@@ -171,14 +185,14 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
 
       {/* H2: History and Origin of Bikram Sambat */}
       <section aria-labelledby="guide-history" className="mt-12">
-        <h2 id="guide-history" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-history" className="font-display text-2xl font-semibold text-[#241D1B]">
           History and Origin of Bikram Sambat
         </h2>
 
-        <h3 className="mt-6 font-display text-xl font-semibold text-stone-900">
+        <h3 className="mt-6 font-display text-xl font-semibold text-[#241D1B]">
           The Vikramaditya tradition
         </h3>
-        <div className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <div className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           <p>
             The most widely repeated account says that Emperor Vikramaditya of Ujjain established the
             Vikram era in <strong>57 BCE</strong> to commemorate his victory over the Saka invaders.
@@ -193,10 +207,10 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
           </p>
         </div>
 
-        <h3 className="mt-8 font-display text-xl font-semibold text-stone-900">
+        <h3 className="mt-8 font-display text-xl font-semibold text-[#241D1B]">
           From era to official Nepali calendar
         </h3>
-        <div className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <div className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           <p>
             Historically, the calendar developed within the broader tradition of Hindu timekeeping and
             was used across the Indian subcontinent. In Nepal, the period during the Rana regime saw the{" "}
@@ -210,13 +224,13 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
 
       {/* H2: How the Nepali Calendar Works */}
       <section aria-labelledby="guide-how-it-works" className="mt-12">
-        <h2 id="guide-how-it-works" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-how-it-works" className="font-display text-2xl font-semibold text-[#241D1B]">
           How the Nepali Calendar Works
         </h2>
-        <h3 className="mt-6 font-display text-xl font-semibold text-stone-900">
+        <h3 className="mt-6 font-display text-xl font-semibold text-[#241D1B]">
           The solar method
         </h3>
-        <div className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <div className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           <p>
             The Bikram Sambat is structured as a <strong>solar calendar</strong> made of twelve
             months. The year begins with the sun&rsquo;s arrival in the sign of Aries, which corresponds
@@ -233,10 +247,10 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
 
       {/* H2: Solar Calendar Explained */}
       <section aria-labelledby="guide-solar" className="mt-12">
-        <h2 id="guide-solar" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-solar" className="font-display text-2xl font-semibold text-[#241D1B]">
           Solar Calendar Explained
         </h2>
-        <div className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <div className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           <p>
             Astronomically, the Bikram Sambat is based on the <strong>sidereal solar year</strong>,
             the time the Sun takes to return to the same position relative to the fixed stars — about{" "}
@@ -254,17 +268,17 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
 
       {/* H2: All 12 Nepali Months */}
       <section aria-labelledby="guide-months" className="mt-12">
-        <h2 id="guide-months" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-months" className="font-display text-2xl font-semibold text-[#241D1B]">
           All 12 Nepali Months
         </h2>
-        <p className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           The Bikram Sambat year is divided into twelve months, beginning with Baisakh and ending with
           Chaitra. The table below lists the month number, English month name, Nepali (Devanagari) name,
           the approximate Gregorian span, and the typical number of days.
         </p>
-        <div className="mt-4 overflow-x-auto rounded-xl border border-stone-200 bg-white shadow-xs">
+        <div className="mt-4 overflow-x-auto rounded-xl border border-[#E9DED7] bg-[#FFFFFF] shadow-xs">
           <table className="w-full text-left text-sm">
-            <thead className="bg-[#FDF2EF] text-stone-900">
+            <thead className="bg-[#F8F3ED] text-[#241D1B]">
               <tr>
                 <th className="px-4 py-3 font-semibold">Month</th>
                 <th className="px-4 py-3 font-semibold">English</th>
@@ -273,10 +287,10 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
                 <th className="px-4 py-3 font-semibold">Days</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100 text-stone-700">
+            <tbody className="divide-y divide-[#E9DED7] text-[#514541]">
               {BS_MONTHS.map((m) => (
                 <tr key={m.index}>
-                  <td className="px-4 py-3 font-semibold text-stone-900">{m.index}</td>
+                  <td className="px-4 py-3 font-semibold text-[#241D1B]">{m.index}</td>
                   <td className="px-4 py-3">{m.en}</td>
                   <td className="px-4 py-3 font-devanagari">{m.ne}</td>
                   <td className="px-4 py-3">{GREGORIAN_SPAN_BY_MONTH[m.index]}</td>
@@ -286,7 +300,7 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
             </tbody>
           </table>
         </div>
-        <p className="mt-4 max-w-3xl text-sm text-stone-600">
+        <p className="mt-4 max-w-3xl text-sm text-[#514541]">
           Month names follow the traditional Hindu calendar vocabulary, and the Devanagari forms are
           used in the Nepali script versions of the calendar.
         </p>
@@ -294,10 +308,10 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
 
       {/* H2: Month Lengths and Their Variations */}
       <section aria-labelledby="guide-month-lengths" className="mt-12">
-        <h2 id="guide-month-lengths" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-month-lengths" className="font-display text-2xl font-semibold text-[#241D1B]">
           Month Lengths and Their Variations
         </h2>
-        <div className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <div className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           <p>
             A common year in the Bikram Sambat has <strong>365 days</strong>. A leap year, called an{" "}
             <strong>Adhik Varsha</strong>, has <strong>366 days</strong>. The extra day is not simply
@@ -315,53 +329,53 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
 
       {/* H2: Bikram Sambat vs Gregorian Calendar */}
       <section aria-labelledby="guide-comparison" className="mt-12">
-        <h2 id="guide-comparison" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-comparison" className="font-display text-2xl font-semibold text-[#241D1B]">
           Bikram Sambat vs Gregorian Calendar
         </h2>
-        <div className="mt-4 overflow-x-auto rounded-xl border border-stone-200 bg-white shadow-xs">
+        <div className="mt-4 overflow-x-auto rounded-xl border border-[#E9DED7] bg-[#FFFFFF] shadow-xs">
           <table className="w-full text-left text-sm">
-            <thead className="bg-[#FDF2EF] text-stone-900">
+            <thead className="bg-[#F8F3ED] text-[#241D1B]">
               <tr>
                 <th className="px-4 py-3 font-semibold">Attribute</th>
                 <th className="px-4 py-3 font-semibold">Bikram Sambat (BS)</th>
                 <th className="px-4 py-3 font-semibold">Gregorian (AD)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100 text-stone-700">
+            <tbody className="divide-y divide-[#E9DED7] text-[#514541]">
               <tr>
-                <td className="px-4 py-3 font-semibold text-stone-900">Era start</td>
+                <td className="px-4 py-3 font-semibold text-[#241D1B]">Era start</td>
                 <td className="px-4 py-3">57 BCE</td>
                 <td className="px-4 py-3">1 CE</td>
               </tr>
               <tr>
-                <td className="px-4 py-3 font-semibold text-stone-900">Current era year</td>
+                <td className="px-4 py-3 font-semibold text-[#241D1B]">Current era year</td>
                 <td className="px-4 py-3">2083 BS (from April 2026)</td>
                 <td className="px-4 py-3">2026 AD</td>
               </tr>
               <tr>
-                <td className="px-4 py-3 font-semibold text-stone-900">New year</td>
+                <td className="px-4 py-3 font-semibold text-[#241D1B]">New year</td>
                 <td className="px-4 py-3">1 Baisakh (~13–14 April)</td>
                 <td className="px-4 py-3">1 January</td>
               </tr>
               <tr>
-                <td className="px-4 py-3 font-semibold text-stone-900">Year length</td>
+                <td className="px-4 py-3 font-semibold text-[#241D1B]">Year length</td>
                 <td className="px-4 py-3">365 or 366 days</td>
                 <td className="px-4 py-3">365 or 366 days</td>
               </tr>
               <tr>
-                <td className="px-4 py-3 font-semibold text-stone-900">Month lengths</td>
+                <td className="px-4 py-3 font-semibold text-[#241D1B]">Month lengths</td>
                 <td className="px-4 py-3">Vary from 29 to 32 days</td>
                 <td className="px-4 py-3">Fixed between 28 and 31 days</td>
               </tr>
               <tr>
-                <td className="px-4 py-3 font-semibold text-stone-900">Calendar basis</td>
+                <td className="px-4 py-3 font-semibold text-[#241D1B]">Calendar basis</td>
                 <td className="px-4 py-3">Solar (sidereal)</td>
                 <td className="px-4 py-3">Solar (tropical)</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           Because the Bikram Sambat new year falls in mid-April rather than on 1 January, a single
           Gregorian year overlaps with parts of two Bikram Sambat years. For example, 1 Baisakh 2083
           corresponds to 14 April 2026 AD, and 1 Baisakh 2082 corresponded to 14 April 2025 AD. The
@@ -372,10 +386,10 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
 
       {/* H2: BS to AD Date Conversion */}
       <section aria-labelledby="guide-bs-to-ad" className="mt-12">
-        <h2 id="guide-bs-to-ad" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-bs-to-ad" className="font-display text-2xl font-semibold text-[#241D1B]">
           BS to AD Date Conversion
         </h2>
-        <div className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <div className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           <p>
             Converting from Bikram Sambat to Gregorian (AD) is a day-counting process. The MitiPatro
             converter uses a verified reference anchor: <strong>1 Baisakh 2000 BS = 14 April 1943 AD</strong>,
@@ -392,19 +406,19 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
           <a
             href="/date-converter"
             onClick={(e) => handleLink(e, '/date-converter')}
-            className="inline-flex min-h-[48px] items-center gap-2 rounded-md bg-[#9A3412] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#7C2D12]"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-md bg-[#A52D25] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#8F221B]"
           >
-            Open the BS to AD Converter <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            {ne ? 'BS देखि AD कन्भर्टर खोल्नुहोस्' : 'Open the BS to AD Converter'} <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </section>
 
       {/* H2: AD to BS Date Conversion */}
       <section aria-labelledby="guide-ad-to-bs" className="mt-12">
-        <h2 id="guide-ad-to-bs" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-ad-to-bs" className="font-display text-2xl font-semibold text-[#241D1B]">
           AD to BS Date Conversion
         </h2>
-        <div className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <div className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           <p>
             Converting from Gregorian (AD) to Bikram Sambat is the inverse process. Using the same
             anchor, 14 April 2026 AD maps to <strong>1 Baisakh 2083 BS</strong>, and 13 April 2025 AD
@@ -419,10 +433,10 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
 
       {/* H2: Nepali Days of the Week */}
       <section aria-labelledby="guide-weekdays" className="mt-12">
-        <h2 id="guide-weekdays" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-weekdays" className="font-display text-2xl font-semibold text-[#241D1B]">
           Nepali Days of the Week
         </h2>
-        <div className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <div className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           <p>
             The Nepali week follows the same seven-day cycle used internationally, with names derived
             from Hindu tradition, such as Aaitabaar, Somabara, Mangalabara, Budhabar, Budhabi, Shukrabar,
@@ -437,10 +451,10 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
 
       {/* H2: Importance of Bikram Sambat in Nepal */}
       <section aria-labelledby="guide-importance" className="mt-12">
-        <h2 id="guide-importance" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-importance" className="font-display text-2xl font-semibold text-[#241D1B]">
           Importance of Bikram Sambat in Nepal
         </h2>
-        <div className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <div className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           <p>
             The Bikram Sambat is Nepal&rsquo;s civil calendar and remains central to civic life,
             government records, legal documents, banking, and national holidays. It also anchors the
@@ -457,13 +471,13 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
 
       {/* H2: Nepali Festivals and Their Dates */}
       <section aria-labelledby="guide-festivals" className="mt-12">
-        <h2 id="guide-festivals" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-festivals" className="font-display text-2xl font-semibold text-[#241D1B]">
           Nepali Festivals and Their Dates
         </h2>
-        <h3 className="mt-6 font-display text-xl font-semibold text-stone-900">
+        <h3 className="mt-6 font-display text-xl font-semibold text-[#241D1B]">
           How festival dates are determined
         </h3>
-        <div className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <div className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           <p>
             Nepali festivals are commonly placed on specific tithis, nakshatras, or lunar phases. For
             example, Dashain and Tihar are tied to particular lunar positions within the year, so
@@ -479,19 +493,19 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
           <a
             href="/festivals/2083"
             onClick={(e) => handleLink(e, '/festivals/2083')}
-            className="inline-flex min-h-[48px] items-center gap-2 rounded-md border border-[#9A3412] px-5 py-3 text-sm font-semibold text-[#9A3412] transition-colors hover:bg-[#FDF2EF]"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-md border border-[#A52D25] px-5 py-3 text-sm font-semibold text-[#A52D25] transition-colors hover:bg-[#F8F3ED]"
           >
-            Browse Festivals for 2083 BS <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            {ne ? '२०८३ BS का चाडपर्व हेर्नुहोस्' : 'Browse Festivals for 2083 BS'} <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </section>
 
       {/* H2: Solar Calendar vs Lunar Calendar */}
       <section aria-labelledby="guide-solar-lunar" className="mt-12">
-        <h2 id="guide-solar-lunar" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-solar-lunar" className="font-display text-2xl font-semibold text-[#241D1B]">
           Solar Calendar vs Lunar Calendar
         </h2>
-        <div className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <div className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           <p>
             The civil Nepali calendar is solar, but traditional Hindu calendars are lunisolar, meaning
             months are anchored to the moon while the year is kept aligned with the solar seasons.
@@ -507,10 +521,10 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
 
       {/* H2: Understanding Tithi */}
       <section aria-labelledby="guide-tithi" className="mt-12">
-        <h2 id="guide-tithi" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-tithi" className="font-display text-2xl font-semibold text-[#241D1B]">
           Understanding Tithi
         </h2>
-        <div className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <div className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           <p>
             A <strong>tithi</strong> is a unit of time equal to one thirtieth of a lunar day — the time
             the Moon takes to move about twelve degrees along the zodiac. A lunar month contains
@@ -527,10 +541,10 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
 
       {/* H2: Introduction to Nepali Panchanga */}
       <section aria-labelledby="guide-panchang" className="mt-12">
-        <h2 id="guide-panchang" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-panchang" className="font-display text-2xl font-semibold text-[#241D1B]">
           Introduction to Nepali Panchanga
         </h2>
-        <div className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <div className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           <p>
             A <strong>Panchanga</strong> is a daily almanac used in Hindu tradition. In Nepal, the daily
             Panchang lists the tithi, nakshatra, yoga, karana, sunrise and sunset times, and related
@@ -547,10 +561,10 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
 
       {/* H2: Nepali New Year */}
       <section aria-labelledby="guide-new-year" className="mt-12">
-        <h2 id="guide-new-year" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-new-year" className="font-display text-2xl font-semibold text-[#241D1B]">
           Nepali New Year
         </h2>
-        <div className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <div className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           <p>
             The Nepali New Year begins with <strong>1 Baisakh</strong>, the first day of the Bikram
             Sambat year. It falls in mid-April, around <strong>13 or 14 April</strong> in the Gregorian
@@ -567,10 +581,10 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
 
       {/* H2: Traditional Printed Patro vs Digital Nepali Calendar */}
       <section aria-labelledby="guide-patro" className="mt-12">
-        <h2 id="guide-patro" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-patro" className="font-display text-2xl font-semibold text-[#241D1B]">
           Traditional Printed Patro vs Digital Nepali Calendar
         </h2>
-        <div className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <div className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           <p>
             The <strong>Patro</strong> is the traditional printed Nepali almanac, a yearly publication
             carrying month grids, auspicious times, festivals, and lunar details. Digital Nepali
@@ -587,27 +601,27 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
           <a
             href="/print-nepali-calendar"
             onClick={(e) => handleLink(e, '/print-nepali-calendar')}
-            className="inline-flex min-h-[48px] items-center gap-2 rounded-md border border-[#9A3412] px-5 py-3 text-sm font-semibold text-[#9A3412] transition-colors hover:bg-[#FDF2EF]"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-md border border-[#A52D25] px-5 py-3 text-sm font-semibold text-[#A52D25] transition-colors hover:bg-[#F8F3ED]"
           >
-            Open the Print Nepali Calendar <Printer className="h-4 w-4" aria-hidden="true" />
+            {ne ? 'प्रिन्ट नेपाली पात्रो खोल्नुहोस्' : 'Open the Print Nepali Calendar'} <Printer className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </section>
 
       {/* H2: How to Use an Online Nepali Calendar */}
       <section aria-labelledby="guide-use" className="mt-12">
-        <h2 id="guide-use" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-use" className="font-display text-2xl font-semibold text-[#241D1B]">
           How to Use an Online Nepali Calendar
         </h2>
-        <div className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <div className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           <p>
             An online Nepali calendar is useful for quick date lookup, month planning, and festival
             checking. Typical steps:
           </p>
-          <ul className="mt-4 list-disc space-y-2 pl-6 text-base leading-relaxed text-stone-700">
-            <li>Read today&rsquo;s date on the <a href="/aaja-ko-miti" onClick={(e) => handleLink(e, '/aaja-ko-miti')} className="text-[#9A3412] hover:underline">Aaja Ko Miti</a> page.</li>
-            <li>Convert dates with the <a href="/date-converter" onClick={(e) => handleLink(e, '/date-converter')} className="text-[#9A3412] hover:underline">BS to AD converter</a>.</li>
-            <li>Open a monthly or yearly <a href="/calendar/2083" onClick={(e) => handleLink(e, '/calendar/2083')} className="text-[#9A3412] hover:underline">Nepali calendar grid</a>.</li>
+          <ul className="mt-4 list-disc space-y-2 pl-6 text-base leading-relaxed text-[#514541]">
+            <li>Read today&rsquo;s date on the <a href="/aaja-ko-miti" onClick={(e) => handleLink(e, '/aaja-ko-miti')} className="text-[#A52D25] hover:underline">Aaja Ko Miti</a> page.</li>
+            <li>Convert dates with the <a href="/date-converter" onClick={(e) => handleLink(e, '/date-converter')} className="text-[#A52D25] hover:underline">BS to AD converter</a>.</li>
+            <li>Open a monthly or yearly <a href="/calendar/2083" onClick={(e) => handleLink(e, '/calendar/2083')} className="text-[#A52D25] hover:underline">Nepali calendar grid</a>.</li>
             <li>Review festival listings for the relevant Bikram Sambat year.</li>
           </ul>
         </div>
@@ -619,12 +633,12 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
                 key={card.path}
                 href={card.path}
                 onClick={(e) => handleLink(e, card.path)}
-                className="rounded-xl border border-stone-200 bg-white p-6 transition-colors hover:border-[#9A3412]"
+                className="rounded-xl border border-[#E9DED7] bg-[#FFFFFF] p-6 transition-colors hover:border-[#A52D25]"
               >
-                <Icon className="h-6 w-6 text-[#9A3412]" aria-hidden="true" />
-                <p className="mt-3 font-display text-lg font-semibold text-stone-900">{card.title}</p>
-                <p className="mt-2 text-sm leading-relaxed text-stone-600">{card.description}</p>
-                <p className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#9A3412]">
+                <Icon className="h-6 w-6 text-[#A52D25]" aria-hidden="true" />
+                <p className="mt-3 font-display text-lg font-semibold text-[#241D1B]">{card.title}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#514541]">{card.description}</p>
+                <p className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#A52D25]">
                   Open <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </p>
               </a>
@@ -635,15 +649,15 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
 
       {/* H2: Frequently Asked Questions */}
       <section aria-labelledby="guide-faq" className="mt-12">
-        <FaqSection heading="Frequently Asked Questions" faqs={faqs} />
+        <FaqSection heading={ne ? 'बारम्बार सोधिने प्रश्नहरू' : 'Frequently Asked Questions'} faqs={ne ? neFaqs : faqs} />
       </section>
 
       {/* H2: Why the BS–AD offset changes */}
       <section aria-labelledby="guide-offset" className="mt-12">
-        <h2 id="guide-offset" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-offset" className="font-display text-2xl font-semibold text-[#241D1B]">
           Why the BS–AD Offset Changes Through the Year
         </h2>
-        <div className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <div className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           <p>
             The Bikram Sambat year is often described as being 56 or 57 years ahead of the Gregorian
             year, but the exact offset depends on the date. The reason is simple: the Gregorian year
@@ -661,10 +675,10 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
 
       {/* H2: Where Bikram Sambat dates are used */}
       <section aria-labelledby="guide-uses" className="mt-12">
-        <h2 id="guide-uses" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-uses" className="font-display text-2xl font-semibold text-[#241D1B]">
           Where Bikram Sambat Dates Are Used
         </h2>
-        <div className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <div className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           <p>
             In Nepal, Bikram Sambat dates appear in everyday civic and cultural contexts. Government
             documents, school calendars, newspapers, public notices, bank forms, and local event
@@ -681,10 +695,10 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
 
       {/* H2: Reading a Nepali Patro */}
       <section aria-labelledby="guide-reading-patro" className="mt-12">
-        <h2 id="guide-reading-patro" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-reading-patro" className="font-display text-2xl font-semibold text-[#241D1B]">
           How to Read a Nepali Patro
         </h2>
-        <div className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <div className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           <p>
             A traditional Nepali Patro usually shows more than a simple date grid. A typical day cell
             may include the Bikram Sambat day, the Gregorian date, the weekday, a tithi, and markers
@@ -701,10 +715,10 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
 
       {/* H2: References */}
       <section aria-labelledby="guide-references" className="mt-12">
-        <h2 id="guide-references" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-references" className="font-display text-2xl font-semibold text-[#241D1B]">
           References
         </h2>
-        <div className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <div className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           <p>
             Historical and astronomical claims in this guide are drawn from published calendar
             references and astronomical sources. Where a claim concerns tradition or attribution, it
@@ -713,28 +727,28 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
           <ul className="mt-4 list-disc space-y-2 pl-6">
             <li>
               MitiPatro calendar methodology: reference anchor <strong>1 Baisakh 2000 BS = 14 April 1943
-              AD</strong>; supported range 2000–2090 BS, as implemented in <code className="rounded bg-stone-100 px-1 py-0.5 text-sm">lib/bsData.ts</code> and <code className="rounded bg-stone-100 px-1 py-0.5 text-sm">lib/bsConverter.ts</code>.
+              AD</strong>; supported range 2000–2090 BS, as implemented in <code className="rounded bg-[#F8F3ED] px-1 py-0.5 text-sm">lib/bsData.ts</code> and <code className="rounded bg-[#F8F3ED] px-1 py-0.5 text-sm">lib/bsConverter.ts</code>.
             </li>
             <li>
               Vikram Samvat historical background and traditional attribution:{' '}
-              <a href="https://en.wikipedia.org/wiki/Vikram_Samvat" target="_blank" rel="noopener noreferrer" className="text-[#9A3412] hover:underline">
+              <a href="https://en.wikipedia.org/wiki/Vikram_Samvat" target="_blank" rel="noopener noreferrer" className="text-[#A52D25] hover:underline">
                 Wikipedia: Vikram Samvat
               </a>.
             </li>
             <li>
               Bikram Sambat calendar overview and month structure (general reference; verify date-specific claims with primary sources):{' '}
-              <a href="https://en.wikipedia.org/wiki/Bikram_Sambat" target="_blank" rel="noopener noreferrer" className="text-[#9A3412] hover:underline">
+              <a href="https://en.wikipedia.org/wiki/Bikram_Sambat" target="_blank" rel="noopener noreferrer" className="text-[#A52D25] hover:underline">
                 Wikipedia: Bikram Sambat
               </a>.
             </li>
             <li>
               Hindu astronomical timekeeping tradition (general reference):{' '}
-              <a href="https://en.wikipedia.org/wiki/Surya_Siddhanta" target="_blank" rel="noopener noreferrer" className="text-[#9A3412] hover:underline">
+              <a href="https://en.wikipedia.org/wiki/Surya_Siddhanta" target="_blank" rel="noopener noreferrer" className="text-[#A52D25] hover:underline">
                 Wikipedia: Surya Siddhanta
               </a>.
             </li>
           </ul>
-          <p className="mt-4 text-sm text-stone-600">
+          <p className="mt-4 text-sm text-[#514541]">
             External links are provided for general reference. For official holiday or legal date
             confirmation, consult official Government of Nepal publications.
           </p>
@@ -743,10 +757,10 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
 
       {/* H2: About / disclaimer */}
       <section aria-labelledby="guide-about" className="mt-12">
-        <h2 id="guide-about" className="font-display text-2xl font-semibold text-stone-900">
+        <h2 id="guide-about" className="font-display text-2xl font-semibold text-[#241D1B]">
           About MitiPatro
         </h2>
-        <div className="mt-4 max-w-3xl text-base leading-relaxed text-stone-700">
+        <div className="mt-4 max-w-3xl text-base leading-relaxed text-[#514541]">
           <p>
             MitiPatro is an independent Nepali calendar platform that provides Bikram Sambat dates,
             BS to AD conversion, monthly calendars, festivals, holidays, and Panchang-based
