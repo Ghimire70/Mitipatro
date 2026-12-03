@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import type { PageSeoData } from '../../lib/seo';
 import { buildCanonicalUrl } from '../../lib/siteConfig';
+import { useLocale } from '../../contexts/LocaleContext';
 
 interface SeoHeadSyncProps {
   seo: PageSeoData;
@@ -18,8 +19,13 @@ export const SeoHeadSync: React.FC<SeoHeadSyncProps> = ({
   baseUrl,
   googleSiteVerification,
 }) => {
+  const { locale } = useLocale();
   useEffect(() => {
-    document.title = seo.title;
+    const isGuide = seo.canonicalPath === '/nepali-calendar-guide';
+    const ne = locale === 'ne' && isGuide;
+    const title = ne ? 'नेपाली पात्रो (बिक्रम संवत्): BS मितिको पूर्ण मार्गदर्शन | MitiPatro' : seo.title;
+    const description = ne ? 'नेपाली पात्रो (बिक्रम संवत्), यसका १२ महिना, मिति रूपान्तरण, इतिहास, चाडपर्व र परम्परागत पात्रो प्रणालीबारे जान्नुहोस्।' : seo.description;
+    document.title = title;
 
     const setMeta = (selector: string, attr: 'name' | 'property', key: string, content: string) => {
       let el = document.head.querySelector<HTMLMetaElement>(selector);
@@ -31,10 +37,12 @@ export const SeoHeadSync: React.FC<SeoHeadSyncProps> = ({
       el.setAttribute('content', content);
     };
 
-    setMeta('meta[name="description"]', 'name', 'description', seo.description);
+    setMeta('meta[name="description"]', 'name', 'description', description);
     setMeta('meta[name="robots"]', 'name', 'robots', seo.robots);
-    setMeta('meta[property="og:title"]', 'property', 'og:title', seo.title);
-    setMeta('meta[property="og:description"]', 'property', 'og:description', seo.description);
+    setMeta('meta[property="og:title"]', 'property', 'og:title', title);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', description);
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
 
     const verificationMeta = document.head.querySelector<HTMLMetaElement>(
       'meta[name="google-site-verification"]',

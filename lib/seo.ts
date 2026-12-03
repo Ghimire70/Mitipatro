@@ -149,6 +149,7 @@ function getRouteSeo(
   rashifalIndexingEnabled = false,
   jyotishIndexingEnabled = false,
   nepaliCalendarGuideIndexingEnabled = false,
+  locale: 'en' | 'ne' = 'en',
 ): PageSeoData {
   const cleanPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
   const today = getTodayNepal(now);
@@ -949,69 +950,54 @@ function getRouteSeo(
 
   // Complete Guide to the Nepali Calendar (Bikram Sambat): /nepali-calendar-guide
   if (cleanPath === '/nepali-calendar-guide') {
-    const title = 'Nepali Calendar (Bikram Sambat): Complete Guide to BS Dates | MitiPatro';
-    const description = 'Explore the Nepali Calendar (Bikram Sambat), its 12 months, date conversion, history, festivals and traditional calendar system.';
+    const isNe = locale === 'ne';
+    const title = isNe
+      ? 'नेपाली पात्रो (बिक्रम संवत्): BS मितिको पूर्ण मार्गदर्शन | MitiPatro'
+      : 'Nepali Calendar (Bikram Sambat): Complete Guide to BS Dates | MitiPatro';
+    const description = isNe
+      ? 'नेपाली पात्रो (बिक्रम संवत्), यसका १२ महिना, मिति रूपान्तरण, इतिहास, चाडपर्व र परम्परागत पात्रो प्रणालीबारे जान्नुहोस्।'
+      : 'Explore the Nepali Calendar (Bikram Sambat), its 12 months, date conversion, history, festivals and traditional calendar system.';
     const guideUrl = `${baseUrl.replace(/\/+$/, '')}/nepali-calendar-guide`;
+    const breadcrumbs: BreadcrumbItem[] = [
+      { name: isNe ? 'गृहपृष्ठ' : 'Home', path: '/' },
+      { name: isNe ? 'नेपाली पात्रो मार्गदर्शन' : 'Nepali Calendar Guide', path: '/nepali-calendar-guide' },
+    ];
+    const faqs: FaqItem[] = isNe ? [
+      { question: 'नेपाली पात्रो के हो?', answer: 'नेपाली पात्रो, जसलाई बिक्रम संवत् (BS) वा नेपाल बिक्रम संवत् भनिन्छ, नेपालको नागरिक पात्रो हो। यो सौर पात्रो हो जसको नयाँ वर्ष मध्य-अप्रिलमा १ बैशाखबाट सुरु हुन्छ र ग्रेगोरियन पात्रोभन्दा लगभग ५६ देखि ५७ वर्ष अगाडि हुन्छ।' },
+      { question: 'बिक्रम संवत् के हो?', answer: 'बिक्रम संवत् (BS), जसलाई विक्रम सम्वत् पनि भनिन्छ, नेपालमा प्रयोग हुने हिन्दू सौर पात्रो संवत् हो। BS को पूरा रूप बिक्रम संवत् हो।' },
+      { question: 'नेपाली पात्रोमा कति महिना हुन्छन्?', answer: 'नेपाली पात्रोमा बाह्र महिना हुन्छन् — बैशाखदेखि चैतसम्म।' },
+      { question: 'नेपाली महिनामा दिन संख्या किन फरक हुन्छ?', answer: 'बिक्रम संवत् सौर पात्रो भएकाले सूर्यको संक्रमणका आधारमा महिनाको लम्बाइ लगभग २९ देखि ३२ दिनसम्म फरक हुन्छ। सामान्य वर्षमा ३६५ दिन र अधिवर्षमा ३६६ दिन हुन्छन्।' },
+      { question: 'नेपाली नयाँ वर्ष कहिले सुरु हुन्छ?', answer: 'नेपाली नयाँ वर्ष १ बैशाखबाट सुरु हुन्छ, जुन ग्रेगोरियन पात्रोमा प्रायः १३ वा १४ अप्रिलमा पर्छ। उदाहरणका लागि, १ बैशाख २०८३ BS = १४ अप्रिल २०२६ AD।' },
+      { question: 'BS देखि AD वा AD देखि BS कसरी रूपान्तरण गर्ने?', answer: 'MitiPatro को BS देखि AD कन्भर्टर प्रयोग गर्नुहोस्, जसको आधार १ बैशाख २००० BS = १४ अप्रिल १९४३ AD हो र यसले २०००–२०९० BS समर्थन गर्छ। उदाहरणका लागि, १४ अप्रिल २०२६ AD = १ बैशाख २०८३ BS।' },
+      { question: 'नेपाली पात्रो सौर हो वा चन्द्र?', answer: 'नेपालको नागरिक पात्रो सौर हो, तर परम्परागत धार्मिक अवसरहरू प्रायः तिथि र नक्षत्र जस्ता चन्द्र स्थितिमा आधारित हुन्छन्।' },
+      { question: 'नेपाली पात्रो र पञ्चाङ्गमा के फरक छ?', answer: 'पात्रो परम्परागत छापिएको नेपाली पञ्जिका हो, जबकि पञ्चाङ्ग तिथि, नक्षत्र, योग, करण आदि दैनिक विवरण दिने पञ्जिका हो।' },
+      { question: 'तिथि के हो?', answer: 'तिथि चन्द्र दिनको एक तीसौं भाग हो, जुन व्रत, पर्व तथा शुभ/निषेध समय निर्धारणमा प्रयोग हुन्छ। यसलाई शुक्ल पक्ष र कृष्ण पक्षमा विभाजित गरिन्छ।' },
+    ] : [
+      { question: 'What is the Nepali calendar?', answer: 'The Nepali calendar, known as the Bikram Sambat (BS) or Nepal Bikram Sambat, is the civil calendar of Nepal. It is a solar calendar whose new year begins with 1 Baisakh in mid-April and runs about 56 to 57 years ahead of the Gregorian calendar.' },
+      { question: 'What is the Bikram Sambat?', answer: 'The Bikram Sambat (BS), also called Vikram Samvat, is the Hindu solar calendar era used in Nepal. BS stands for Bikram Sambat, a Sanskrit name meaning strong regulator.' },
+      { question: 'How many months are in the Nepali calendar?', answer: 'The Nepali calendar has twelve months, from Baisakh through Chaitra, beginning with Baisakh and ending with Chaitra.' },
+      { question: 'Why do Nepali months have different numbers of days?', answer: 'Bikram Sambat months vary from about 29 to 32 days because the calendar is solar and month lengths are set by the transit of the sun. A common year has 365 days and a leap year, called Adhik Varsha, has 366 days.' },
+      { question: 'When does the Nepali New Year begin?', answer: 'The Nepali New Year begins with 1 Baisakh, which falls around 13 or 14 April in the Gregorian calendar. For example, 1 Baisakh 2083 BS corresponds to 14 April 2026 AD.' },
+      { question: 'How do I convert BS to AD or AD to BS?', answer: 'Use the MitiPatro BS to AD converter, which is anchored to 1 Baisakh 2000 BS = 14 April 1943 AD and supports Bikram Sambat dates from 2000 through 2090 BS. For example, 14 April 2026 AD maps to 1 Baisakh 2083 BS.' },
+      { question: 'Is the Nepali calendar solar or lunar?', answer: 'The civil Nepali calendar is solar, while traditional Hindu observances often use lunar positions such as the tithi and nakshatra.' },
+      { question: 'What is the difference between the Nepali Patro and the Panchanga?', answer: 'The Patro is the traditional printed Nepali almanac, while the Panchanga is a daily almanac used for tithi, nakshatra, yoga, and karana details.' },
+      { question: 'What is the Tithi?', answer: 'The tithi is one thirtieth of a lunar day, used to mark auspicious and restrictive periods for observances. It is divided into the Shukla Paksha and the Krishna Paksha.' },
+    ];
     const articleSchema = {
       '@context': 'https://schema.org',
       '@type': 'Article',
-      headline: 'Complete Guide to the Nepali Calendar (Bikram Sambat)',
+      headline: isNe ? 'नेपाली पात्रो (बिक्रम संवत्) को पूर्ण मार्गदर्शन' : 'Complete Guide to the Nepali Calendar (Bikram Sambat)',
       description,
       url: guideUrl,
-      mainEntityOfPage: {
-        '@type': 'WebPage',
-        '@id': guideUrl,
-      },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': guideUrl },
     };
-    const breadcrumbs: BreadcrumbItem[] = [
-      { name: 'Home', path: '/' },
-      { name: 'Nepali Calendar Guide', path: '/nepali-calendar-guide' },
-    ];
-    const faqs: FaqItem[] = [
-      {
-        question: 'What is the Nepali calendar?',
-        answer: 'The Nepali calendar, known as the Bikram Sambat (BS) or Nepal Bikram Sambat, is the civil calendar of Nepal. It is a solar calendar whose new year begins with 1 Baisakh in mid-April and runs about 56 to 57 years ahead of the Gregorian calendar.',
-      },
-      {
-        question: 'What is the Bikram Sambat?',
-        answer: 'The Bikram Sambat (BS), also called Vikram Samvat, is the Hindu solar calendar era used in Nepal. BS stands for Bikram Sambat, a Sanskrit name meaning strong regulator.',
-      },
-      {
-        question: 'How many months are in the Nepali calendar?',
-        answer: 'The Nepali calendar has twelve months, from Baisakh through Chaitra, beginning with Baisakh and ending with Chaitra.',
-      },
-      {
-        question: 'Why do Nepali months have different numbers of days?',
-        answer: 'Bikram Sambat months vary from about 29 to 32 days because the calendar is solar and month lengths are set by the transit of the sun. A common year has 365 days and a leap year, called Adhik Varsha, has 366 days.',
-      },
-      {
-        question: 'When does the Nepali New Year begin?',
-        answer: 'The Nepali New Year begins with 1 Baisakh, which falls around 13 or 14 April in the Gregorian calendar. For example, 1 Baisakh 2083 BS corresponds to 14 April 2026 AD.',
-      },
-      {
-        question: 'How do I convert BS to AD or AD to BS?',
-        answer: 'Use the MitiPatro BS to AD converter, which is anchored to 1 Baisakh 2000 BS = 14 April 1943 AD and supports Bikram Sambat dates from 2000 through 2090 BS. For example, 14 April 2026 AD maps to 1 Baisakh 2083 BS.',
-      },
-      {
-        question: 'Is the Nepali calendar solar or lunar?',
-        answer: 'The civil Nepali calendar is solar, while traditional Hindu observances often use lunar positions such as the tithi and nakshatra.',
-      },
-      {
-        question: 'What is the difference between the Nepali Patro and the Panchanga?',
-        answer: 'The Patro is the traditional printed Nepali almanac, while the Panchanga is a daily almanac used for tithi, nakshatra, yoga, and karana details.',
-      },
-      {
-        question: 'What is the Tithi?',
-        answer: 'The tithi is one thirtieth of a lunar day, used to mark auspicious and restrictive periods for observances. It is divided into the Shukla Paksha and the Krishna Paksha.',
-      },
-    ];
     return {
       title,
       description,
       canonicalPath: '/nepali-calendar-guide',
       robots: nepaliCalendarGuideIndexingEnabled ? 'index, follow' : 'noindex, follow',
       isNotFound: false,
-      h1: 'Complete Guide to the Nepali Calendar (Bikram Sambat)',
+      h1: isNe ? 'नेपाली पात्रो (बिक्रम संवत्) को पूर्ण मार्गदर्शन' : 'Complete Guide to the Nepali Calendar (Bikram Sambat)',
       breadcrumbs,
       faqs,
       jsonLd: buildJsonLd(baseUrl, breadcrumbs, faqs, [articleSchema]),
@@ -1041,6 +1027,7 @@ export function getSeoForRoute(
   panchangIndexingEnabled = false,
   jyotishIndexingEnabled = false,
   nepaliCalendarGuideIndexingEnabled = false,
+  locale: 'en' | 'ne' = 'en',
 ): PageSeoData {
   // Normalize /today alias to /aaja-ko-miti for SEO (same page, canonical URL)
   if (pathname === '/today') {
@@ -1055,6 +1042,7 @@ export function getSeoForRoute(
     rashifalIndexingEnabled,
     jyotishIndexingEnabled,
     nepaliCalendarGuideIndexingEnabled,
+    locale,
   );
   if (noindexSite) return { ...seo, robots: 'noindex, nofollow' };
   if (pathname === '/rashifal' || pathname.startsWith('/rashifal/')) {

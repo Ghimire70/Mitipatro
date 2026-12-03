@@ -119,6 +119,14 @@ function injectRouteSeo(
       /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/,
       `<meta property="og:description" content="${escapeHtml(seo.description)}" />`,
     )
+        .replace(
+      /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/,
+      `<meta name="twitter:title" content="${escapeHtml(seo.title)}" />`,
+    )
+    .replace(
+      /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/,
+      `<meta name="twitter:description" content="${escapeHtml(seo.description)}" />`,
+    )
     .replace('<!--SSR_HEAD-->', headExtras)
     .replace('<!--SSR_APP-->', appHtml)
     .replace(
