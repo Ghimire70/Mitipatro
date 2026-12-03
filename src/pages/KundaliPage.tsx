@@ -168,7 +168,7 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
       <section aria-labelledby="kundali-heading" className="border-b border-[#E9DED7] pb-8">
         <div className="flex items-center gap-2">
           <Sparkles className="h-5 w-5 text-[#A52D25]" aria-hidden="true" />

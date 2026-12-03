@@ -30,7 +30,7 @@ export const Footer: React.FC<FooterProps> = ({
 
   return (
     <footer className="print-hidden mt-16 glass-surface--subtle glass-edge-highlight border-t border-white/60 shadow-xs">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
             <a

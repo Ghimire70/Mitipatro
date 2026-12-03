@@ -274,7 +274,7 @@ export const QuickConverterPanel: React.FC<QuickConverterPanelProps> = ({
               id="conv-bs-year"
               value={bsYear}
               onChange={(e) => setBsYear(e.target.value)}
-              className="editorial-select w-full h-10 px-2.5 text-sm font-medium text-[#241D1B] bg-[#FFFFFF] border border-[#E9DED7] rounded-xl focus:border-[#A52D25] focus:outline-none transition-colors shadow-xs"
+              className="editorial-select w-full min-w-[8.5rem] h-10 px-2.5 text-sm font-medium text-[#241D1B] bg-[#FFFFFF] border border-[#E9DED7] rounded-xl focus:border-[#A52D25] focus:outline-none transition-colors shadow-xs"
             >
               {bsYearsList.map((y) => (
                 <option key={y} value={y}>
@@ -379,7 +379,7 @@ export const QuickConverterPanel: React.FC<QuickConverterPanelProps> = ({
             <span>{activeResult.error}</span>
           </div>
         ) : (
-          <div className="rounded-xl bg-[#FFFFFF] border border-[#E9DED7] p-4 sm:p-5 shadow-xs pb-2">
+          <div className="rounded-xl bg-[#FFFFFF] border border-[#E9DED7] p-4 sm:p-5 shadow-xs">
             <div className="flex flex-col gap-4 pt-1">
               <div>
                 <div className="flex items-center justify-between gap-2">

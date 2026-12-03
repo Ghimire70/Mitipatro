@@ -49,7 +49,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
       {/* Hero Banner: Today's BS Date in Nepal Time */}
       <section aria-labelledby="hero-heading" className="border-b border-stone-200 pb-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -66,9 +66,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                 : `Nepali Calendar ${formatLocaleNumber(today.bs.year, locale)} BS`}
             </h1>
             <p className="mt-3 text-lg text-stone-700">
-              {locale === 'ne'
-                ? `आज ${BS_MONTHS[today.bs.month - 1].ne} ${formatLocaleNumber(today.bs.day, locale)}, ${formatLocaleNumber(today.bs.year, locale)} वि.सं.`
-                : `आज ${BS_MONTHS[today.bs.month - 1].en} ${formatLocaleNumber(today.bs.day, locale)}, ${formatLocaleNumber(today.bs.year, locale)} BS`}
+              {locale === 'ne' ? (
+                <>आज · {BS_MONTHS[today.bs.month - 1].ne} {toDevanagariDigits(today.bs.day)}, {toDevanagariDigits(today.bs.year)} वि.सं.</>
+              ) : (
+                <>Today · {BS_MONTHS[today.bs.month - 1].en} {formatLocaleNumber(today.bs.day, locale)}, {formatLocaleNumber(today.bs.year, locale)} BS</>
+              )}
             </p>
             <p className="mt-3 text-lg text-stone-700">
               {locale === 'ne'

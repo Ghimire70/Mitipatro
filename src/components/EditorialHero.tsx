@@ -92,8 +92,8 @@ export const EditorialHero: React.FC<EditorialHeroProps> = ({
           <div className="mt-3 flex items-center gap-3 flex-wrap text-base sm:text-lg text-[#514541] font-normal leading-relaxed">
             <span className="font-semibold text-[#A52D25] whitespace-nowrap shrink-0">
               {locale === 'ne'
-                ? `${monthMeta.ne} ${toDevanagariDigits(refDay)}, ${formatLocaleYear(bsYear, locale)} वि.सं.`
-                : `${monthMeta.en} ${formatLocaleNumber(refDay, locale)}, ${formatLocaleYear(bsYear, locale)} BS`}
+                ? `आज · ${monthMeta.ne} ${toDevanagariDigits(refDay)}, ${toDevanagariDigits(bsYear)} वि.सं.`
+                : `Today · ${monthMeta.en} ${formatLocaleNumber(refDay, locale)}, ${formatLocaleYear(bsYear, locale)} BS`}
             </span>
             <span className="text-[#82756F] whitespace-nowrap shrink-0">
               ({locale === 'ne' ? toDevanagariDigits(refDay) : formatLocaleNumber(refDay, locale)}, {formatLocaleYear(bsYear, locale)})
@@ -109,7 +109,7 @@ export const EditorialHero: React.FC<EditorialHeroProps> = ({
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center gap-2 shrink-0 lg:w-64 w-full md:w-auto flex-wrap">
+        <div className="flex flex-wrap items-center gap-3 shrink-0 lg:w-64 w-full md:w-auto">
           {/* Jump to Today button — Vermilion pill, consistent radius (--mp-radius-pill: 999px → rounded-full via utility) */}
           <button
             type="button"

@@ -20,7 +20,7 @@ export const StaticPages: React.FC<StaticPageProps> = ({
   };
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
+    <article className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-8">
       <nav aria-label="Breadcrumb" className="text-xs text-stone-500">
         <a
           href="/"

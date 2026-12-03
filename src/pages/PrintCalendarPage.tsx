@@ -83,7 +83,7 @@ export const PrintCalendarPage: React.FC<PrintCalendarPageProps> = ({
   };
 
   return (
-    <div className="print-calendar-page mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="print-calendar-page mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
       <ToastBanner
         message={toastMessage}
         visible={toastMessage.length > 0}

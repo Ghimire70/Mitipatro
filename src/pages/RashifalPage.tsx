@@ -61,7 +61,7 @@ export const RashifalPage: React.FC<{
   // Gate: when off, Rashifal is noindex, out of sitemap, unlinked.
   if (!rashifalIndexingEnabled) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
         <nav aria-label="Breadcrumb" className="text-xs text-stone-500">
           <ol className="flex items-center gap-2 flex-wrap">
             <li>
@@ -146,7 +146,7 @@ export const RashifalPage: React.FC<{
   }, [bsYear, bsMonth, bsDay, adInfo, moonRashiIndex]);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
       {/* Breadcrumb Navigation */}
       <nav aria-label="Breadcrumb" className="text-xs text-stone-500">
         <ol className="flex items-center gap-2 flex-wrap">

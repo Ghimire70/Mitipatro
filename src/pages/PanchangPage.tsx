@@ -157,7 +157,7 @@ export const PanchangPage: React.FC<PanchangPageProps> = ({
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
       <section aria-labelledby="panchang-heading" className="border-b border-stone-200 pb-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>

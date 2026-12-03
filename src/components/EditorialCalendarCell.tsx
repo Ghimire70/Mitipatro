@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Calendar as CalendarIcon } from 'lucide-react';
 import { BS_MONTHS, WEEKDAYS } from '../../lib/bsData';
 import type { CalendarCellData } from '../../lib/bsConverter';
@@ -34,6 +34,32 @@ export const EditorialCalendarCell: React.FC<EditorialCalendarCellProps> = ({
   onSelect,
 }) => {
   const { locale, t } = useLocale();
+  const [isOpen, setIsOpen] = useState(false);
+  const containerRef = useRef<HTMLButtonElement>(null);
+
+  // Close the day-detail popover on outside click or Escape
+  useEffect(() => {
+    if (!isOpen) return;
+    const onPointerDown = (e: MouseEvent | TouchEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('touchstart', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('touchstart', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isOpen]);
+
   const { bsDay, bsDayNe, adDay, adMonthShort, weekday, isSaturday } = cell;
   const isFirstOfBsMonth = bsDay === 1;
   const isFirstOfAdMonth = adDay === 1;
@@ -60,6 +86,7 @@ export const EditorialCalendarCell: React.FC<EditorialCalendarCellProps> = ({
     <button
       type="button"
       role="gridcell"
+      ref={containerRef}
       aria-selected={isSelected}
       aria-label={
         [
@@ -70,7 +97,10 @@ export const EditorialCalendarCell: React.FC<EditorialCalendarCellProps> = ({
           eventsOnDay.length > 0 ? `Holiday: ${eventsOnDay.join(', ')}` : '',
         ].filter(Boolean).join(', ')
       }
-      onClick={() => onSelect(bsDay)}
+      onClick={() => {
+        onSelect(bsDay);
+        setIsOpen(true);
+      }}
       className={`group relative flex flex-col justify-between p-2 sm:p-3 transition-all duration-200 sm:min-h-[152px] focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C23A30] calendar-cell-base ${cellState} ${
         isToday ? 'pulse-today' : ''
       }`}
@@ -142,27 +172,30 @@ export const EditorialCalendarCell: React.FC<EditorialCalendarCellProps> = ({
         </span>
       </div>
 
-      {/* Hover panchanga tooltip */}
-      {elementInfo && (
-        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
-          <div className="rounded-xl border border-[#E9DED7] bg-[#FFFFFF] px-4 py-3 shadow-glass text-sm">
-            <p className="font-bold text-[#241D1B]">
+      {/* Day-detail popover — anchored below the cell, compact horizontal card */}
+      {elementInfo && isOpen && (
+        <div
+          className="absolute top-full left-1/2 -translate-x-1/2 mt-2 z-30 w-[16rem] max-w-[calc(100vw-1.5rem)] rounded-xl border border-[#E9DED7] bg-[#FFFFFF] px-3 py-2.5 shadow-glass text-xs"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="flex items-baseline justify-between gap-2">
+            <p className="font-bold text-[#241D1B] whitespace-nowrap">
               {BS_MONTHS[bsMonth - 1][locale === 'ne' ? 'ne' : 'en']} {formatLocaleNumber(bsDay, locale)}, {formatLocaleYear(bsYear, locale)} {locale === 'ne' ? 'वि.सं.' : 'BS'}
             </p>
-            <p className="text-[10px] text-[#82756F]">
-              {adMonthShort} {formatLocaleNumber(adDay, locale)}, {formatLocaleYear(cell.adYear, locale)} · {weekdayMeta[locale === 'ne' ? 'ne' : 'en']}
+            <p className="font-mono text-[10px] text-[#82756F] tabular-nums whitespace-nowrap">
+              {adMonthShort} {formatLocaleNumber(adDay, locale)}, {formatLocaleYear(cell.adYear, locale)}
             </p>
-            <p className="mt-1.5 text-[10px] text-[#A52D25] font-semibold">
-              {locale === 'ne' ? 'तिथि' : 'Tithi'}: {elementInfo.tithiName}{' '}
-              {elementInfo.paksha ? `(${elementInfo.paksha})` : ''}
-            </p>
-            {elementInfo.nakshatraName && (
-              <p className="mt-1 text-[10px] text-[#82756F]">
-                {locale === 'ne' ? 'नक्षत्र' : 'Nakshatra'}: {elementInfo.nakshatraName}
-              </p>
-            )}
           </div>
-          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-0 border-t-4 border-t-[#E9DED7] border-transparent" />
+          <p className="mt-1 text-[10px] text-[#82756F]">
+            {weekdayMeta[locale === 'ne' ? 'ne' : 'en']} · {locale === 'ne' ? 'तिथि' : 'Tithi'}: {elementInfo.tithiName}
+            {elementInfo.paksha ? ` (${elementInfo.paksha})` : ''}
+          </p>
+          {elementInfo.nakshatraName && (
+            <p className="mt-0.5 text-[10px] text-[#82756F]">
+              {locale === 'ne' ? 'नक्षत्र' : 'Nakshatra'}: {elementInfo.nakshatraName}
+            </p>
+          )}
+          <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rotate-45 bg-[#E9DED7] border border-[#E9DED7]" />
         </div>
       )}
     </button>

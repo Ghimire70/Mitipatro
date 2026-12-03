@@ -210,7 +210,7 @@ export const ConverterToolsPage: React.FC<ConverterToolsPageProps> = ({
   };
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
       <nav aria-label="Breadcrumb" className="text-xs text-stone-500">
         <a href="/" onClick={(event) => handleLink(event, '/')} className="hover:text-[#9A3412] hover:underline">
           Home

@@ -33,7 +33,7 @@ export const ConverterPage: React.FC<ConverterPageProps> = ({ faqs, nowMs, onNav
   };
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
       <nav aria-label="Breadcrumb" className="text-xs text-stone-500">
         <a href="/" onClick={(e) => handleLink(e, '/')} className="hover:text-[#9A3412] hover:underline">
           {t('routes.home')}
