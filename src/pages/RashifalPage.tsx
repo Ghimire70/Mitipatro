@@ -30,6 +30,9 @@ import { AdSlot } from '../components/AdSlot';
 import { FaqSection } from '../components/FaqSection';
 import { useLocale } from '../../contexts/LocaleContext';
 import { formatLocaleNumber } from '../../lib/i18n/format';
+import { RashifalPeriodSwitcher } from '../components/RasifalPeriodSwitcher';
+import { RashifalPeriodicPanel } from '../components/RasifalPeriodicPanel';
+import type { RashifalPeriod } from '../../lib/rashifalRoute';
 
 const DAILY_TITLE_NE = 'दैनिक राशिफल';
 const DAILY_TITLE_EN = 'Daily Horoscope';
@@ -51,7 +54,12 @@ export const RashifalPage: React.FC<{
   onNavigate: (path: string) => void;
   rashifalIndexingEnabled?: boolean;
   jyotishIndexingEnabled?: boolean;
-}> = ({ faqs, nowMs, onNavigate, rashifalIndexingEnabled = false, jyotishIndexingEnabled = false }) => {
+  period?: RashifalPeriod;
+  rashiId?: string;
+  periodBsYear?: number;
+  periodBsMonth?: number;
+  periodBsDay?: number;
+}> = ({ faqs, nowMs, onNavigate, rashifalIndexingEnabled = false, jyotishIndexingEnabled = false, period = 'daily', rashiId, periodBsYear, periodBsMonth, periodBsDay }) => {
   const { locale, t } = useLocale();
   const today = useMemo(
     () => getTodayNepal(nowMs !== undefined ? new Date(nowMs) : undefined),
@@ -101,9 +109,26 @@ export const RashifalPage: React.FC<{
     );
   }
 
-  const bsYear = today.bs.year;
-  const bsMonth = today.bs.month;
-  const bsDay = today.bs.day;
+  // Monthly / Yearly: calculated transit facts (no unsupported narrative predictions).
+  if (period === 'monthly' || period === 'yearly') {
+    return (
+      <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
+        <RashifalPeriodSwitcher period={period} rashiId={rashiId} onNavigate={onNavigate} />
+        <RashifalPeriodicPanel
+          kind={period}
+          rashiId={rashiId}
+          bsYear={periodBsYear}
+          bsMonth={periodBsMonth}
+          nowMs={nowMs}
+          onNavigate={onNavigate}
+        />
+      </div>
+    );
+  }
+
+  const bsYear = periodBsYear ?? today.bs.year;
+  const bsMonth = periodBsMonth ?? today.bs.month;
+  const bsDay = periodBsDay ?? today.bs.day;
 
   const adInfo = bsToAd(bsYear, bsMonth, bsDay);
 
@@ -147,6 +172,7 @@ export const RashifalPage: React.FC<{
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
+      <RashifalPeriodSwitcher period={period} rashiId={rashiId} onNavigate={onNavigate} />
       {/* Breadcrumb Navigation */}
       <nav aria-label="Breadcrumb" className="text-xs text-stone-500">
         <ol className="flex items-center gap-2 flex-wrap">

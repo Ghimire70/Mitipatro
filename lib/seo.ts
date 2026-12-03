@@ -736,8 +736,7 @@ function getRouteSeo(
   }
 
   // 10. Monthly Rashifal: /rashifal/monthly
-  if (cleanPath === '/rashifal/monthly') {
-    const title = `मासिक राशिफल – यस महिनाको राशिफल (Monthly Nepali Rashifal) | MitiPatro`;
+  if (cleanPath === '/rashifal/monthly') {    const title = `मासिक राशिफल – यस महिनाको राशिफल (Monthly Nepali Rashifal) | MitiPatro`;
     const description = `यस महिनाको मासिक राशिफल (${today.bs.monthNameNe} ${toDevanagariDigits(today.bs.year)}): १२ वटै राशिको महिनाभरिको ग्रहगोचर, आर्थिक अवस्था, करिअर र स्वास्थ्य भविष्यवाणी।`;
     const breadcrumbs: BreadcrumbItem[] = [
       { name: 'Home', path: '/' },
@@ -766,10 +765,22 @@ function getRouteSeo(
     };
   }
 
-  // 11. Individual Rashi Page with explicit period: /rashifal/(daily|weekly|monthly)/:rashi
-  const periodRashiMatch = /^\/rashifal\/(daily|weekly|monthly)\/([a-z]+)$/i.exec(cleanPath);
+  // 10b. Yearly Rashifal: /rashifal/yearly (calculated facts only; no unsupported predictions)
+  if (cleanPath === '/rashifal/yearly') {
+    const title = `वार्षिक राशिफल – Yearly Nepali Rashifal | MitiPatro`;
+    const description = `वार्षिक राशिफल (${today.bs.year}): मेष देखि मीन सम्मका १२ राशिको गणना गरिएको ग्रहगोचर; कुनै अप्रमाणित भविष्यवाणी छैन।`;
+    const breadcrumbs: BreadcrumbItem[] = [
+      { name: 'Home', path: '/' },
+      { name: 'Rashifal', path: '/rashifal' },
+      { name: 'Yearly Rashifal', path: '/rashifal/yearly' },
+    ];
+    return { title, description, canonicalPath: '/rashifal/yearly', robots: 'index, follow', h1: 'वार्षिक राशिफल (Yearly Rashifal)', breadcrumbs, faqs: [], jsonLd: buildJsonLd(baseUrl, breadcrumbs, []) };
+  }
+
+  // 11. Individual Rashi Page with explicit period: /rashifal/(daily|weekly|monthly|yearly)/:rashi
+  const periodRashiMatch = /^\/rashifal\/(daily|weekly|monthly|yearly)\/([a-z]+)$/i.exec(cleanPath);
   if (periodRashiMatch) {
-    const period = periodRashiMatch[1].toLowerCase() as 'daily' | 'weekly' | 'monthly';
+    const period = periodRashiMatch[1].toLowerCase() as 'daily' | 'weekly' | 'monthly' | 'yearly';
     const rashiMeta = getRashiById(periodRashiMatch[2]);
     if (rashiMeta) {
       if (period === 'daily') {
@@ -811,6 +822,19 @@ function getRouteSeo(
           faqs: [],
           jsonLd: buildJsonLd(baseUrl, breadcrumbs, []),
         };
+      }
+
+      // yearly
+      if (period === 'yearly') {
+        const title = `${rashiMeta.nameNe} वार्षिक राशिफल (${rashiMeta.englishSign} Yearly Rashifal) | MitiPatro`;
+        const description = `${rashiMeta.nameNe} राशिको वार्षिक गणना गरिएको ग्रहगोचर; कुनै अप्रमाणित भविष्यवाणी छैन।`;
+        const breadcrumbs: BreadcrumbItem[] = [
+          { name: 'Home', path: '/' },
+          { name: 'Rashifal', path: '/rashifal' },
+          { name: 'Yearly Rashifal', path: '/rashifal/yearly' },
+          { name: `${rashiMeta.nameNe} (${rashiMeta.englishSign})`, path: `/rashifal/yearly/${rashiMeta.id}` },
+        ];
+        return { title, description, canonicalPath: `/rashifal/yearly/${rashiMeta.id}`, robots: 'index, follow', h1: `${rashiMeta.nameNe} वार्षिक राशिफल (${rashiMeta.englishSign})`, breadcrumbs, faqs: [], jsonLd: buildJsonLd(baseUrl, breadcrumbs, []) };
       }
 
       // monthly
@@ -1018,9 +1042,11 @@ export function generateSitemapPaths(
       '/rashifal',
       '/rashifal/weekly',
       '/rashifal/monthly',
+      '/rashifal/yearly',
       ...RASHIS.map((r) => `/rashifal/${r.id}`),
       ...RASHIS.map((r) => `/rashifal/weekly/${r.id}`),
       ...RASHIS.map((r) => `/rashifal/monthly/${r.id}`),
+      ...RASHIS.map((r) => `/rashifal/yearly/${r.id}`),
     );
   }
 

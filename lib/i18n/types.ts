@@ -193,6 +193,16 @@ export interface LocaleDictionary {
     moreTools: string;
     referenceDates: string;
     rashifalSampleTitle: string;
+    rashifalPeriodLabel: string;
+    rashifalPeriod: { daily: string; weekly: string; monthly: string; yearly: string };
+    rashifalUnavailable: string;
+    rashifalTransitTitle: string;
+    rashifalCalculatedFacts: string;
+    rashifalNoPrediction: string;
+    rashifalSignTransitions: string;
+    rashifalRetrograde: string;
+    rashifalMeanNode: string;
+    rashifalComparison: string;
   };
   jyotish: {
     aiTitle: string;
