@@ -23,6 +23,7 @@ import { PrintCalendarPage } from './pages/PrintCalendarPage';
 import { KundaliPage } from './pages/KundaliPage';
 import { getRashiById } from '../lib/rashifal';
 import { LocaleProvider } from '../contexts/LocaleContext';
+import { Analytics } from '@vercel/analytics/react';
 
 function normalizePath(pathname: string): string {
   if (!pathname || pathname === '/') return '/';
@@ -411,6 +412,7 @@ export default function App({
         />
         </div>
       </AdSettingsContext.Provider>
+      <Analytics />
     </LocaleProvider>
   );
 }
