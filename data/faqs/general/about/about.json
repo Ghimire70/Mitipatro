@@ -2,7 +2,7 @@
   "intent": "general",
   "category": "about",
   "count": 1,
-  "generatedAt": "2026-12-02T23:57:41.214Z",
+  "generatedAt": "2026-12-04T02:54:45.905Z",
   "faqs": [
     {
       "id": "3ee129494e746bc926d5c033c9f0ad507080e601",
@@ -11,7 +11,7 @@
       "intent": "general",
       "category": "about",
       "source": "editorial",
-      "generatedAt": "2026-12-02T23:57:41.198Z",
+      "generatedAt": "2026-12-04T02:54:45.886Z",
       "verified": true
     }
   ]

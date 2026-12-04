@@ -2,7 +2,7 @@
   "intent": "month",
   "category": "year-span",
   "count": 4,
-  "generatedAt": "2026-12-02T23:57:41.214Z",
+  "generatedAt": "2026-12-04T02:54:45.905Z",
   "faqs": [
     {
       "id": "5517557fe6dd6983833a8710baadb4e68bd5349a",
@@ -12,7 +12,7 @@
       "category": "year-span",
       "source": "deterministic",
       "bsYear": 2082,
-      "generatedAt": "2026-12-02T23:57:15.990Z",
+      "generatedAt": "2026-12-04T02:54:27.195Z",
       "verified": true
     },
     {
@@ -23,7 +23,7 @@
       "category": "year-span",
       "source": "deterministic",
       "bsYear": 2083,
-      "generatedAt": "2026-12-02T23:57:15.990Z",
+      "generatedAt": "2026-12-04T02:54:27.195Z",
       "verified": true
     },
     {
@@ -34,7 +34,7 @@
       "category": "year-span",
       "source": "deterministic",
       "bsYear": 2084,
-      "generatedAt": "2026-12-02T23:57:15.990Z",
+      "generatedAt": "2026-12-04T02:54:27.195Z",
       "verified": true
     },
     {
@@ -45,7 +45,7 @@
       "category": "year-span",
       "source": "deterministic",
       "bsYear": 2085,
-      "generatedAt": "2026-12-02T23:57:15.990Z",
+      "generatedAt": "2026-12-04T02:54:27.195Z",
       "verified": true
     }
   ]
