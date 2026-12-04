@@ -4,6 +4,7 @@ import { calculateJyotishChart } from '../../lib/jyotish/ephemeris.js';
 import { bsToAd, getTodayNepal } from '../../lib/bsConverter.js';
 import type {
   BirthDetails,
+  BirthPlace,
   JyotishCalculationResult,
 } from '../../lib/jyotish/types.js';
 import { getTithi, TITHI_NAMES, PAKSHA_NAMES } from '../../lib/astronomy/tithi.js';
@@ -130,7 +131,7 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
     }
   }, []);
 
-  const location = useMemo(() => {
+  const location = useMemo<BirthPlace>(() => {
     if (locationName === '__custom__') {
       const lat = Number(customLat);
       const lon = Number(customLon);
@@ -139,9 +140,11 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
         latitude: Number.isFinite(lat) ? lat : 27.7172,
         longitude: Number.isFinite(lon) ? lon : 85.3240,
         timezone: customTz || 'Asia/Kathmandu',
+        verified: false,
+        coordinateNote: 'User-provided custom coordinates.',
       };
     }
-    return ALL_LOCATIONS.find((item) => item.name === locationName) ?? ALL_LOCATIONS[0];
+    return (ALL_LOCATIONS.find((item) => item.name === locationName) ?? ALL_LOCATIONS[0]) as BirthPlace;
   }, [locationName, customLat, customLon, customTz, locale]);
 
   const calculateChart = () => {
@@ -419,7 +422,7 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
             )}
             {locationName === '__custom__' ? (
               <p className="mt-2 text-xs text-[#82756F]">{locale === 'ne' ? 'कस्टम निर्देशांक प्रयोगकर्ताले दिएका हुन्; गणना अघि सत्यापन गर्नुहोस्।' : 'Custom coordinates are user-provided; verify before relying on chart results.'}</p>
-            ) : !location.verified ? (
+            ) : !((location as BirthPlace).verified ?? false) ? (
               <p className="mt-2 text-xs text-[#82756F]">{locale === 'ne' ? 'चयनित स्थानको निर्देशांक अनुमानित/अप्रमाणित हुन सक्छ।' : 'Selected location coordinates may be approximate/unverified.'}</p>
             ) : null}
           </div>

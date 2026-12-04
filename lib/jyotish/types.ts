@@ -53,6 +53,7 @@ export interface BirthPlace {
   longitude: number; // degrees, east positive
   timezone: string;  // IANA timezone string
   district?: string; // Nepali district name (for district headquarters)
+  verified?: boolean;
 }
 
 /** Complete birth details for a jyotish calculation. */

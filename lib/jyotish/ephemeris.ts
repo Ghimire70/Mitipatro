@@ -377,13 +377,13 @@ function getNodePosition(
 }
 
 /** Compute positions for all 9 grahas at the given instant. */
-export function getAllGrahaPositions(instant: Date): PlanetPosition[] {
+export function getAllGrahaPositions(instant: Date, nodeConvention: LunarNodeConvention = 'mean'): PlanetPosition[] {
   const positions: PlanetPosition[] = [];
   for (const graha of PHYSICAL_GRAHAS) {
     positions.push(getPhysicalGrahaPosition(instant, graha));
   }
-  positions.push(getNodePosition(instant, 'Rahu'));
-  positions.push(getNodePosition(instant, 'Ketu'));
+  positions.push(getNodePosition(instant, 'Rahu', nodeConvention));
+  positions.push(getNodePosition(instant, 'Ketu', nodeConvention));
   return positions;
 }
 
@@ -547,7 +547,8 @@ export function calculateJyotishChart(
   const aya = getAyanamsha('lahiri', birthInstantUtc);
 
   // --- Planet positions ---
-  const planets = getAllGrahaPositions(birthInstantUtc);
+  const nodeConvention = config.nodeConvention ?? 'mean';
+  const planets = getAllGrahaPositions(birthInstantUtc, nodeConvention);
 
   // --- Lagna ---
   const { location } = birthDetails;
