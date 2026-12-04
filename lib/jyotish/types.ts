@@ -169,6 +169,8 @@ export interface JyotishCalculationResult {
   currentMahadasha: DashaPeriod | null;
   /** Currently active Antardasha within current Mahadasha as of reference now. */
   currentAntardasha: DashaPeriod | null;
+  /** Lunar node convention used for Rahu/Ketu calculation. */
+  nodeConvention?: 'mean' | 'true';
 }
 
 /** Configuration for a jyotish calculation. */

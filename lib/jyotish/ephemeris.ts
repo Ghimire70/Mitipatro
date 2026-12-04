@@ -32,6 +32,7 @@ import {
   wrap360,
   type SiderealPosition,
 } from '../astronomy/sidereal.js';
+import { getLunarNodePosition, type LunarNodeConvention } from './lunarNodeEngine.js';
 import {
   getRashiNakshatraPada,
   type NakshatraResult,

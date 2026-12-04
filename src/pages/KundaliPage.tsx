@@ -21,6 +21,7 @@ import { AskJyotishBox } from '../components/jyotish/AskJyotishBox.js';
 import { MultiDashaTabs } from '../components/jyotish/MultiDashaTabs.js';
 import { PlanetaryPositionsTable } from '../components/jyotish/PlanetaryPositionsTable.js';
 import { NorthIndianChart } from '../components/jyotish/NorthIndianChart.js';
+import { SouthIndianChart } from '../components/jyotish/SouthIndianChart.js';
 import { KundaliModeTabs, type KundaliMode } from '../components/jyotish/KundaliModeTabs.js';
 import { KundaliMatchPanel } from '../components/jyotish/KundaliMatchPanel.js';
 import { useLocale } from '../../contexts/LocaleContext';
@@ -52,6 +53,8 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
   const [customLat, setCustomLat] = useState('27.7172');
   const [customLon, setCustomLon] = useState('85.3240');
   const [customTz, setCustomTz] = useState('Asia/Kathmandu');
+  const [nodeConvention, setNodeConvention] = useState<'mean' | 'true'>('mean');
+  const [chartFormat, setChartFormat] = useState<'north' | 'south'>('north');
   const [chart, setChart] = useState<{
     result: JyotishCalculationResult;
     birthDetails: BirthDetails;
@@ -208,6 +211,7 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
       const result = calculateJyotishChart(birthDetails, {
         ayanamshaMode: 'lahiri',
         referenceNow: new Date(),
+        nodeConvention,
       });
       setChart({
         result,
@@ -413,6 +417,28 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
                 </div>
               </div>
             )}
+            {locationName === '__custom__' ? (
+              <p className="mt-2 text-xs text-[#82756F]">{locale === 'ne' ? 'कस्टम निर्देशांक प्रयोगकर्ताले दिएका हुन्; गणना अघि सत्यापन गर्नुहोस्।' : 'Custom coordinates are user-provided; verify before relying on chart results.'}</p>
+            ) : !location.verified ? (
+              <p className="mt-2 text-xs text-[#82756F]">{locale === 'ne' ? 'चयनित स्थानको निर्देशांक अनुमानित/अप्रमाणित हुन सक्छ।' : 'Selected location coordinates may be approximate/unverified.'}</p>
+            ) : null}
+          </div>
+        </div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="kundali-node-convention" className="block text-sm font-medium text-[#241D1B]">{locale === 'ne' ? 'राहु/केतु गणना' : 'Rahu/Ketu node'}</label>
+            <select id="kundali-node-convention" value={nodeConvention} onChange={(e) => setNodeConvention(e.target.value as 'mean' | 'true')} className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-white px-3 text-sm text-[#241D1B]">
+              <option value="mean">{locale === 'ne' ? 'Mean Node (परम्परागत/सामान्य)' : 'Mean node (default)'}</option>
+              <option value="true">{locale === 'ne' ? 'True Node (Osculating)' : 'True node (osculating)'}</option>
+            </select>
+            <p className="mt-1 text-xs text-[#82756F]">{locale === 'ne' ? 'Mean node धेरै परम्परागत नेपाली पञ्चाङ्गमा प्रयोग हुन्छ; True node गणितीय osculating node हो।' : 'Mean node is common in traditional panchang workflows; true node is the osculating astronomical node. Differences can be ~1-2°.'}</p>
+          </div>
+          <div>
+            <label htmlFor="kundali-chart-format" className="block text-sm font-medium text-[#241D1B]">{locale === 'ne' ? 'चार्ट ढाँचा' : 'Chart format'}</label>
+            <select id="kundali-chart-format" value={chartFormat} onChange={(e) => setChartFormat(e.target.value as 'north' | 'south')} className="mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-white px-3 text-sm text-[#241D1B]">
+              <option value="north">{locale === 'ne' ? 'उत्तर भारतीय' : 'North Indian'}</option>
+              <option value="south">{locale === 'ne' ? 'दक्षिण भारतीय' : 'South Indian'}</option>
+            </select>
           </div>
         </div>
         {error && (
@@ -493,7 +519,18 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
             </div>
 
             <div className="mt-6 grid gap-6 lg:grid-cols-2">
-              <NorthIndianChart planets={chart.result.planets} houses={chart.result.houses} />
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-sm font-medium text-[#241D1B]">{locale === 'ne' ? 'चार्ट ढाँचा' : 'Chart format'}</p>
+                  <div className="inline-flex rounded-lg border border-[#E9DED7] bg-[#F8F3ED] p-1 text-xs">
+                    <button type="button" onClick={() => setChartFormat('north')} className={`rounded-md px-3 py-1.5 ${chartFormat==='north'?'bg-white text-[#241D1B] shadow-xs':'text-[#514541]'}`}>{locale === 'ne' ? 'उत्तर' : 'North'}</button>
+                    <button type="button" onClick={() => setChartFormat('south')} className={`rounded-md px-3 py-1.5 ${chartFormat==='south'?'bg-white text-[#241D1B] shadow-xs':'text-[#514541]'}`}>{locale === 'ne' ? 'दक्षिण' : 'South'}</button>
+                  </div>
+                </div>
+                {chartFormat === 'north'
+                  ? <NorthIndianChart planets={chart.result.planets} houses={chart.result.houses} />
+                  : <SouthIndianChart planets={chart.result.planets} houses={chart.result.houses} />}
+              </div>
               <div className="surface-raised p-4 sm:p-5">
                 <h3 className="font-display text-lg font-semibold text-[#241D1B]">{locale === 'ne' ? 'जन्म विवरण सारांश' : 'Birth Details Summary'}</h3>
                 <dl className="mt-3 space-y-2 text-sm text-[#514541]">
