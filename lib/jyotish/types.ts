@@ -175,4 +175,5 @@ export interface JyotishCalculationResult {
 export interface JyotishConfig {
   ayanamshaMode: 'lahiri';
   referenceNow: Date; // "now" for determining active dasha
+  nodeConvention?: 'mean' | 'true';
 }

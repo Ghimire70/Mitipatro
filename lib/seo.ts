@@ -779,6 +779,63 @@ function getRouteSeo(
     return { title, description, canonicalPath: '/rashifal/yearly', robots: 'index, follow', h1: 'वार्षिक राशिफल (Yearly Rashifal)', breadcrumbs, faqs: [], jsonLd: buildJsonLd(baseUrl, breadcrumbs, []) };
   }
 
+  // 10c. Deep Rashifal archive routes
+  const monthlyDeepMatch = /^\/rashifal\/monthly\/(\d{4})\/(\d{1,2})(?:\/([a-z]+))?$/i.exec(cleanPath);
+  if (monthlyDeepMatch) {
+    const bsYear = Number(monthlyDeepMatch[1]);
+    const bsMonth = Number(monthlyDeepMatch[2]);
+    const rashiMeta = monthlyDeepMatch[3] ? getRashiById(monthlyDeepMatch[3]) : undefined;
+    if (bsYear >= 2000 && bsYear <= 2090 && bsMonth >= 1 && bsMonth <= 12 && (!monthlyDeepMatch[3] || rashiMeta)) {
+      const monthMeta = BS_MONTHS[bsMonth - 1];
+      const monthLabel = monthMeta ? `${monthMeta.en} ${bsYear} BS` : `${bsYear}-${String(bsMonth).padStart(2, '0')} BS`;
+      const rashiLabel = rashiMeta ? ` – ${rashiMeta.nameNe} (${rashiMeta.englishSign})` : '';
+      const path = rashiMeta ? `/rashifal/monthly/${bsYear}/${bsMonth}/${rashiMeta.id}` : `/rashifal/monthly/${bsYear}/${bsMonth}`;
+      const breadcrumbs: BreadcrumbItem[] = [
+        { name: 'Home', path: '/' },
+        { name: 'Rashifal', path: '/rashifal' },
+        { name: 'Monthly Rashifal', path: '/rashifal/monthly' },
+        { name: monthLabel, path },
+      ];
+      if (rashiMeta) breadcrumbs.push({ name: `${rashiMeta.nameNe} (${rashiMeta.englishSign})`, path });
+      return {
+        title: `${monthLabel}${rashiLabel} Monthly Rashifal | MitiPatro`,
+        description: `Calculated monthly planetary transit facts for ${monthLabel}${rashiMeta ? `, ${rashiMeta.nameEn} (${rashiMeta.englishSign})` : ''}. No unsupported prediction shown.`,
+        canonicalPath: path,
+        robots: 'index, follow',
+        h1: `${monthLabel}${rashiLabel} Monthly Rashifal`,
+        breadcrumbs: rashiMeta ? breadcrumbs.slice(0, 4) : breadcrumbs,
+        faqs: [],
+        jsonLd: buildJsonLd(baseUrl, rashiMeta ? breadcrumbs.slice(0, 4) : breadcrumbs, []),
+      };
+    }
+  }
+  const yearlyDeepMatch = /^\/rashifal\/yearly\/(\d{4})(?:\/([a-z]+))?$/i.exec(cleanPath);
+  if (yearlyDeepMatch) {
+    const bsYear = Number(yearlyDeepMatch[1]);
+    const rashiMeta = yearlyDeepMatch[2] ? getRashiById(yearlyDeepMatch[2]) : undefined;
+    if (bsYear >= 2000 && bsYear <= 2090 && (!yearlyDeepMatch[2] || rashiMeta)) {
+      const rashiLabel = rashiMeta ? ` – ${rashiMeta.nameNe} (${rashiMeta.englishSign})` : '';
+      const path = rashiMeta ? `/rashifal/yearly/${bsYear}/${rashiMeta.id}` : `/rashifal/yearly/${bsYear}`;
+      const breadcrumbs: BreadcrumbItem[] = [
+        { name: 'Home', path: '/' },
+        { name: 'Rashifal', path: '/rashifal' },
+        { name: 'Yearly Rashifal', path: '/rashifal/yearly' },
+        { name: `${bsYear} BS`, path },
+      ];
+      if (rashiMeta) breadcrumbs.push({ name: `${rashiMeta.nameNe} (${rashiMeta.englishSign})`, path });
+      return {
+        title: `${bsYear} BS${rashiLabel} Yearly Rashifal | MitiPatro`,
+        description: `Calculated yearly planetary transit facts for ${bsYear} BS${rashiMeta ? `, ${rashiMeta.nameEn} (${rashiMeta.englishSign})` : ''}. No unsupported prediction shown.`,
+        canonicalPath: path,
+        robots: 'index, follow',
+        h1: `${bsYear} BS${rashiLabel} Yearly Rashifal`,
+        breadcrumbs: rashiMeta ? breadcrumbs.slice(0, 4) : breadcrumbs,
+        faqs: [],
+        jsonLd: buildJsonLd(baseUrl, rashiMeta ? breadcrumbs.slice(0, 4) : breadcrumbs, []),
+      };
+    }
+  }
+
   // 11. Individual Rashi Page with explicit period: /rashifal/(daily|weekly|monthly|yearly)/:rashi
   const periodRashiMatch = /^\/rashifal\/(daily|weekly|monthly|yearly)\/([a-z]+)$/i.exec(cleanPath);
   if (periodRashiMatch) {

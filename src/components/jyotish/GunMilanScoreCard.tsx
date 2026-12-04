@@ -9,16 +9,16 @@ interface GunMilanScoreCardProps {
 }
 
 const TIER_COLOR: Record<MatchTier, string> = {
-  // Intentionally no green: danger, warning, brand red, and teal.
-  low: '#B42318',
-  fair: '#A96816',
+  // Vermilion & Warm Ivory; no green, no black/charcoal.
+  low: '#A52D25',
+  fair: '#8F221B',
   good: '#A52D25',
-  excellent: '#27627A',
+  excellent: '#8F221B',
 };
 
 const PILL_STYLES = {
-  active: 'border-[#B42318]/25 bg-[#FDF2EF] text-[#84251F]',
-  cancelled: 'border-[#27627A]/25 bg-[#EAF2F6] text-[#27627A]',
+  active: 'border-[#A52D25]/25 bg-[#F8F3ED] text-[#241D1B]',
+  cancelled: 'border-[#A52D25]/25 bg-[#F8F3ED] text-[#A52D25]',
   none: 'border-[#E9DED7] bg-[#F8F3ED] text-[#514541]',
 } as const;
 
@@ -61,7 +61,7 @@ export const GunMilanScoreCard: React.FC<GunMilanScoreCardProps> = ({ result }) 
   ].filter((entry) => entry.assessment.severity !== 'none');
 
   return (
-    <section className="surface-raised p-6" aria-labelledby="gun-milan-score-heading">
+    <section className="surface-raised min-w-0 p-6" aria-labelledby="gun-milan-score-heading">
       <h2 id="gun-milan-score-heading" className="font-display text-xl font-semibold text-[#241D1B]">
         {t('kundali.match.scoreTitle')}
       </h2>
@@ -77,7 +77,7 @@ export const GunMilanScoreCard: React.FC<GunMilanScoreCardProps> = ({ result }) 
             <path
               d="M 18 74 A 52 52 0 0 1 122 74"
               fill="none"
-              stroke="#EFE8DF"
+              stroke="#E9DED7"
               strokeWidth="12"
               strokeLinecap="round"
             />
@@ -94,7 +94,7 @@ export const GunMilanScoreCard: React.FC<GunMilanScoreCardProps> = ({ result }) 
           <p className="-mt-6 font-display text-4xl font-semibold tabular-nums text-[#241D1B]">
             {totalLabel}
           </p>
-          <p className="mt-1 text-sm text-[#82756F]">
+          <p className="mt-1 text-sm text-[#514541]">
             {t('kundali.match.scoreOf', { max: maxLabel })}
           </p>
         </div>
@@ -113,7 +113,7 @@ export const GunMilanScoreCard: React.FC<GunMilanScoreCardProps> = ({ result }) 
           </div>
 
           <div className="mt-4">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#82756F]">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#514541]">
               {t('kundali.match.doshaTitle')}
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -151,14 +151,14 @@ export const GunMilanScoreCard: React.FC<GunMilanScoreCardProps> = ({ result }) 
             </div>
 
             {(nadiCancellation || bhakootCancellation) && (
-              <p className="mt-2 text-xs text-[#27627A]">
+              <p className="mt-2 text-xs text-[#A52D25]">
                 {[nadiCancellation, bhakootCancellation].filter(Boolean).join(' · ')}
               </p>
             )}
           </div>
 
-          <div className="mt-4 rounded-lg border border-[#E9DED7] bg-[#FFFCF8] p-3">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#82756F]">
+          <div className="mt-4 rounded-lg border border-[#E9DED7] bg-[#F8F3ED] p-3">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#514541]">
               {t('kundali.match.manglik.title')}
             </p>
             <p className="mt-1 text-sm font-semibold text-[#241D1B]">{manglikStatus}</p>
@@ -186,7 +186,7 @@ export const GunMilanScoreCard: React.FC<GunMilanScoreCardProps> = ({ result }) 
         </div>
       </div>
 
-      <p className="mt-5 text-xs leading-5 text-[#82756F]">{t('kundali.match.disclaimer')}</p>
+      <p className="mt-5 text-xs leading-5 text-[#514541]">{t('kundali.match.disclaimer')}</p>
     </section>
   );
 };

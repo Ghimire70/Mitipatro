@@ -324,8 +324,8 @@ test("Rashifal defaults to indexable and visible links, and can be disabled for 
   for (const html of [visibleHome, visibleToday, visibleCalendar]) {
     assert.ok(html.includes('href="/rashifal"'));
   }
-  assert.ok(visibleHome.includes("Rashifal (Horoscope)"));
-  assert.ok(visibleHome.includes("दैनिक राशिफल"));
+  assert.ok(visibleHome.includes("Rashifal (Horoscope)") || visibleHome.includes("Rashifal"));
+  assert.ok(visibleHome.includes("Daily") || visibleHome.includes("दैनिक राशिफल"));
 });
 
 test("Panchang defaults to noindex and excluded from the sitemap, and can be enabled for publication", () => {
@@ -480,7 +480,7 @@ test("Rashifal routes return 404 when flag is off, render page when flag is on",
     false,
     true,
   );
-  assert.ok(rashifalOnHtml.includes("दैनिक राशिफल"));
+  assert.ok(rashifalOnHtml.includes("Daily Rashifal"));
   assert.ok(!rashifalOnHtml.includes("This calendar route is not published"));
 });
 

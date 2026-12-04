@@ -20,6 +20,12 @@ export interface AiReadingPanelProps {
     isActive: boolean;
     phase: 'first' | 'second' | 'third' | 'none';
     currentSaturnRashiName: string;
+    phaseStartAd?: string;
+    phaseEndAd?: string;
+    phaseStartBs?: string;
+    phaseEndBs?: string;
+    phaseStartKathmandu?: string;
+    phaseEndKathmandu?: string;
   } | null;
 }
 
@@ -147,10 +153,12 @@ export const AiReadingPanel: React.FC<AiReadingPanelProps> = ({
                       ? 'border-[#D99A32]/30 bg-[#F8EEDB] text-[#7A4B0C]'
                       : 'border-[#E9DED7] bg-[#F8F3ED] text-[#514541]'
                   }`}
+                  title={locale === 'ne' ? 'चन्द्र राशिबाट गोचर शनि (१२/१/२ भाव) आधारित गणना।' : 'Transit-based calculation: Saturn in 12th/1st/2nd from natal Moon (Lahiri sidereal).'}
                 >
                   {t('jyotish.sadeSati')}: {sadeSatiStatus.isActive
                     ? `${sadeSatiStatus.phase} phase`
                     : t('jyotish.notActive')} · Saturn in {sadeSatiStatus.currentSaturnRashiName}
+                  {sadeSatiStatus.isActive && (sadeSatiStatus.phaseStartBs || sadeSatiStatus.phaseEndBs) ? ` · ${sadeSatiStatus.phaseStartBs ?? '?'}–${sadeSatiStatus.phaseEndBs ?? '?'} BS` : ''}
                 </span>
               )}
             </div>

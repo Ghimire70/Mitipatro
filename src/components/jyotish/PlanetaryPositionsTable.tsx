@@ -9,6 +9,9 @@ import type { GrahaId, HouseCusps, PlanetPosition } from '../../../lib/jyotish/t
 import type { GrahaDignity } from '../../../lib/jyotish/interpreter-context.js';
 import { useLocale } from '../../../contexts/LocaleContext.js';
 import { formatLocaleNumber } from '../../../lib/i18n/format.js';
+import { RASHIS_I18N } from '../../../lib/i18n/rashis.js';
+import { en } from '../../../lib/i18n/en.js';
+import { ne } from '../../../lib/i18n/ne.js';
 
 interface PlanetaryPositionsTableProps {
   planets: PlanetPosition[];
@@ -61,6 +64,9 @@ export const PlanetaryPositionsTable: React.FC<PlanetaryPositionsTableProps> = (
   onAskQuestion,
 }) => {
   const { locale, t } = useLocale();
+  const dictionary = locale === 'ne' ? ne : en;
+  const rashiName = (index: number) => (locale === 'ne' ? RASHIS_I18N[index]?.nameNe : RASHIS_I18N[index]?.nameEn) ?? RASHIS_I18N[index]?.nameEn ?? String(index);
+  const nakshatraName = (index: number, fallback?: string) => dictionary.calendar.nakshatra.names[locale][index] ?? fallback ?? String(index);
 
   const dignityMap = new Map(dignities.map((d) => [d.graha, d]));
 
@@ -68,9 +74,9 @@ export const PlanetaryPositionsTable: React.FC<PlanetaryPositionsTableProps> = (
     {
       graha: 'Lagna' as const,
       label: GRAHA_LABELS.Lagna[language],
-      rashiName: houses.lagnaRashiName,
+      rashiName: rashiName(houses.lagnaRashiIndex),
       rashiIndex: houses.lagnaRashiIndex,
-      nakshatraName: houses.lagnaNakshatraName,
+      nakshatraName: nakshatraName(houses.lagnaNakshatraIndex, houses.lagnaNakshatraName),
       nakshatraIndex: houses.lagnaNakshatraIndex,
       pada: houses.lagnaPada,
       degrees: houses.lagnaLongitudeDegrees % 30,
@@ -82,9 +88,9 @@ export const PlanetaryPositionsTable: React.FC<PlanetaryPositionsTableProps> = (
     ...planets.map((p) => ({
       graha: p.graha,
       label: GRAHA_LABELS[p.graha][language],
-      rashiName: p.rashiName,
+      rashiName: rashiName(p.rashiIndex),
       rashiIndex: p.rashiIndex,
-      nakshatraName: p.nakshatraName,
+      nakshatraName: nakshatraName(p.nakshatraIndex, p.nakshatraName),
       nakshatraIndex: p.nakshatraIndex,
       pada: p.pada,
       degrees: p.rashiLongitudeDegrees,
@@ -95,10 +101,10 @@ export const PlanetaryPositionsTable: React.FC<PlanetaryPositionsTableProps> = (
     })),
   ];
 
-  const handleRowClick = (graha: GrahaId | 'Lagna', rashiName: string, house: number) => {
+  const handleRowClick = (graha: GrahaId | 'Lagna', rashiLabel: string, house: number) => {
     const grahaName = GRAHA_LABELS[graha].en;
     const question = t('planetaryTable.askAboutPlanet').replace('{graha}', grahaName);
-    onAskQuestion(`${question} It is placed in ${rashiName} (house ${formatLocaleNumber(house, locale)}).`);
+    onAskQuestion(`${question} It is placed in ${rashiLabel} (house ${formatLocaleNumber(house, locale)}).`);
   };
 
   return (
@@ -189,7 +195,7 @@ export const PlanetaryPositionsTable: React.FC<PlanetaryPositionsTableProps> = (
       </div>
       <footer className="mt-4 flex items-center gap-2 text-xs text-[#82756F]">
         <ChevronRight className="h-3 w-3" aria-hidden="true" />
-        <span>Click any planet row to ask about its placement.</span>
+        <span>{locale === 'ne' ? 'कुनै पनि ग्रह पङ्क्तिमा क्लिक गरेर त्यसको स्थानबारे सोध्नुहोस्।' : 'Click any planet row to ask about its placement.'}</span>
       </footer>
     </section>
   );

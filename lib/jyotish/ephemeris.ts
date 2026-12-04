@@ -337,35 +337,30 @@ function getPhysicalGrahaPosition(
 }
 
 /**
- * Compute position for Rahu (Mean Node). Ketu = Rahu + 180°.
+ * Compute position for Rahu/Ketu using selected node convention.
+ * Mean node: Meeus/standard mean longitude of ascending node.
+ * True node: osculating ascending node from Moon state vector (astronomy-engine GeoMoonState, J2000 ecliptic).
  * Nodes are always retrograde by convention; combustion orb = 0.
  */
 function getNodePosition(
   instant: Date,
   graha: 'Rahu' | 'Ketu',
+  convention: LunarNodeConvention = 'mean',
 ): PlanetPosition {
-  const nodeLon = meanNodeLongitudeDegrees(instant);
-  const rahuLon = wrap360(nodeLon);
-  const ketuLon = wrap360(nodeLon + 180);
-  const lon = graha === 'Rahu' ? rahuLon : ketuLon;
+  const node = getLunarNodePosition('lahiri', instant, convention, graha === 'Rahu' ? 'rahu' : 'ketu');
+  const lon = node.siderealLongitudeDegrees;
 
-  const sidereal = getSiderealPosition('lahiri', instant, 'Moon'); // reuse ayanamsha
-  const nakResult = getRashiNakshatraPada('lahiri', instant, 'Moon' as any);
-  // Override with node's own sidereal longitude for rashi/nakshatra
-  const nodeRashiIndex = Math.floor(lon / 30);
+  const nodeRashiIndex = node.rashiIndex;
   const nodeRashiLon = lon - nodeRashiIndex * 30;
   const nodeNakIndex = Math.floor(lon / (40 / 3));
   const nodeNakLon = lon - nodeNakIndex * (40 / 3);
   const nodePada = Math.floor(nodeNakLon / ((40 / 3) / 4)) + 1;
   const nodePadaLon = nodeNakLon - (nodePada - 1) * ((40 / 3) / 4);
 
-  const sunPos = getSiderealPosition('lahiri', instant, 'Sun');
-  const distFromSun = angularDistance(lon, sunPos.siderealLongitudeDegrees);
-
   return {
     graha,
     siderealLongitudeDegrees: lon,
-    tropicalLongitudeDegrees: lon, // nodes have no separate tropical
+    tropicalLongitudeDegrees: wrap360(node.rahuTropicalDegrees + (graha === 'Ketu' ? 180 : 0)),
     rashiIndex: nodeRashiIndex,
     rashiName: RASHI_IDS[nodeRashiIndex],
     rashiLongitudeDegrees: nodeRashiLon,

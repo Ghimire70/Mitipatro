@@ -149,6 +149,19 @@ export const MonthPage: React.FC<MonthPageProps> = ({
       </div>
 
       <div className="print-hidden">
+        <section aria-labelledby="month-guide-link" className="mt-12 rounded-xl border border-[#E9DED7] bg-[#FFFFFF] p-6 shadow-xs">
+          <h2 id="month-guide-link" className="font-display text-xl font-semibold text-[#241D1B]">
+            {locale === 'ne' ? 'नेपाली पात्रो मार्गदर्शन' : 'Nepali Calendar Guide'}
+          </h2>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#514541]">
+            {locale === 'ne'
+              ? 'बिक्रम संवत्, महिना, BS–AD रूपान्तरण, र चाडपर्व निर्धारणबारे पूर्ण मार्गदर्शन पढ्नुहोस्।'
+              : 'Read the full guide to Bikram Sambat, its months, BS–AD conversion, and how Nepali festivals are determined.'}
+          </p>
+          <a href="/nepali-calendar-guide" onClick={(e) => handleLink(e, '/nepali-calendar-guide')} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#A52D25] hover:underline">
+            {locale === 'ne' ? 'पूर्ण मार्गदर्शन पढ्नुहोस्' : 'Read the full guide'}
+          </a>
+        </section>
         <FaqSection faqs={faqs} />
       </div>
 

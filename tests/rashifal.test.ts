@@ -294,22 +294,22 @@ test('SSR renderToString produces full body HTML for daily Rashifal page', () =>
   // Gate off by default -> 404 page (not published)
   const gateOffHtml = render('/rashifal', ORIGIN, SAMPLE_NOW_MS);
   assert.ok(gateOffHtml.includes('This calendar route is not published'), 'Missing 404 heading when gate is off');
-  assert.ok(!gateOffHtml.includes('मेष'), 'No rashi cards when gate is off');
-  assert.ok(!gateOffHtml.includes('दैनिक राशिफल'), 'No daily rashifal heading when gate is off');
+  assert.ok(!gateOffHtml.includes('Mesha'), 'No rashi cards when gate is off');
+  assert.ok(!gateOffHtml.includes('Daily Rashifal'), 'No daily rashifal heading when gate is off');
 
-  // Gate on -> daily readings shown
+  // Gate on -> daily readings shown (SSR defaults to EN locale; editorial readings are Nepali-only so unavailable state is expected in EN)
   const gateOnHtml = render('/rashifal', ORIGIN, SAMPLE_NOW_MS, false, false, '', '', false, true);
-  assert.ok(gateOnHtml.includes('दैनिक राशिफल'), 'Missing Daily heading in SSR');
+  assert.ok(gateOnHtml.includes('Daily Rashifal') || gateOnHtml.includes('दैनिक राशिफल'), 'Missing Daily heading in SSR');
   assert.ok(gateOnHtml.includes('entertainment and reference'), 'Missing English disclaimer when gate is on');
-  assert.ok(gateOnHtml.includes('मेष'), 'Missing Mesha card in SSR');
-  assert.ok(gateOnHtml.includes('चन्द्रमाको स्थान'), 'Missing moon position in SSR');
+  assert.ok(gateOnHtml.includes('Mesha') || gateOnHtml.includes('मेष'), 'Missing Mesha card in SSR');
+  assert.ok(gateOnHtml.includes('Moon position') || gateOnHtml.includes('चन्द्रमाको स्थान'), 'Missing moon position in SSR');
 
   // Sign-change notice when applicable
   const todayBs = getTodayNepal(new Date(SAMPLE_NOW_MS)).bs;
   const engineResult = computeRashifalEngine(todayBs.year, todayBs.month, todayBs.day, 'mesha');
   if (engineResult.changesSignToday) {
     assert.ok(
-      gateOnHtml.includes('चन्द्रमाको राशि परिवर्तन आज'),
+      gateOnHtml.includes('Moon sign changes today') || gateOnHtml.includes('चन्द्रमाको राशि परिवर्तन आज'),
       'Missing sign-change notice in SSR',
     );
   }

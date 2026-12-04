@@ -99,8 +99,8 @@ interface BirthDetailsFieldsProps {
 }
 
 const inputClass =
-  'mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 text-sm text-[#241D1B] focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#C23A30]/30 shadow-xs disabled:cursor-not-allowed disabled:opacity-60';
-const labelClass = 'block text-xs font-medium text-[#82756F]';
+  'mt-1.5 h-11 w-full rounded-lg border border-[#E9DED7] bg-[#FFFFFF] px-3 text-sm text-[#241D1B] focus:border-[#A52D25] focus:outline-none focus:ring-1 focus:ring-[#8F221B]/30 shadow-xs disabled:cursor-not-allowed disabled:opacity-60';
+const labelClass = 'block text-xs font-medium text-[#514541]';
 
 export const BirthDetailsFields: React.FC<BirthDetailsFieldsProps> = ({
   idPrefix,
@@ -115,10 +115,10 @@ export const BirthDetailsFields: React.FC<BirthDetailsFieldsProps> = ({
   const update = (patch: Partial<PartnerFormState>) => onChange({ ...value, ...patch });
 
   return (
-    <div className={invalid ? 'rounded-xl ring-1 ring-[#B42318]/25' : undefined}>
+    <div className={invalid ? 'rounded-xl ring-1 ring-[#A52D25]/25' : undefined}>
       <div className="flex items-baseline justify-between gap-3">
         <h3 className="font-display text-lg font-semibold text-[#241D1B]">{title}</h3>
-        <span className="text-xs text-[#82756F]">{hint}</span>
+        <span className="text-xs text-[#514541]">{hint}</span>
       </div>
 
       <div className="mt-3 flex items-center gap-2">

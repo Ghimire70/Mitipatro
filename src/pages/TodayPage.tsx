@@ -167,6 +167,20 @@ export const TodayPage: React.FC<TodayPageProps> = ({
         <AdSlot variant="leaderboard" />
       </div>
 
+      <section aria-labelledby="today-guide-link" className="mt-12 rounded-xl border border-[#E9DED7] bg-[#FFFFFF] p-6 shadow-xs">
+        <h2 id="today-guide-link" className="font-display text-xl font-semibold text-[#241D1B]">
+          {locale === 'ne' ? 'नेपाली पात्रो मार्गदर्शन' : 'Nepali Calendar Guide'}
+        </h2>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#514541]">
+          {locale === 'ne'
+            ? 'बिक्रम संवत्, महिना, BS–AD रूपान्तरण, तिथि र पञ्चाङ्गबारे पूर्ण मार्गदर्शन पढ्नुहोस्।'
+            : 'Read the full guide to Bikram Sambat, its months, BS–AD conversion, tithi, and Panchang.'}
+        </p>
+        <a href="/nepali-calendar-guide" onClick={(e) => handleLink(e, '/nepali-calendar-guide')} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#A52D25] hover:underline">
+          {locale === 'ne' ? 'पूर्ण मार्गदर्शन पढ्नुहोस्' : 'Read the full guide'}
+        </a>
+      </section>
+
       <FaqSection faqs={faqs} />
     </div>
   );

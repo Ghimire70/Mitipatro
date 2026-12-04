@@ -210,6 +210,13 @@ export interface LocaleDictionary {
     rashifalRetrograde: string;
     rashifalMeanNode: string;
     rashifalComparison: string;
+    rashifalMoonPosition: string;
+    rashifalLuckyColor: string;
+    rashifalLuckyNumber: string;
+    rashifalEditorialUnavailable: string;
+    rashifalRelatedTools: string;
+    rashifalViewAllRashis: string;
+    rashifalMoonSign: string;
   };
   jyotish: {
     aiTitle: string;

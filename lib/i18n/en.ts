@@ -210,6 +210,13 @@ export const en: LocaleDictionary = {
     rashifalRetrograde: 'Retrograde stations and windows',
     rashifalMeanNode: 'Rahu/Ketu (mean node)',
     rashifalComparison: 'Comparison with previous period (calculated facts only)',
+    rashifalMoonPosition: 'Moon position',
+    rashifalLuckyColor: 'Lucky color',
+    rashifalLuckyNumber: 'Lucky number',
+    rashifalEditorialUnavailable: 'Editorial content not available.',
+    rashifalRelatedTools: 'Related Calendar Tools',
+    rashifalViewAllRashis: 'View all 12 Rashis',
+    rashifalMoonSign: 'Moon sign',
   },
   jyotish: {
     aiTitle: 'AI Jyotish Reading',

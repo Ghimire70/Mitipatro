@@ -40,6 +40,9 @@ import type {
 } from './types.js';
 
 import { RASHI_IDS, NAKSHATRA_IDS } from '../astronomy/nakshatra.js';
+import { getSiderealPosition } from '../astronomy/sidereal.js';
+import { findPlanetaryTransition } from '../astronomy/planetaryTransitions.js';
+import { adToBs, bsToAd } from '../bsConverter.js';
 
 /* ------------------------------------------------------------------ */
 /* CONSTANTS - CLASSICAL VEDIC ASSIGNMENTS (with source citations)    */
@@ -196,6 +199,15 @@ export interface SadeSatiStatus {
   phaseStartAd?: string;
   /** Approximate end date of current phase (ISO YYYY-MM-DD) if active. */
   phaseEndAd?: string;
+  /** BS start date of current phase if available. */
+  phaseStartBs?: string;
+  /** BS end date of current phase if available. */
+  phaseEndBs?: string;
+  /** Kathmandu display for start/end if available. */
+  phaseStartKathmandu?: string;
+  phaseEndKathmandu?: string;
+  /** Calculation method note. */
+  method: 'transit-saturn-over-natal-moon';
 }
 
 /** Complete interpreter context payload for AI consumption. */
@@ -312,8 +324,53 @@ function isMalefic(graha: GrahaId): boolean {
  * @param result  Complete jyotish calculation result from calculateJyotishChart().
  * @returns       InterpreterContext payload for AI model consumption.
  */
+function toKathmanduDisplay(d: Date): string {
+  const npt = new Date(d.getTime() + (5 * 60 + 45) * 60 * 1000);
+  const iso = npt.toISOString().replace('T', ' ').replace(/\.\d{3}Z$/, '');
+  return `${iso} NPT`;
+}
+
+function safeAdToBsIso(d: Date): string | undefined {
+  try {
+    const npt = new Date(d.getTime() + (5 * 60 + 45) * 60 * 1000);
+    const bs = adToBs({ year: npt.getUTCFullYear(), month: npt.getUTCMonth() + 1, day: npt.getUTCDate() });
+    return `${bs.year}-${String(bs.month).padStart(2, '0')}-${String(bs.day).padStart(2, '0')}`;
+  } catch { return undefined; }
+}
+
+function findSaturnSignEntry(referenceNow: Date, signIndex: number): Date | null {
+  // Search backward in coarse steps by finding transitions forward from an earlier point.
+  try {
+    let cursor = new Date(referenceNow.getTime() - 3 * 365 * 86400000);
+    let lastEntry: Date | null = null;
+    for (let i = 0; i < 120; i++) {
+      const t = findPlanetaryTransition('lahiri', cursor, 'Saturn');
+      const tMs = t.utcInstant.getTime();
+      if (tMs > referenceNow.getTime()) break;
+      if (t.nextRashiIndex === signIndex) lastEntry = t.utcInstant;
+      cursor = new Date(tMs + 60 * 60 * 1000);
+      if (cursor.getTime() <= tMs) break;
+    }
+    return lastEntry;
+  } catch { return null; }
+}
+
+function findSaturnSignExit(referenceNow: Date, signIndex: number): Date | null {
+  try {
+    let cursor = new Date(referenceNow.getTime());
+    for (let i = 0; i < 120; i++) {
+      const t = findPlanetaryTransition('lahiri', cursor, 'Saturn');
+      if (t.fromRashiIndex === signIndex) return t.utcInstant;
+      cursor = new Date(t.utcInstant.getTime() + 60 * 60 * 1000);
+      if (cursor.getTime() <= t.utcInstant.getTime()) break;
+    }
+  } catch { return null; }
+  return null;
+}
+
 export function buildInterpreterContext(
   result: JyotishCalculationResult,
+  referenceNow: Date = new Date(),
 ): InterpreterContext {
   const { planets, houses, navamsa, mahadasha, currentMahadasha, currentAntardasha, birthInstantUtc, ayanamshaDegrees } = result;
 
@@ -586,29 +643,54 @@ export function buildInterpreterContext(
   }
 
   // --- SADE SATI STATUS ---
-  // Uses referenceNow from the dasha calculation (already in result via mahadasha referenceNow)
-  // We approximate: Saturn transit is ~2.5 years per sign. Use current Saturn position
-  // from the birth chart as a proxy for "now" transit (user must supply current transit
-  // separately for exact Sade Sati). Here we compute based on birth Saturn vs Moon.
-  // For a true transit check, the caller should provide current Saturn position.
-  // This implementation uses birth Saturn as reference; mark as approximate.
-  const currentSaturnRashiIndex = saturn.rashiIndex;
+  // Transit-based: Saturn's sidereal position at referenceNow relative to natal Moon.
+  // Classical definition: Saturn transiting 12th, 1st, 2nd from natal Moon sign.
+  // Source convention: BPHS/Phaladeepika/Jyotish tradition (7.5-year Shani Sade Sati).
+  // Dates are calculated from sidereal sign transitions (Lahiri) via existing transit engine.
   const natalMoonRashiIndex = moon.rashiIndex;
+  const saturnNow = getSiderealPosition('lahiri', referenceNow, 'Saturn');
+  const currentSaturnRashiIndex = Math.floor((((saturnNow.siderealLongitudeDegrees % 360) + 360) % 360) / 30);
   const saturnFromMoon = (currentSaturnRashiIndex - natalMoonRashiIndex + 12) % 12;
   let sadeSatiPhase: SadeSatiStatus['phase'] = 'none';
-  if (saturnFromMoon === 11) sadeSatiPhase = 'first';    // 12th from Moon
-  else if (saturnFromMoon === 0) sadeSatiPhase = 'second'; // Over Moon
-  else if (saturnFromMoon === 1) sadeSatiPhase = 'third';  // 2nd from Moon
+  if (saturnFromMoon === 11) sadeSatiPhase = 'first';
+  else if (saturnFromMoon === 0) sadeSatiPhase = 'second';
+  else if (saturnFromMoon === 1) sadeSatiPhase = 'third';
+
+  let phaseStartAd: string | undefined;
+  let phaseEndAd: string | undefined;
+  let phaseStartBs: string | undefined;
+  let phaseEndBs: string | undefined;
+  let phaseStartKathmandu: string | undefined;
+  let phaseEndKathmandu: string | undefined;
+  if (sadeSatiPhase !== 'none') {
+    const entry = findSaturnSignEntry(referenceNow, currentSaturnRashiIndex);
+    const exit = findSaturnSignExit(referenceNow, currentSaturnRashiIndex);
+    if (entry) {
+      phaseStartAd = entry.toISOString().slice(0, 10);
+      phaseStartBs = safeAdToBsIso(entry);
+      phaseStartKathmandu = toKathmanduDisplay(entry);
+    }
+    if (exit) {
+      phaseEndAd = exit.toISOString().slice(0, 10);
+      phaseEndBs = safeAdToBsIso(exit);
+      phaseEndKathmandu = toKathmanduDisplay(exit);
+    }
+  }
 
   const sadeSati: SadeSatiStatus = {
     natalMoonRashiIndex,
     natalMoonRashiName: moon.rashiName,
     currentSaturnRashiIndex,
-    currentSaturnRashiName: saturn.rashiName,
+    currentSaturnRashiName: RASHI_IDS[currentSaturnRashiIndex] ?? saturn.rashiName,
     phase: sadeSatiPhase,
     isActive: sadeSatiPhase !== 'none',
-    // Phase dates require transit ephemeris; omitted here (marked as approximate).
-    // Caller should compute from actual Saturn transit if needed.
+    phaseStartAd,
+    phaseEndAd,
+    phaseStartBs,
+    phaseEndBs,
+    phaseStartKathmandu,
+    phaseEndKathmandu,
+    method: 'transit-saturn-over-natal-moon',
   };
 
   // --- CHART ID (deterministic from birth instant) ---

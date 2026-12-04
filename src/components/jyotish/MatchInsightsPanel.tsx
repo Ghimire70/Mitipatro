@@ -19,20 +19,20 @@ export const MatchInsightsPanel: React.FC<MatchInsightsPanelProps> = ({
   const { t } = useLocale();
 
   return (
-    <section className="surface-raised p-6" aria-labelledby="match-insights-heading">
+    <section className="surface-raised min-w-0 p-6" aria-labelledby="match-insights-heading">
       <div className="flex items-center justify-between gap-3">
         <h2 id="match-insights-heading" className="font-display text-xl font-semibold text-[#241D1B]">
           {t('kundali.match.insightsTitle')}
         </h2>
-        <Sparkles className="h-5 w-5 text-[#D99A32]" aria-hidden="true" />
+        <Sparkles className="h-5 w-5 text-[#A52D25]" aria-hidden="true" />
       </div>
 
       {error && !loading && (
-        <div role="alert" className="mt-4 flex items-start gap-2 rounded-lg border border-[#B42318]/25 bg-[#FDF2EF] px-4 py-3 text-sm text-[#84251F]">
+        <div role="alert" className="mt-4 flex items-start gap-2 rounded-lg border border-[#A52D25]/25 bg-[#F8F3ED] px-4 py-3 text-sm text-[#241D1B]">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>
             {t('kundali.match.insightsUnavailable')}
-            <span className="mt-1 block text-xs text-[#84251F]/80">{error}</span>
+            <span className="mt-1 block text-xs text-[#241D1B]/80">{error}</span>
           </span>
         </div>
       )}
@@ -56,7 +56,7 @@ export const MatchInsightsPanel: React.FC<MatchInsightsPanelProps> = ({
       {reading && (
         <div className="mt-4 space-y-5">
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#82756F]">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-[#514541]">
               {t('kundali.match.verdictTitle')}
             </h3>
             <p className="mt-1.5 text-sm leading-6 text-[#241D1B]">{reading.overallVerdict}</p>
@@ -64,7 +64,7 @@ export const MatchInsightsPanel: React.FC<MatchInsightsPanelProps> = ({
 
           {reading.strengths.length > 0 && (
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-[#82756F]">
+              <h3 className="text-xs font-semibold uppercase tracking-widest text-[#514541]">
                 {t('kundali.match.strengthsTitle')}
               </h3>
               <ul className="mt-1.5 space-y-1.5 text-sm leading-6 text-[#241D1B]">
@@ -80,13 +80,13 @@ export const MatchInsightsPanel: React.FC<MatchInsightsPanelProps> = ({
 
           {reading.challenges.length > 0 && (
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-[#82756F]">
+              <h3 className="text-xs font-semibold uppercase tracking-widest text-[#514541]">
                 {t('kundali.match.challengesTitle')}
               </h3>
               <ul className="mt-1.5 space-y-1.5 text-sm leading-6 text-[#241D1B]">
                 {reading.challenges.map((item, index) => (
                   <li key={`challenge-${index}`} className="flex gap-2">
-                    <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D99A32]" />
+                    <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A52D25]" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -96,7 +96,7 @@ export const MatchInsightsPanel: React.FC<MatchInsightsPanelProps> = ({
 
           {reading.doshaGuidance && (
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-[#82756F]">
+              <h3 className="text-xs font-semibold uppercase tracking-widest text-[#514541]">
                 {t('kundali.match.doshaGuidanceTitle')}
               </h3>
               <p className="mt-1.5 text-sm leading-6 text-[#241D1B]">{reading.doshaGuidance}</p>
@@ -105,13 +105,13 @@ export const MatchInsightsPanel: React.FC<MatchInsightsPanelProps> = ({
 
           {reading.practicalAdvice.length > 0 && (
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-[#82756F]">
+              <h3 className="text-xs font-semibold uppercase tracking-widest text-[#514541]">
                 {t('kundali.match.adviceTitle')}
               </h3>
               <ul className="mt-1.5 space-y-1.5 text-sm leading-6 text-[#241D1B]">
                 {reading.practicalAdvice.map((item, index) => (
                   <li key={`advice-${index}`} className="flex gap-2">
-                    <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#27627A]" />
+                    <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A52D25]" />
                     <span>{item}</span>
                   </li>
                 ))}

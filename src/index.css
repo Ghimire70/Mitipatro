@@ -700,3 +700,8 @@ html {
     cursor: default !important;
   }
 }
+
+@media print {
+  .surface-raised, .surface-card, .border { box-shadow: none !important; }
+  a[href]:after { content: none !important; }
+}

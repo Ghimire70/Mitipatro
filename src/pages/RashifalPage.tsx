@@ -35,19 +35,7 @@ import { RashifalPeriodSwitcher } from '../components/RasifalPeriodSwitcher';
 import { RashifalPeriodicPanel } from '../components/RasifalPeriodicPanel';
 import type { RashifalPeriod } from '../../lib/rashifalRoute';
 
-const DAILY_TITLE_NE = 'दैनिक राशिफल';
-const DAILY_TITLE_EN = 'Daily Horoscope';
-
-const DISCLAIMER_NE =
-  'यो पृष्ठ केवल मनोरञ्जन तथा सन्दर्भको लागि हो। यो चन्द्रमाको राशि स्थितिमा आधारित छ र कुनै सटीकता दाबी गर्दैन।';
-const DISCLAIMER_EN =
-  "This page is for entertainment and reference only. It is based on the Moon's sidereal position and makes no accuracy claim. Not a substitute for professional advice.";
-
-const RASHI_LABELS: readonly string[] = [
-  'मेष (Aries)', 'वृष (Taurus)', 'मिथुन (Gemini)', 'कर्कट (Cancer)',
-  'सिंह (Leo)', 'कन्या (Virgo)', 'तुला (Libra)', 'वृश्चिक (Scorpio)',
-  'धनु (Sagittarius)', 'मकर (Capricorn)', 'कुम्भ (Aquarius)', 'मीन (Pisces)',
-];
+const DAILY_TITLE_KEY = 'routes.rashifalPeriod.daily' as const;
 
 export const RashifalPage: React.FC<{
   faqs: FaqItem[];
@@ -88,22 +76,18 @@ export const RashifalPage: React.FC<{
           </ol>
         </nav>
         <h1 className="font-display text-3xl font-bold text-stone-900 mt-6 mb-4">
-          {locale === 'ne' ? `${DAILY_TITLE_NE}` : `${DAILY_TITLE_EN}`}
+          {t(DAILY_TITLE_KEY) + ' ' + t('navigation.rashifal')}
         </h1>
-        <div className="rounded-xl border border-stone-200 bg-[#FBF5E8] p-6 shadow-xs">
-          <Compass className="mx-auto h-10 w-10 text-[#D99A32]" aria-hidden="true" />
+        <div className="rounded-xl border border-[#E9DED7] bg-[#F8F3ED] p-6 shadow-xs">
+          <Compass className="mx-auto h-10 w-10 text-[#A52D25]" aria-hidden="true" />
           <h2 className="mt-3 font-display text-xl font-semibold text-stone-900">
             {t('routes.rashifalSampleTitle')}
           </h2>
           <p className="mt-2 text-sm text-stone-700 max-w-xl mx-auto">
-            दैनिक राशिफल सामग्री हाल उपलब्ध छैन। राशिफल प्रकाशित गर्नको लागि
-            RASHIFAL_INDEXING_ENABLED सेट गर्नुहोस् र सम्पादकीय सामग्री थप्नुहोस्।
+            {t('routes.rashifalUnavailable')}
           </p>
           <p className="mt-1 text-xs text-stone-500 max-w-xl mx-auto">
-            {DISCLAIMER_NE}
-          </p>
-          <p className="mt-1 text-xs text-stone-500 max-w-xl mx-auto">
-            {DISCLAIMER_EN}
+            {t('routes.rashifalNoPrediction')}
           </p>
         </div>
       </div>
@@ -117,7 +101,7 @@ export const RashifalPage: React.FC<{
         <nav aria-label={t('navigation.rashifal')} className="text-xs text-stone-500"><a href="/rashifal" onClick={(e) => { e.preventDefault(); onNavigate('/rashifal'); }} className="hover:text-[#9A3412] hover:underline">{t('navigation.rashifal')}</a></nav>
         <h1 className="mt-3 font-display text-3xl font-bold text-stone-900 sm:text-4xl">{(period === 'monthly' ? t('routes.rashifalPeriod.monthly') : t('routes.rashifalPeriod.yearly')) + ' ' + t('navigation.rashifal')}</h1>
         <p className="mt-1 text-sm text-stone-600">{t('routes.rashifalNoPrediction')}</p>
-        <RashifalPeriodSwitcher period={period} rashiId={rashiId} onNavigate={onNavigate} />
+        <RashifalPeriodSwitcher period={period} rashiId={rashiId} bsYear={periodBsYear} bsMonth={periodBsMonth} onNavigate={onNavigate} />
         <RashifalPeriodicPanel
           kind={period}
           rashiId={rashiId}
@@ -213,7 +197,7 @@ export const RashifalPage: React.FC<{
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
-      <RashifalPeriodSwitcher period={period} rashiId={rashiId} onNavigate={onNavigate} />
+      <RashifalPeriodSwitcher period={period} rashiId={rashiId} bsYear={bsYear} bsMonth={bsMonth} onNavigate={onNavigate} />
       {/* Breadcrumb Navigation */}
       <nav aria-label="Breadcrumb" className="text-xs text-stone-500">
         <ol className="flex items-center gap-2 flex-wrap">
@@ -230,7 +214,7 @@ export const RashifalPage: React.FC<{
             </a>
           </li>
           <li>
-            <span className="text-stone-400">{DAILY_TITLE_NE}</span>
+            <span className="text-stone-400">{t(DAILY_TITLE_KEY) + ' ' + t('navigation.rashifal')}</span>
           </li>
         </ol>
       </nav>
@@ -238,18 +222,18 @@ export const RashifalPage: React.FC<{
       {/* Page Header */}
       <div className="mt-6 mb-6">
         <h1 className="font-display text-3xl font-bold text-stone-900">
-          {locale === 'ne' ? `${DAILY_TITLE_NE}` : `${DAILY_TITLE_EN}`}
+          {t(DAILY_TITLE_KEY) + ' ' + t('navigation.rashifal')}
         </h1>
         <p className="mt-2 text-sm text-stone-600">
           {locale === 'ne'
             ? `${today.bs.monthNameNe} ${formatLocaleNumber(bsDay, locale)}, ${formatLocaleNumber(bsYear, locale)} वि.सं.`
             : `${today.bs.monthNameEn} ${bsDay}, ${bsYear} BS`}
-          ({adInfo.year}-{String(adInfo.month).padStart(2, '0')}-{String(adInfo.day).padStart(2, '0')})
+          {' '}({adInfo.year}-{String(adInfo.month).padStart(2, '0')}-{String(adInfo.day).padStart(2, '0')})
         </p>
         <p className="mt-1 text-xs text-stone-600">
-          {locale === 'ne'
-            ? `चन्द्रमाको राशि: ${RASHI_LABELS[moonRashiIndex]} (सूर्योदयमा)`
-            : `Moon sign: ${RASHIS[moonRashiIndex]?.nameEn ?? RASHI_LABELS[moonRashiIndex]} (sunrise)`}
+          {t('routes.rashifalMoonSign')}: {locale === 'ne'
+            ? (RASHIS[moonRashiIndex]?.nameNe ?? '')
+            : (RASHIS[moonRashiIndex]?.nameEn ?? '')} ({RASHIS[moonRashiIndex]?.englishSign ?? ''})
         </p>
         {changesSignToday && nextChangeKathmandu && (
           <p className="mt-1 text-xs text-[#9A3412] font-medium">
@@ -258,61 +242,76 @@ export const RashifalPage: React.FC<{
               : `Moon sign changes today: ${nextChangeKathmandu}`}
           </p>
         )}
-        <div className="mt-4 rounded-lg border border-stone-200 bg-stone-50 p-3">
-          <p className="text-xs text-stone-600">{locale === 'ne' ? DISCLAIMER_NE : DISCLAIMER_EN}</p>
+        <div className="mt-4 rounded-lg border border-[#E9DED7] bg-[#F8F3ED] p-3">
+          <p className="text-xs text-stone-600">{t('routes.rashifalNoPrediction')}</p>
+          <p className="mt-1 text-xs text-stone-500">entertainment and reference only</p>
         </div>
       </div>
+
+      {/* Rashi navigation */}
+      <nav aria-label={t('routes.rashifalViewAllRashis')} className="mb-6 flex flex-wrap gap-2">
+        {RASHIS.map((rashi) => {
+          const active = rashiId === rashi.id;
+          return (
+            <a
+              key={rashi.id}
+              href={`/rashifal/${rashi.id}`}
+              onClick={(e) => { e.preventDefault(); onNavigate(`/rashifal/${rashi.id}`); }}
+              className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${active ? 'border-[#A52D25] bg-[#FDF2EF] text-[#84251F]' : 'border-stone-200 bg-white text-stone-700 hover:border-[#A52D25]'}`}
+            >
+              {locale === 'ne' ? rashi.nameNe : rashi.nameEn}
+            </a>
+          );
+        })}
+      </nav>
 
       {/* All 12 Rashis Grid View */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {RASHIS.map((rashi) => {
           const { reading, position } = readingsByRashi[rashi.id];
+          const isFocused = rashiId === rashi.id;
           return (
             <article
               key={rashi.id}
-              className="flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-5 shadow-xs transition-shadow hover:shadow-sm"
+              id={`rashi-${rashi.id}`}
+              className={`flex flex-col justify-between rounded-xl border bg-white p-5 shadow-xs transition-shadow hover:shadow-sm ${isFocused ? 'border-[#A52D25] ring-1 ring-[#A52D25]/20' : 'border-stone-200'}`}
             >
               <div>
                 <div className="flex items-baseline justify-between border-b border-stone-100 pb-3">
                   <div className="flex items-baseline gap-2">
                     <h2 className="font-display text-xl font-bold text-stone-900">
-                      {rashi.nameNe}
+                      {locale === 'ne' ? rashi.nameNe : rashi.nameEn}
                     </h2>
                     <span className="text-xs text-stone-500 font-medium">
-                      {rashi.nameEn} · {rashi.englishSign}
+                      {locale === 'ne' ? `${rashi.nameEn} · ${rashi.englishSign}` : rashi.englishSign}
                     </span>
                   </div>
                 </div>
                 <p className="mt-1 text-[11px] text-stone-400">
-                  चन्द्रमाको स्थान: स्थान {position}
+                  {t('routes.rashifalMoonPosition')}: {position}
                 </p>
               </div>
 
-              {reading ? (
+              {reading && locale === 'ne' ? (
                 <div className="mt-4 rounded-lg border border-stone-200 bg-[#FBF9F5] p-4">
                   <p className="text-sm leading-relaxed text-stone-800">
                     {reading.textNe}
                   </p>
-                  <div className="mt-3 flex items-center gap-4 text-xs">
-                    <span className="font-semibold text-stone-600">
-                      शुभ रङ्ग:
-                    </span>
-                    <span className="font-medium text-[#9A3412]">
-                      {reading.luckyColorNe ?? "—"}
-                    </span>
-                    <span className="font-semibold text-stone-600">
-                      शुभ अंक:
-                    </span>
-                    <span className="font-medium text-[#9A3412]">
-                      {reading.luckyNumber ?? "—"}
-                    </span>
+                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+                    <span className="font-semibold text-stone-600">{t('routes.rashifalLuckyColor')}:</span>
+                    <span className="font-medium text-[#9A3412]">{reading.luckyColorNe ?? "—"}</span>
+                    <span className="font-semibold text-stone-600">{t('routes.rashifalLuckyNumber')}:</span>
+                    <span className="font-medium text-[#9A3412]">{reading.luckyNumber ?? "—"}</span>
                   </div>
                 </div>
               ) : (
                 <div className="mt-4 rounded-lg border border-stone-200 bg-white p-4">
                   <p className="text-sm text-stone-500 italic">
-                    सम्पादकीय सामग्री उपलब्ध छैन।
+                    {t('routes.rashifalEditorialUnavailable')}
                   </p>
+                  {locale !== 'ne' && (
+                    <p className="mt-1 text-xs text-stone-400">Approved editorial readings are currently published in Nepali.</p>
+                  )}
                 </div>
               )}
             </article>

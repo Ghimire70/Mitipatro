@@ -56,7 +56,7 @@ export const RasifalSection: React.FC<RasifalSectionProps> = ({ nowMs, onNavigat
   }, [bsYear, bsMonth, bsDay, moonRashiIndex, selectedRashiId]);
 
   const activeRashi: RashiMeta = RASHIS.find((r) => r.id === selectedRashiId) || RASHIS[0];
-  const isAvailable = !!reading;
+  // Weekly/daily editorial text is Nepali-only in lib/rashifal; never render it inside English mode.
 
   const periodTitle = t('routes.rashifalPeriod.daily');
   const coverageLabel = `${engineResult.adYear}-${String(engineResult.adMonth).padStart(2, '0')}-${String(engineResult.adDay).padStart(2, '0')}`;
@@ -69,75 +69,72 @@ export const RasifalSection: React.FC<RasifalSectionProps> = ({ nowMs, onNavigat
       className="rounded-xl border border-stone-200 bg-white p-6 shadow-xs sm:p-8"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-stone-200 pb-5">
-        <div>
+        <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-[#9A3412]" aria-hidden="true" />
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#9A3412]">
-              नेपाली राशिफल · Vedic Nepali Horoscope
+            <Sparkles className="h-5 w-5 text-[#A52D25]" aria-hidden="true" />
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#A52D25]">
+              {t('navigation.rashifal')}
             </span>
           </div>
           <h2
             id="rasifal-section-heading"
-            className="mt-1 font-display text-2xl font-semibold tracking-tight text-stone-900 sm:text-3xl"
+            className="mt-1 font-display text-2xl font-semibold tracking-tight text-[#241D1B] sm:text-3xl"
           >
-            {periodTitleNe} ({coverageLabelNe})
+            {periodTitle} ({coverageLabel})
           </h2>
-          <p className="mt-1 text-sm text-stone-600">
-            {today.bs.monthNameEn} {today.bs.day}, {today.bs.year} BS · १२ वटै राशिको आधिकारिक वैदिक {periodTitleNe}
+          <p className="mt-1 text-sm text-[#514541]">
+            {locale === 'ne'
+              ? `${today.bs.monthNameNe} ${formatLocaleNumber(today.bs.day, locale)}, ${formatLocaleNumber(today.bs.year, locale)} ${t('kundali.match.dateSystem.bs')}`
+              : `${today.bs.monthNameEn} ${formatLocaleNumber(today.bs.day, locale)}, ${formatLocaleNumber(today.bs.year, locale)} ${t('kundali.match.dateSystem.bs')}`}
           </p>
         </div>
 
         <a
           href="/rashifal"
           onClick={(e) => handleLink(e, '/rashifal')}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#9A3412] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#7C2D12] self-start sm:self-auto shrink-0"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#A52D25] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#8F221B] self-start sm:self-auto shrink-0"
         >
-          सबै १२ राशि हेर्नुहोस्
+          {t('navigation.rashifal')}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
 
       {/* Selected Rashi Highlight Card */}
-      <div className="mt-5 rounded-lg border border-stone-200 bg-[#FBF9F5] p-5 sm:p-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-stone-200/80 pb-4">
-          <div>
-            <div className="flex items-baseline gap-2.5">
-              <h3 className="font-display text-2xl font-bold text-stone-900">
-                {activeRashi.nameNe} राशि
-              </h3>
-              <span className="text-base text-stone-600 font-medium">
-                ({activeRashi.nameEn} / {activeRashi.englishSign})
-              </span>
-            </div>
-            <p className="mt-1 text-xs font-semibold text-[#9A3412] uppercase tracking-wider">
-              {periodTitleNe} · {coverageLabelNe}
+      <div className="mt-5 min-w-0 rounded-lg border border-[#E9DED7] bg-[#F8F3ED] p-5 sm:p-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#E9DED7] pb-4">
+          <div className="min-w-0">
+            <h3 className="font-display text-2xl font-bold text-[#241D1B]">
+              {locale === 'ne' ? activeRashi.nameNe : activeRashi.nameEn}
+            </h3>
+            <p className="mt-1 text-xs font-semibold text-[#A52D25] uppercase tracking-wider">
+              {periodTitle} · {coverageLabel}
             </p>
-            <p className="mt-1 text-xs text-stone-500">
-              स्वामी: <strong className="text-stone-700">{activeRashi.rulingPlanetNe}</strong> · 
-              तत्व: <strong className="text-stone-700">{activeRashi.elementNe}</strong> · 
-              चिह्न: <strong className="text-stone-700">{activeRashi.symbolNe}</strong>
-            </p>
+            {locale === 'ne' ? (
+              <p className="mt-1 text-xs text-[#514541]">
+                <strong className="text-[#241D1B]">{activeRashi.rulingPlanetNe}</strong> · <strong className="text-[#241D1B]">{activeRashi.elementNe}</strong> · <strong className="text-[#241D1B]">{activeRashi.symbolNe}</strong>
+              </p>
+            ) : null}
           </div>
 
           <a
             href={rashiDetailUrl}
             onClick={(e) => handleLink(e, rashiDetailUrl)}
-            className="text-xs font-semibold text-[#9A3412] hover:underline self-start sm:self-auto shrink-0"
+            className="text-xs font-semibold text-[#A52D25] hover:underline self-start sm:self-auto shrink-0"
           >
-            {activeRashi.nameNe}को पूर्ण {periodTitleNe} →
+            {periodTitle} →
           </a>
         </div>
 
-        {reading ? (
+        {reading && locale === 'ne' ? (
           <div className="mt-4 space-y-4">
-            <p className="text-base leading-relaxed text-stone-800 font-sans">
+            <p className="text-base leading-relaxed text-[#241D1B] font-sans">
               {reading.textNe}
             </p>
           </div>
         ) : (
-          <div className="mt-4 text-sm text-stone-500 bg-white border border-stone-200 rounded-md p-4">
-            <p className="font-medium text-stone-800">यस मितिको आधिकारिक दैनिक राशिफल हाल उपलब्ध छैन।</p>
-            <p className="mt-1 text-xs text-stone-500">मितिपत्रोले प्रमाणित र आधिकारिक राशिफल सामग्री मात्र प्रस्तुत गर्दछ।</p>
+          <div className="mt-4 rounded-md border border-[#E9DED7] bg-white p-4 text-sm text-[#514541]">
+            <p className="font-medium text-[#241D1B]">{t('routes.rashifalUnavailable')}</p>
+            <p className="mt-1 text-xs text-[#514541]">{t('routes.rashifalNoPrediction')}</p>
           </div>
         )}
       </div>

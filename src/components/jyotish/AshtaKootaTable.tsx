@@ -20,16 +20,16 @@ export const KOOTA_LABEL: Record<KootaId, TranslationKey> = {
 };
 
 function barColor(points: number, maxPoints: number): string {
-  if (points <= 0) return '#B42318';
-  if (points >= maxPoints) return '#A52D25';
-  return '#D99A32';
+  if (points <= 0) return '#A52D25';
+  if (points >= maxPoints) return '#8F221B';
+  return '#A52D25';
 }
 
 export const AshtaKootaTable: React.FC<AshtaKootaTableProps> = ({ result }) => {
   const { locale, t } = useLocale();
 
   return (
-    <section className="surface-raised p-6" aria-labelledby="ashta-koota-heading">
+    <section className="surface-raised min-w-0 p-6" aria-labelledby="ashta-koota-heading">
       <h2 id="ashta-koota-heading" className="font-display text-xl font-semibold text-[#241D1B]">
         {t('kundali.match.kootaTitle')}
       </h2>
@@ -45,12 +45,12 @@ export const AshtaKootaTable: React.FC<AshtaKootaTableProps> = ({ result }) => {
             });
             const maxLabel = formatLocaleNumber(koota.maxPoints, locale, { useGrouping: false });
             return (
-              <tr key={koota.id} className="border-t border-[#EFE8DF] first:border-t-0">
+              <tr key={koota.id} className="border-t border-[#E9DED7] first:border-t-0">
                 <th scope="row" className="w-2/5 py-3 pr-3 text-left font-semibold text-[#241D1B]">
                   {t(KOOTA_LABEL[koota.id])}
                 </th>
                 <td className="py-3">
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#EFE8DF]">
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E9DED7]">
                     <div
                       className="h-full rounded-full"
                       style={{ width: `${Math.max(0, Math.min(100, ratio))}%`, backgroundColor: barColor(koota.points, koota.maxPoints) }}

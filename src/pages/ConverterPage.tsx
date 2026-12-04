@@ -132,6 +132,20 @@ export const ConverterPage: React.FC<ConverterPageProps> = ({ faqs, nowMs, onNav
         </div>
       </section>
 
+      <section aria-labelledby="converter-guide-link" className="mt-12 rounded-xl border border-[#E9DED7] bg-[#FFFFFF] p-6 shadow-xs">
+        <h2 id="converter-guide-link" className="font-display text-xl font-semibold text-[#241D1B]">
+          {locale === 'ne' ? 'नेपाली पात्रो बुझ्नुहोस्' : 'Learn the Nepali Calendar'}
+        </h2>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#514541]">
+          {locale === 'ne'
+            ? 'बिक्रम संवत्, महिना, BS–AD रूपान्तरण, र चाडपर्व निर्धारणबारे पूर्ण मार्गदर्शन पढ्नुहोस्।'
+            : 'Read the full guide to Bikram Sambat, its months, BS–AD conversion, and how Nepali festivals are determined.'}
+        </p>
+        <a href="/nepali-calendar-guide" onClick={(e) => handleLink(e, '/nepali-calendar-guide')} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#A52D25] hover:underline">
+          {locale === 'ne' ? 'नेपाली पात्रो मार्गदर्शन पढ्नुहोस्' : 'Read the Nepali Calendar Guide'}
+        </a>
+      </section>
+
       <FaqSection faqs={faqs} />
     </div>
   );

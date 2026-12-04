@@ -211,6 +211,13 @@ export const ne: LocaleDictionary = {
     rashifalRetrograde: 'वक्री/मार्गी स्थिति तथा अवधि',
     rashifalMeanNode: 'राहु/केतु (मध्य अश्विनी गणना)',
     rashifalComparison: 'अघिल्लो अवधिसँग तुलना (केवल गणना तथ्य)',
+    rashifalMoonPosition: 'चन्द्रमाको स्थान',
+    rashifalLuckyColor: 'शुभ रङ्ग',
+    rashifalLuckyNumber: 'शुभ अंक',
+    rashifalEditorialUnavailable: 'सम्पादकीय सामग्री उपलब्ध छैन।',
+    rashifalRelatedTools: 'सम्बन्धित पात्रो तथा सेवाहरू',
+    rashifalViewAllRashis: 'सबै १२ राशि हेर्नुहोस्',
+    rashifalMoonSign: 'चन्द्र राशि',
   },
   jyotish: {
     aiTitle: 'एआई ज्योतिष फलादेश',

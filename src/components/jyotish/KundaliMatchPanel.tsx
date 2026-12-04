@@ -53,7 +53,7 @@ function PartnerSummaryCard({
     ?? partner.profile.moonNakshatraName;
 
   return (
-    <div className="rounded-lg border border-[#E9DED7] bg-[#FFFCF8] p-4">
+    <div className="rounded-lg border border-[#E9DED7] bg-[#F8F3ED] p-4">
       <p className="text-xs font-semibold uppercase tracking-widest text-[#A52D25]">{label}</p>
       <ul className="mt-2 space-y-1.5 text-sm text-[#514541]">
         <li>
@@ -151,7 +151,7 @@ export const KundaliMatchPanel: React.FC = () => {
   };
 
   return (
-    <div className="mt-8" role="tabpanel" id="kundali-panel-match" aria-labelledby="kundali-tab-match">
+    <div className="mt-8 min-w-0" role="tabpanel" id="kundali-panel-match" aria-labelledby="kundali-tab-match">
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="surface-raised p-6">
           <BirthDetailsFields
@@ -176,7 +176,7 @@ export const KundaliMatchPanel: React.FC = () => {
       </div>
 
       {error && (
-        <div role="alert" className="mt-4 flex items-start gap-2 rounded-lg border border-[#B42318]/25 bg-[#FDF2EF] px-4 py-3 text-sm text-[#84251F]">
+        <div role="alert" className="mt-4 flex items-start gap-2 rounded-lg border border-[#A52D25]/25 bg-[#F8F3ED] px-4 py-3 text-sm text-[#241D1B]">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{error}</span>
         </div>
@@ -192,7 +192,7 @@ export const KundaliMatchPanel: React.FC = () => {
           {isCalculating ? t('kundali.match.calculating') : t('kundali.match.calculate')}
         </button>
         {!displayResult && (
-          <p className="text-sm text-[#82756F]">{t('kundali.match.emptyScore')}</p>
+          <p className="text-sm text-[#514541]">{t('kundali.match.emptyScore')}</p>
         )}
       </div>
 
