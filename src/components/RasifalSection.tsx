@@ -133,7 +133,7 @@ export const RasifalSection: React.FC<RasifalSectionProps> = ({ nowMs, onNavigat
           </div>
         ) : (
           <div className="mt-4 rounded-md border border-[#E9DED7] bg-white p-4 text-sm text-[#514541]">
-            <p className="font-medium text-[#241D1B]">{t('routes.rashifalUnavailable')}</p>
+            <p className="font-medium text-[#241D1B]">{t('routes.rashifalEditorialUnavailable')}</p>
             <p className="mt-1 text-xs text-[#514541]">{t('routes.rashifalNoPrediction')}</p>
           </div>
         )}

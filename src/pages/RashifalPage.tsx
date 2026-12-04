@@ -244,7 +244,7 @@ export const RashifalPage: React.FC<{
         )}
         <div className="mt-4 rounded-lg border border-[#E9DED7] bg-[#F8F3ED] p-3">
           <p className="text-xs text-stone-600">{t('routes.rashifalNoPrediction')}</p>
-          <p className="mt-1 text-xs text-stone-500">entertainment and reference only</p>
+          <p className="mt-1 text-xs text-stone-500">{t('routes.rashifalNoPrediction')}</p>
         </div>
       </div>
 
@@ -283,7 +283,7 @@ export const RashifalPage: React.FC<{
                       {locale === 'ne' ? rashi.nameNe : rashi.nameEn}
                     </h2>
                     <span className="text-xs text-stone-500 font-medium">
-                      {locale === 'ne' ? `${rashi.nameEn} · ${rashi.englishSign}` : rashi.englishSign}
+                      {locale === 'ne' ? rashi.nameNe : rashi.englishSign}
                     </span>
                   </div>
                 </div>
@@ -310,7 +310,7 @@ export const RashifalPage: React.FC<{
                     {t('routes.rashifalEditorialUnavailable')}
                   </p>
                   {locale !== 'ne' && (
-                    <p className="mt-1 text-xs text-stone-400">Approved editorial readings are currently published in Nepali.</p>
+                    <p className="mt-1 text-xs text-stone-400">{t('routes.rashifalNoPrediction')}</p>
                   )}
                 </div>
               )}
