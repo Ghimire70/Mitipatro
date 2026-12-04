@@ -619,5 +619,6 @@ export function calculateJyotishChart(
     mahadasha: dashaResult.mahadasha,
     currentMahadasha: dashaResult.currentMahadasha,
     currentAntardasha: dashaResult.currentAntardasha,
+    nodeConvention,
   };
 }
