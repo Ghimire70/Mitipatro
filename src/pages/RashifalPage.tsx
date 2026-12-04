@@ -24,6 +24,7 @@ import {
 } from '../../lib/rashifalEngine.js';
 import { RASHIFAL_READINGS, type RashifalReading } from '../../lib/rashifalReadings.js';
 import { RASHIS } from '../../lib/rashifal.js';
+import { getWeeklyRashifal } from '../../lib/rashifal.js';
 import { bsToAd, getTodayNepal } from '../../lib/bsConverter.js';
 import type { FaqItem } from '../../lib/seo';
 import { AdSlot } from '../components/AdSlot';
@@ -113,9 +114,9 @@ export const RashifalPage: React.FC<{
   if (period === 'monthly' || period === 'yearly') {
     return (
       <div className="mx-auto max-w-[1440px] min-w-0 px-4 py-8 sm:px-6 lg:px-8">
-        <nav aria-label="Breadcrumb" className="text-xs text-stone-500"><a href="/rashifal" onClick={(e) => { e.preventDefault(); onNavigate('/rashifal'); }} className="hover:text-[#9A3412] hover:underline">Rashifal</a></nav>
-        <h1 className="mt-3 font-display text-3xl font-bold text-stone-900 sm:text-4xl">{period === 'monthly' ? 'Monthly Rashifal' : 'Yearly Rashifal'}</h1>
-        <p className="mt-1 text-sm text-stone-600">Calculated facts only; no traditional prediction.</p>
+        <nav aria-label={t('navigation.rashifal')} className="text-xs text-stone-500"><a href="/rashifal" onClick={(e) => { e.preventDefault(); onNavigate('/rashifal'); }} className="hover:text-[#9A3412] hover:underline">{t('navigation.rashifal')}</a></nav>
+        <h1 className="mt-3 font-display text-3xl font-bold text-stone-900 sm:text-4xl">{(period === 'monthly' ? t('routes.rashifalPeriod.monthly') : t('routes.rashifalPeriod.yearly')) + ' ' + t('navigation.rashifal')}</h1>
+        <p className="mt-1 text-sm text-stone-600">{t('routes.rashifalNoPrediction')}</p>
         <RashifalPeriodSwitcher period={period} rashiId={rashiId} onNavigate={onNavigate} />
         <RashifalPeriodicPanel
           kind={period}
@@ -125,6 +126,43 @@ export const RashifalPage: React.FC<{
           nowMs={nowMs}
           onNavigate={onNavigate}
         />
+      </div>
+    );
+  }
+
+  // Weekly: use existing approved weekly editorial data; do not fall through to Daily.
+  if (period === 'weekly') {
+    const weekly = getWeeklyRashifal(undefined, undefined, nowMs);
+    const weeklyPredictions = RASHIS.map((rashi) => weekly.allPredictions?.[rashi.id]);
+    const weeklyCoverage = weekly.isAvailable
+      ? (locale === 'ne' ? weekly.coverageLabelNe : weekly.coverageLabelEn)
+      : (locale === 'ne' ? weekly.missingMessageNe : weekly.missingMessageEn);
+    return (
+      <div className="mx-auto max-w-[1440px] min-w-0 px-4 py-8 sm:px-6 lg:px-8">
+        <RashifalPeriodSwitcher period="weekly" rashiId={rashiId} onNavigate={onNavigate} />
+        <section className="surface-raised mt-6 p-4 sm:p-6">
+          <h1 className="font-display text-3xl font-bold text-stone-900">{t('routes.rashifalPeriod.weekly') + ' ' + t('navigation.rashifal')}</h1>
+          <p className="mt-1 text-sm text-stone-600">{weeklyCoverage}</p>
+          {weekly.isAvailable ? (
+            <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+              {RASHIS.map((rashi, index) => {
+                const pred = weeklyPredictions[index];
+                const hasWeeklyText = pred ? (locale === 'ne' ? pred.descriptionNe.trim().length > 0 : false) : false;
+                return (
+                  <article key={rashi.id} className="min-w-0 rounded-lg border border-[#E9DED7] bg-white p-4">
+                    <h2 className="font-display text-lg font-semibold">{locale === 'ne' ? rashi.nameNe : rashi.nameEn}</h2>
+                    {pred && hasWeeklyText ? (
+                      <>
+                        <p className="mt-2 text-sm leading-relaxed text-stone-700">{pred.descriptionNe}</p>
+                        {locale === 'ne' && pred.careerNe ? <p className="mt-2 text-xs text-stone-600">{pred.careerNe}</p> : null}
+                      </>
+                    ) : <p className="mt-2 text-sm text-stone-500">{t('routes.rashifalUnavailable')}</p>}
+                  </article>
+                );
+              })}
+            </div>
+          ) : <p className="mt-4 rounded-lg border border-[#E9DED7] bg-white p-4 text-sm text-stone-600">{locale === 'ne' ? weekly.missingMessageNe : weekly.missingMessageEn}</p>}
+        </section>
       </div>
     );
   }

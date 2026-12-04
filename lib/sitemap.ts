@@ -17,7 +17,7 @@ export function generateSitemapXml(
   rashifalIndexingEnabled = false,
   panchangIndexingEnabled = false,
   jyotishIndexingEnabled = false,
-  nepaliCalendarGuideIndexingEnabled = false,
+  nepaliCalendarGuideIndexingEnabled = true,
 ): string {
   const todayIso = now.toISOString().split('T')[0];
   const urls = generateSitemapPaths(

@@ -15,7 +15,7 @@ export function render(
   adSenseSlotLeaderboard = '',
   adSenseSlotRectangle = '',
   jyotishIndexingEnabled = false,
-  nepaliCalendarGuideIndexingEnabled = false,
+  nepaliCalendarGuideIndexingEnabled = true,
 ): string {
   return renderToString(
     <App

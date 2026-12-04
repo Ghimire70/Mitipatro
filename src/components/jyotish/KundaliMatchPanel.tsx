@@ -113,6 +113,9 @@ export const KundaliMatchPanel: React.FC = () => {
   const calculate = () => {
     setError(null);
     setIsCalculating(true);
+    // Clear stale output so a failed recalculation never leaves an old score visible.
+    setResult(null);
+    setPayloads(null);
     try {
       const birthDetailsA = buildPartnerBirthDetails(formA);
       const birthDetailsB = buildPartnerBirthDetails(formB);
@@ -194,7 +197,7 @@ export const KundaliMatchPanel: React.FC = () => {
       </div>
 
       {displayResult && (
-        <div className="mt-8 space-y-8" aria-live="polite">
+        <div className="mt-8 space-y-8" aria-live="polite" aria-atomic="true">
           <GunMilanScoreCard result={displayResult} />
 
           <section className="surface-raised p-6" aria-labelledby="match-summary-heading">

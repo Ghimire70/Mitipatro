@@ -18,6 +18,7 @@ export interface LocaleDictionary {
     rashifal: string;
     panchang: string;
     kundali: string;
+    guides: string;
     about: string;
     contact: string;
     dateConverter: string;
@@ -181,6 +182,7 @@ export interface LocaleDictionary {
     calendarYear: string;
     publicHolidays: string;
     editorialPolicies: string;
+    calendarGuide: string;
     about: string;
     contact: string;
     privacy: string;

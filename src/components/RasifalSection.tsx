@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { useLocale } from '../../contexts/LocaleContext';
+import { formatLocaleNumber } from '../../lib/i18n/format';
 import { RASHIS, getRashiById, type RashiId, type RashiMeta, type HoroscopeRecord } from '../../lib/rashifal';
 import {
   computeRashifalEngine,
@@ -16,6 +17,7 @@ interface RasifalSectionProps {
 }
 
 export const RasifalSection: React.FC<RasifalSectionProps> = ({ nowMs, onNavigate }) => {
+  const { locale, t } = useLocale();
   const today = useMemo(
     () => getTodayNepal(nowMs !== undefined ? new Date(nowMs) : undefined),
     [nowMs],
@@ -56,8 +58,8 @@ export const RasifalSection: React.FC<RasifalSectionProps> = ({ nowMs, onNavigat
   const activeRashi: RashiMeta = RASHIS.find((r) => r.id === selectedRashiId) || RASHIS[0];
   const isAvailable = !!reading;
 
-  const periodTitleNe = 'दैनिक राशिफल';
-  const coverageLabelNe = `${engineResult.adYear}-${String(engineResult.adMonth).padStart(2, '0')}-${String(engineResult.adDay).padStart(2, '0')}`;
+  const periodTitle = t('routes.rashifalPeriod.daily');
+  const coverageLabel = `${engineResult.adYear}-${String(engineResult.adMonth).padStart(2, '0')}-${String(engineResult.adDay).padStart(2, '0')}`;
 
   const rashiDetailUrl = `/rashifal/${activeRashi.id}`;
 

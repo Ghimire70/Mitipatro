@@ -57,6 +57,20 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
   const [isCalculating, setIsCalculating] = useState(false);
   const [mode, setMode] = useState<KundaliMode>('single');
 
+  const changeMode = (nextMode: KundaliMode) => {
+    setMode(nextMode);
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (nextMode === 'match') params.set('tab', 'match');
+    else params.delete('tab');
+    const query = params.toString();
+    window.history.replaceState(
+      null,
+      '',
+      `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`,
+    );
+  };
+
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
@@ -225,7 +239,7 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
       </section>
 
       <div className="mt-6">
-        <KundaliModeTabs mode={mode} onChange={setMode} />
+        <KundaliModeTabs mode={mode} onChange={changeMode} />
       </div>
 
       {mode === 'single' && (

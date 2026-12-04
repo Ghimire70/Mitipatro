@@ -76,7 +76,7 @@ export default function App({
   rashifalIndexingEnabled = false,
   panchangIndexingEnabled = false,
   jyotishIndexingEnabled = false,
-  nepaliCalendarGuideIndexingEnabled = false,
+  nepaliCalendarGuideIndexingEnabled = true,
 }: AppProps = {}) {
   const [currentPath, setCurrentPath] = useState<string>(() =>
     normalizePath(

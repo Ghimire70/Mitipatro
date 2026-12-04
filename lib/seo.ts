@@ -148,7 +148,7 @@ function getRouteSeo(
   panchangIndexingEnabled = false,
   rashifalIndexingEnabled = false,
   jyotishIndexingEnabled = false,
-  nepaliCalendarGuideIndexingEnabled = false,
+  nepaliCalendarGuideIndexingEnabled = true,
   locale: 'en' | 'ne' = 'en',
 ): PageSeoData {
   const cleanPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
@@ -1026,7 +1026,7 @@ export function getSeoForRoute(
   rashifalIndexingEnabled = false,
   panchangIndexingEnabled = false,
   jyotishIndexingEnabled = false,
-  nepaliCalendarGuideIndexingEnabled = false,
+  nepaliCalendarGuideIndexingEnabled = true,
   locale: 'en' | 'ne' = 'en',
 ): PageSeoData {
   // Normalize /today alias to /aaja-ko-miti for SEO (same page, canonical URL)
@@ -1068,7 +1068,7 @@ export function generateSitemapPaths(
   rashifalIndexingEnabled = false,
   panchangIndexingEnabled = false,
   jyotishIndexingEnabled = false,
-  nepaliCalendarGuideIndexingEnabled = false,
+  nepaliCalendarGuideIndexingEnabled = true,
 ): string[] {
   const paths = [
     '/',

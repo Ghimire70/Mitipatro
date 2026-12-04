@@ -1,4 +1,4 @@
-﻿import type { LocaleDictionary } from './types.js';
+import type { LocaleDictionary } from './types.js';
 import { formatLocaleYear } from './format.js';
 
 export const ne: LocaleDictionary = {
@@ -19,6 +19,7 @@ export const ne: LocaleDictionary = {
     rashifal: 'राशिफल',
     panchang: 'पञ्चाङ्ग',
     kundali: 'कुण्डली',
+    guides: 'मार्गदर्शन',
     about: 'हाम्रो बारे',
     contact: 'सम्पर्क',
     menu: 'मेनु',
@@ -182,6 +183,7 @@ export const ne: LocaleDictionary = {
     calendarYear: 'नेपाली पात्रो',
     publicHolidays: 'सार्वजनिक बिदा',
     editorialPolicies: 'सम्पादकीय तथा नीतिहरू',
+    calendarGuide: 'पात्रो मार्गदर्शन',
     about: 'हाम्रो बारे तथा विधि',
     contact: 'सम्पर्क',
     privacy: 'गोपनीयता नीति',
