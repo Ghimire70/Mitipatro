@@ -70,7 +70,7 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
     if (nextMode === 'match') params.set('tab', 'match');
-    else params.delete('tab');
+    else params.set('tab', 'single');
     const query = params.toString();
     window.history.replaceState(
       null,
@@ -86,8 +86,10 @@ export const KundaliPage: React.FC<KundaliPageProps> = () => {
 
     if (params.get('tab') === 'match') {
       setMode('match');
-      params.delete('tab');
-      hasChanges = true;
+      hasChanges = false;
+    } else if (params.get('tab') === 'single') {
+      setMode('single');
+      hasChanges = false;
     }
 
     const dateSystem = params.get('dateSystem');

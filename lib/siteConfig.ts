@@ -84,7 +84,15 @@ export function isJyotishIndexingEnabled(env: NodeJS.ProcessEnv = process.env): 
 export function isNepaliCalendarGuideIndexingEnabled(
   env: NodeJS.ProcessEnv = process.env,
 ): boolean {
-  return env.NEPALI_CALENDAR_GUIDE_INDEXING_ENABLED?.trim().toLowerCase() === 'true';
+  const raw = env.NEPALI_CALENDAR_GUIDE_INDEXING_ENABLED;
+  if (raw === undefined) return true;
+  const value = raw.trim();
+  if (value.length === 0) return true;
+  return !['false', '0', 'off', 'no'].includes(value.toLowerCase());
+}
+
+export function isBlogIndexingEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
+  return env.BLOG_INDEXING_ENABLED?.trim().toLowerCase() === 'true';
 }
 
 export function getAdSettings(env: NodeJS.ProcessEnv = process.env): {

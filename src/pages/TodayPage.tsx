@@ -60,10 +60,13 @@ export const TodayPage: React.FC<TodayPageProps> = ({
 
       {/* Primary Today Card */}
       <section
-        aria-label="Today's Nepali and English date"
+        aria-labelledby="today-date-heading"
         className="mt-8 rounded-xl border border-stone-200 bg-white p-6 shadow-xs sm:p-10"
       >
-        <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
+        <h2 id="today-date-heading" className="text-xs font-semibold uppercase tracking-widest text-stone-500">
+          {locale === 'ne' ? 'आजको नेपाली मिति र नेपाल समय' : 'Today’s Nepali date and Nepal time'}
+        </h2>
+        <div className="mt-4 flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-[#9A3412]">
               {locale === 'ne' ? 'बिक्रम सम्बत (नेपाली मिति)' : 'Bikram Sambat (Nepali Date)'}
@@ -99,6 +102,10 @@ export const TodayPage: React.FC<TodayPageProps> = ({
 
         {/* Today's Holiday / Working Day Status */}
         <div className="mt-8 border-t border-stone-200 pt-5">
+          <h2 className="text-sm font-semibold text-stone-900">
+            {locale === 'ne' ? 'आजको बिदा वा पर्व स्थिति' : 'Today’s holiday or festival status'}
+          </h2>
+          <div className="mt-3">
           {holidaysToday.length > 0 ? (
             <div className="space-y-2">
               <div className="space-y-1">
@@ -129,9 +136,21 @@ export const TodayPage: React.FC<TodayPageProps> = ({
               {t('calendar.noHolidayListed')}
             </p>
           )}
+          </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-3">
+      </section>
+
+      <section aria-labelledby="today-month-calendar-heading" className="mt-8 rounded-xl border border-stone-200 bg-white p-6 shadow-xs">
+        <h2 id="today-month-calendar-heading" className="font-display text-xl font-semibold text-[#241D1B]">
+          {locale === 'ne' ? 'हालको महिनाको पात्रो' : 'Current month’s calendar'}
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-stone-600">
+          {locale === 'ne'
+            ? `${today.bs.monthNameNe} ${formatLocaleNumber(today.bs.year, locale)} वि.सं. को पूर्ण पात्रो, बिदा र मितिहरू हेर्नुहोस्।`
+            : `View the full ${today.bs.monthNameEn} ${formatLocaleNumber(today.bs.year, locale)} BS calendar with holidays and dates.`}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
           <a
             href={`/calendar/${today.bs.year}/${today.bs.monthSlug}`}
             onClick={(e) => handleLink(e, `/calendar/${today.bs.year}/${today.bs.monthSlug}`)}
@@ -152,6 +171,19 @@ export const TodayPage: React.FC<TodayPageProps> = ({
               आजको राशिफल हेर्नुहोस्
             </a>
           )}
+        </div>
+      </section>
+
+      <section aria-labelledby="today-converter-heading" className="mt-8 rounded-xl border border-stone-200 bg-white p-6 shadow-xs">
+        <h2 id="today-converter-heading" className="font-display text-xl font-semibold text-[#241D1B]">
+          {locale === 'ne' ? 'मिति रूपान्तरण' : 'Date conversion'}
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-stone-600">
+          {locale === 'ne'
+            ? 'बिक्रम सम्बत र ग्रेगोरियन मिति बीच रूपान्तरण गर्नुहोस्।'
+            : 'Convert dates between Bikram Sambat and Gregorian calendars.'}
+        </p>
+        <div className="mt-4">
           <a
             href="/date-converter"
             onClick={(e) => handleLink(e, '/date-converter')}

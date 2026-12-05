@@ -19,7 +19,7 @@ export const MatchInsightsPanel: React.FC<MatchInsightsPanelProps> = ({
   const { t } = useLocale();
 
   return (
-    <section className="surface-raised min-w-0 p-6" aria-labelledby="match-insights-heading">
+    <section className="surface-raised min-w-0 max-w-full p-6" aria-labelledby="match-insights-heading">
       <div className="flex items-center justify-between gap-3">
         <h2 id="match-insights-heading" className="font-display text-xl font-semibold text-[#241D1B]">
           {t('kundali.match.insightsTitle')}

@@ -141,7 +141,7 @@ export const EditorialHero: React.FC<EditorialHeroProps> = ({
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[#82756F]">
-        <svg className="w-4 h-4 text-[#82756F]/70 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <svg className="w-4 h-4 text-[#82756F]/70 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="9" />
           <polyline points="12 7 12 12 15 14" />
         </svg>

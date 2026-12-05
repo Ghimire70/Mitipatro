@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { CURRENT_BS_YEAR, PUBLISHED_BS_YEARS } from "../lib/bsData";
 import { getBsMonthBySlug, getTodayNepal } from "../lib/bsConverter";
 import { getSeoForRoute } from "../lib/seo";
@@ -7,25 +7,45 @@ import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { SeoHeadSync } from "./components/JsonLd";
 import { AdSettingsContext } from "./components/AdSettingsContext";
-import { HomePage } from "./pages/HomePage";
-import { TodayPage } from "./pages/TodayPage";
-import { YearPage } from "./pages/YearPage";
-import { MonthPage } from "./pages/MonthPage";
-import { ConverterPage } from "./pages/ConverterPage";
-import { ConverterToolsPage } from "./pages/ConverterToolsPage";
-import { HolidaysPage } from "./pages/HolidaysPage";
-import { FestivalsPage } from "./pages/FestivalsPage";
-import { StaticPages } from "./pages/StaticPages";
-import { PanchangPage } from "./pages/PanchangPage";
-import { RashifalPage } from "./pages/RashifalPage";
-import { FaqPage } from "./pages/FaqPage";
-import { PrintCalendarPage } from "./pages/PrintCalendarPage";
-import { NepaliCalendarGuidePage } from "./pages/NepaliCalendarGuidePage";
-import { KundaliPage } from "./pages/KundaliPage";
 import { getRashiById } from "../lib/rashifal";
 import { parseRashifalRoute } from "../lib/rashifalRoute";
 import { LocaleProvider } from "../contexts/LocaleContext";
-import { Analytics } from "@vercel/analytics/react";
+
+const Analytics = lazy(() => import("@vercel/analytics/react").then((m) => ({ default: m.Analytics })));
+
+// Route-level code splitting: pages are lazy-loaded on the client to reduce the
+// initial JS payload. SSR uses react-dom/static prerender() in entry-server.tsx,
+// which waits for lazy boundaries before returning HTML.
+const HomePage = lazy(() => import("./pages/HomePage").then((m) => ({ default: m.HomePage })));
+const TodayPage = lazy(() => import("./pages/TodayPage").then((m) => ({ default: m.TodayPage })));
+const YearPage = lazy(() => import("./pages/YearPage").then((m) => ({ default: m.YearPage })));
+const MonthPage = lazy(() => import("./pages/MonthPage").then((m) => ({ default: m.MonthPage })));
+const ConverterPage = lazy(() => import("./pages/ConverterPage").then((m) => ({ default: m.ConverterPage })));
+const ConverterToolsPage = lazy(() => import("./pages/ConverterToolsPage").then((m) => ({ default: m.ConverterToolsPage })));
+const HolidaysPage = lazy(() => import("./pages/HolidaysPage").then((m) => ({ default: m.HolidaysPage })));
+const FestivalsPage = lazy(() => import("./pages/FestivalsPage").then((m) => ({ default: m.FestivalsPage })));
+const StaticPages = lazy(() => import("./pages/StaticPages").then((m) => ({ default: m.StaticPages })));
+const PanchangPage = lazy(() => import("./pages/PanchangPage").then((m) => ({ default: m.PanchangPage })));
+const RashifalPage = lazy(() => import("./pages/RashifalPage").then((m) => ({ default: m.RashifalPage })));
+const FaqPage = lazy(() => import("./pages/FaqPage").then((m) => ({ default: m.FaqPage })));
+const PrintCalendarPage = lazy(() => import("./pages/PrintCalendarPage").then((m) => ({ default: m.PrintCalendarPage })));
+const NepaliCalendarGuidePage = lazy(() => import("./pages/NepaliCalendarGuidePage").then((m) => ({ default: m.NepaliCalendarGuidePage })));
+const KundaliPage = lazy(() => import("./pages/KundaliPage").then((m) => ({ default: m.KundaliPage })));
+const BlogIndexPage = lazy(() => import("./pages/BlogIndexPage").then((m) => ({ default: m.BlogIndexPage })));
+const BlogPostPage = lazy(() => import("./pages/BlogPostPage").then((m) => ({ default: m.BlogPostPage })));
+
+function RouteLoadingFallback() {
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6" aria-busy="true" aria-live="polite">
+      <div className="h-6 w-48 animate-pulse rounded bg-stone-200" />
+      <div className="mt-6 space-y-3">
+        <div className="h-4 w-full max-w-2xl animate-pulse rounded bg-stone-100" />
+        <div className="h-4 w-full max-w-xl animate-pulse rounded bg-stone-100" />
+        <div className="h-4 w-full max-w-lg animate-pulse rounded bg-stone-100" />
+      </div>
+    </div>
+  );
+}
 
 function normalizePath(pathname: string): string {
   if (!pathname || pathname === "/") return "/";
@@ -60,6 +80,7 @@ export interface AppProps {
   panchangIndexingEnabled?: boolean;
   jyotishIndexingEnabled?: boolean;
   nepaliCalendarGuideIndexingEnabled?: boolean;
+  blogIndexingEnabled?: boolean;
 }
 
 export default function App({
@@ -77,6 +98,7 @@ export default function App({
   panchangIndexingEnabled = false,
   jyotishIndexingEnabled = false,
   nepaliCalendarGuideIndexingEnabled = true,
+  blogIndexingEnabled = false,
 }: AppProps = {}) {
   const [currentPath, setCurrentPath] = useState<string>(() =>
     normalizePath(
@@ -169,6 +191,8 @@ export default function App({
         panchangIndexingEnabled,
         jyotishIndexingEnabled,
         nepaliCalendarGuideIndexingEnabled,
+        'en',
+        blogIndexingEnabled,
       ),
     [
       currentPath,
@@ -180,6 +204,7 @@ export default function App({
       panchangIndexingEnabled,
       jyotishIndexingEnabled,
       nepaliCalendarGuideIndexingEnabled,
+      blogIndexingEnabled,
     ],
   );
 
@@ -373,6 +398,14 @@ export default function App({
       );
     }
 
+    if (currentPath === "/blog") {
+      return <BlogIndexPage onNavigate={navigate} />;
+    }
+    const blogMatch = /^\/blog\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(currentPath);
+    if (blogMatch) {
+      return <BlogPostPage slug={blogMatch[1]} onNavigate={navigate} />;
+    }
+
     // All remaining routes have isNotFound=true from getSeoForRoute,
     // handled by the early return at the top of renderPage().
     return (
@@ -438,7 +471,7 @@ export default function App({
             jyotishIndexingEnabled={jyotishIndexingEnabled}
           />
           <main id="main-content" className="flex-1 overflow-x-hidden">
-            {renderPage()}
+            <Suspense fallback={<RouteLoadingFallback />}>{renderPage()}</Suspense>
           </main>
           <Footer
             nowMs={nowMs}
@@ -449,7 +482,9 @@ export default function App({
           />
         </div>
       </AdSettingsContext.Provider>
-      <Analytics />
+      <Suspense fallback={null}>
+        <Analytics />
+      </Suspense>
     </LocaleProvider>
   );
 }

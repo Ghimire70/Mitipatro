@@ -20,6 +20,7 @@ import {
   isPanchangIndexingEnabled,
   isJyotishIndexingEnabled,
   isNepaliCalendarGuideIndexingEnabled,
+  isBlogIndexingEnabled,
 } from './lib/siteConfig';
 
 const PORT = 3000;
@@ -35,6 +36,7 @@ const RASHIFAL_INDEXING_ENABLED = isRashifalIndexingEnabled();
 const PANCHANG_INDEXING_ENABLED = isPanchangIndexingEnabled();
 const JYOTISH_INDEXING_ENABLED = isJyotishIndexingEnabled();
 const NEPALI_CALENDAR_GUIDE_INDEXING_ENABLED = isNepaliCalendarGuideIndexingEnabled();
+const BLOG_INDEXING_ENABLED = isBlogIndexingEnabled();
 
 function escapeHtml(str: string): string {
   return str
@@ -59,6 +61,7 @@ function injectRouteSeo(
   panchangIndexingEnabled: boolean,
   jyotishIndexingEnabled: boolean,
   nepaliCalendarGuideIndexingEnabled: boolean,
+  blogIndexingEnabled: boolean,
 ): { html: string; status: number } {
   const seo = getSeoForRoute(
     pathname,
@@ -70,8 +73,11 @@ function injectRouteSeo(
     panchangIndexingEnabled,
     jyotishIndexingEnabled,
     nepaliCalendarGuideIndexingEnabled,
+    'en',
+    blogIndexingEnabled,
   );
   const canonicalUrl = buildCanonicalUrl(seo.canonicalPath, origin);
+  const ogType = seo.jsonLd.some((s) => s['@type'] === 'Article' || s['@type'] === 'BlogPosting') ? 'article' : 'website';
   const jsonLdScripts = seo.jsonLd
     .map(
       (schema) =>
@@ -99,6 +105,8 @@ function injectRouteSeo(
     rashifalIndexingEnabled,
     panchangIndexingEnabled,
     jyotishIndexingEnabled,
+    nepaliCalendarGuideIndexingEnabled,
+    blogIndexingEnabled,
   }).replace(/</g, '\\u003c');
 
   const finalHtml = html
@@ -126,6 +134,18 @@ function injectRouteSeo(
     .replace(
       /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/,
       `<meta name="twitter:description" content="${escapeHtml(seo.description)}" />`,
+    )
+    .replace(
+      /<meta\s+name="twitter:card"\s+content="[^"]*"\s*\/?>/,
+      `<meta name="twitter:card" content="summary" />`,
+    )
+    .replace(
+      /<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/,
+      `<meta property="og:type" content="${ogType}" />`,
+    )
+    .replace(
+      /<meta\s+property="og:site_name"\s+content="[^"]*"\s*\/?>/,
+      `<meta property="og:site_name" content="MitiPatro" />`,
     )
     .replace('<!--SSR_HEAD-->', headExtras)
     .replace('<!--SSR_APP-->', appHtml)
@@ -200,6 +220,7 @@ async function startServer() {
         PANCHANG_INDEXING_ENABLED,
         JYOTISH_INDEXING_ENABLED,
         NEPALI_CALENDAR_GUIDE_INDEXING_ENABLED,
+        BLOG_INDEXING_ENABLED,
       ));
   });
 
@@ -239,7 +260,8 @@ async function startServer() {
         adSenseSlotRectangle: string,
         jyotishIndexingEnabled: boolean,
         nepaliCalendarGuideIndexingEnabled: boolean,
-      ) => string;
+        blogIndexingEnabled: boolean,
+      ) => string | Promise<string>;
 
       if (vite) {
         html = await vite.transformIndexHtml(req.originalUrl, html);
@@ -254,7 +276,7 @@ async function startServer() {
         renderFn = mod.render;
       }
 
-      const appHtml = renderFn(
+      const appHtml = await renderFn(
         req.path,
         cleanOrigin,
         nowMs,
@@ -269,6 +291,7 @@ async function startServer() {
         AD_SENSE_SLOT_RECTANGLE,
         JYOTISH_INDEXING_ENABLED,
         NEPALI_CALENDAR_GUIDE_INDEXING_ENABLED,
+        BLOG_INDEXING_ENABLED,
       );
       const rendered = injectRouteSeo(
         html,
@@ -285,6 +308,7 @@ async function startServer() {
         PANCHANG_INDEXING_ENABLED,
         JYOTISH_INDEXING_ENABLED,
         NEPALI_CALENDAR_GUIDE_INDEXING_ENABLED,
+        BLOG_INDEXING_ENABLED,
       );
       const isRashifalRoute = req.path === '/rashifal' || req.path.startsWith('/rashifal/');
       // Rashifal must never be served stale from a browser/CDN cache past

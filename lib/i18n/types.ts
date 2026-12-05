@@ -10,6 +10,22 @@ export interface LocaleDictionary {
     error: string;
     success: string;
     notAvailable: string;
+    breadcrumb: string;
+    relatedCalendarTools: string;
+    printPdf: string;
+    customLocation: string;
+    customCoordinates: string;
+    latitude: string;
+    longitude: string;
+    timezone: string;
+    previous: string;
+    next: string;
+    period: string;
+    phase: string;
+    house: string;
+    notCurrentlyActive: string;
+    calculated: string;
+    method: string;
   };
   navigation: {
     today: string;
@@ -48,6 +64,7 @@ export interface LocaleDictionary {
     aiReading: string;
     generateReading: string;
     askJyotish: string;
+    extra: Record<string, string>;
     dashboard: {
       heading: string;
       description: string;
@@ -206,6 +223,7 @@ export interface LocaleDictionary {
     rashifalTransitTitle: string;
     rashifalCalculatedFacts: string;
     rashifalNoPrediction: string;
+    rashifalDisclaimer: string;
     rashifalSignTransitions: string;
     rashifalRetrograde: string;
     rashifalMeanNode: string;
@@ -217,6 +235,14 @@ export interface LocaleDictionary {
     rashifalRelatedTools: string;
     rashifalViewAllRashis: string;
     rashifalMoonSign: string;
+    rashifalMoonSignChangesToday: string;
+    rashifalPeriodic: Record<string, string>;
+    nepaliCalendarGuide: {
+      learn: string;
+      title: string;
+      body: string;
+      cta: string;
+    };
   };
   jyotish: {
     aiTitle: string;
@@ -387,5 +413,18 @@ export interface LocaleDictionary {
     privacySection3: string;
     privacySection4: string;
     termsSection1: string;
+  };
+  blog: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    emptyTitle: string;
+    emptyMessage: string;
+    breadcrumbHome: string;
+    breadcrumbBlog: string;
+    featuredArticle: string;
+    latestArticles: string;
+    readArticle: string;
+    minRead: string;
   };
 }

@@ -1,7 +1,20 @@
-import { renderToString } from 'react-dom/server';
+import { renderToReadableStream } from 'react-dom/server';
 import App from './App';
 
-export function render(
+async function readStream(stream: ReadableStream<Uint8Array>): Promise<string> {
+  const reader = stream.getReader();
+  const decoder = new TextDecoder();
+  let html = '';
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    html += decoder.decode(value, { stream: true });
+  }
+  html += decoder.decode();
+  return html;
+}
+
+export async function render(
   pathname: string,
   origin: string,
   nowMs: number,
@@ -16,8 +29,9 @@ export function render(
   adSenseSlotRectangle = '',
   jyotishIndexingEnabled = false,
   nepaliCalendarGuideIndexingEnabled = true,
-): string {
-  return renderToString(
+  blogIndexingEnabled = false,
+): Promise<string> {
+  const stream = await renderToReadableStream(
     <App
       initialPath={pathname}
       initialOrigin={origin}
@@ -33,6 +47,11 @@ export function render(
       panchangIndexingEnabled={panchangIndexingEnabled}
       jyotishIndexingEnabled={jyotishIndexingEnabled}
       nepaliCalendarGuideIndexingEnabled={nepaliCalendarGuideIndexingEnabled}
+      blogIndexingEnabled={blogIndexingEnabled}
     />,
-  ).replace(/</g, '\\u003c');
+  );
+  // Wait for lazy route modules / Suspense boundaries so SSR HTML is complete.
+  await stream.allReady;
+  const html = await readStream(stream);
+  return html.replace(/</g, '\\u003c');
 }

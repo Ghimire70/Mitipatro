@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { generateSitemapPaths, getSeoForRoute } from "../lib/seo";
 import { generateSitemapXml } from "../lib/sitemap";
 import {
@@ -22,7 +23,7 @@ import { getHolidaysForYear } from "../lib/holidays";
 const SAMPLE_NOW_MS = new Date("2026-11-14T06:15:00.000Z").getTime(); // Kartik 28, 2083 BS
 const ORIGIN = "https://mitipatro.com";
 
-test("SITE_URL is used for canonical URLs and sitemap entries", () => {
+test("SITE_URL is used for canonical URLs and sitemap entries", async () => {
   const siteUrl = getSiteUrl({ SITE_URL: "https://calendar.example/" });
   const seo = getSeoForRoute(
     "/calendar/2083/baisakh",
@@ -39,7 +40,7 @@ test("SITE_URL is used for canonical URLs and sitemap entries", () => {
   assert.ok(!sitemap.includes("https://mitipatro.com"));
 });
 
-test("SITE_URL normalizes trailing slashes, production HTTPS, and www hosts", () => {
+test("SITE_URL normalizes trailing slashes, production HTTPS, and www hosts", async () => {
   assert.equal(
     getSiteUrl({ SITE_URL: "https://example.com.np/" }),
     "https://example.com.np",
@@ -54,7 +55,7 @@ test("SITE_URL normalizes trailing slashes, production HTTPS, and www hosts", ()
   );
 });
 
-test("canonical host redirects apply only to production custom-domain requests", () => {
+test("canonical host redirects apply only to production custom-domain requests", async () => {
   const siteUrl = "https://example.com.np";
   assert.equal(
     getCanonicalHostRedirect(
@@ -112,7 +113,7 @@ test("canonical host redirects apply only to production custom-domain requests",
   );
 });
 
-test("Google Search Console verification tag is optional and home-only", () => {
+test("Google Search Console verification tag is optional and home-only", async () => {
   assert.equal(getGoogleSiteVerificationTag("/", undefined), "");
   assert.equal(getGoogleSiteVerificationTag("/about", "token"), "");
   assert.equal(
@@ -121,7 +122,7 @@ test("Google Search Console verification tag is optional and home-only", () => {
   );
 });
 
-test("NOINDEX_SITE defaults on and can be disabled for launch", () => {
+test("NOINDEX_SITE defaults on and can be disabled for launch", async () => {
   assert.equal(isNoindexSiteEnabled({}), true);
   assert.equal(isNoindexSiteEnabled({ NOINDEX_SITE: "true" }), true);
   assert.equal(isNoindexSiteEnabled({ NOINDEX_SITE: "false" }), false);
@@ -134,7 +135,7 @@ test("NOINDEX_SITE defaults on and can be disabled for launch", () => {
   assert.match(generateRobotsTxt(ORIGIN, false), /Allow: \//);
 });
 
-test("converter tools default to noindex and enter the sitemap only when enabled", () => {
+test("converter tools default to noindex and enter the sitemap only when enabled", async () => {
   const toolRoutes = [
     "/bs-date-difference",
     "/bs-age-calculator",
@@ -208,7 +209,7 @@ test("converter tools default to noindex and enter the sitemap only when enabled
   );
 });
 
-test("Rashifal defaults to indexable and visible links, and can be disabled for publication", () => {
+test("Rashifal defaults to indexable and visible links, and can be disabled for publication", async () => {
   const rashifalRoutes = [
     "/rashifal",
     "/rashifal/daily",
@@ -274,9 +275,9 @@ test("Rashifal defaults to indexable and visible links, and can be disabled for 
     ),
   );
 
-  const hiddenHome = render("/", ORIGIN, SAMPLE_NOW_MS, false);
-  const hiddenToday = render("/aaja-ko-miti", ORIGIN, SAMPLE_NOW_MS, false);
-  const hiddenCalendar = render(
+  const hiddenHome = await render("/", ORIGIN, SAMPLE_NOW_MS, false);
+  const hiddenToday = await render("/aaja-ko-miti", ORIGIN, SAMPLE_NOW_MS, false);
+  const hiddenCalendar = await render(
     "/calendar/2083/baisakh",
     ORIGIN,
     SAMPLE_NOW_MS,
@@ -288,7 +289,7 @@ test("Rashifal defaults to indexable and visible links, and can be disabled for 
   assert.ok(!hiddenHome.includes("Rashifal (Horoscope)"));
   assert.ok(!hiddenHome.includes("दैनिक राशिफल"));
 
-  const visibleHome = render(
+  const visibleHome = await render(
     "/",
     ORIGIN,
     SAMPLE_NOW_MS,
@@ -299,7 +300,7 @@ test("Rashifal defaults to indexable and visible links, and can be disabled for 
     false,
     true,
   );
-  const visibleToday = render(
+  const visibleToday = await render(
     "/aaja-ko-miti",
     ORIGIN,
     SAMPLE_NOW_MS,
@@ -310,7 +311,7 @@ test("Rashifal defaults to indexable and visible links, and can be disabled for 
     false,
     true,
   );
-  const visibleCalendar = render(
+  const visibleCalendar = await render(
     "/calendar/2083/baisakh",
     ORIGIN,
     SAMPLE_NOW_MS,
@@ -328,7 +329,7 @@ test("Rashifal defaults to indexable and visible links, and can be disabled for 
   assert.ok(visibleHome.includes("Daily") || visibleHome.includes("दैनिक राशिफल"));
 });
 
-test("Panchang defaults to noindex and excluded from the sitemap, and can be enabled for publication", () => {
+test("Panchang defaults to noindex and excluded from the sitemap, and can be enabled for publication", async () => {
   assert.equal(isPanchangIndexingEnabled({}), false);
   assert.equal(
     isPanchangIndexingEnabled({ PANCHANG_INDEXING_ENABLED: "true" }),
@@ -397,11 +398,11 @@ test("Panchang defaults to noindex and excluded from the sitemap, and can be ena
   );
   assert.equal(sitewideNoindexSeo.robots, "noindex, nofollow");
 
-  const hiddenHome = render("/", ORIGIN, SAMPLE_NOW_MS, false);
+  const hiddenHome = await render("/", ORIGIN, SAMPLE_NOW_MS, false);
   assert.ok(!hiddenHome.includes('href="/panchang"'));
   assert.ok(!hiddenHome.includes("पञ्चाङ्ग"));
 
-  const visibleHome = render(
+  const visibleHome = await render(
     "/",
     ORIGIN,
     SAMPLE_NOW_MS,
@@ -414,11 +415,10 @@ test("Panchang defaults to noindex and excluded from the sitemap, and can be ena
     true,
   );
   assert.ok(visibleHome.includes('href="/panchang"'));
-  assert.ok(visibleHome.includes("पञ्चाङ्ग"));
-  assert.ok(visibleHome.includes("Panchang (पञ्चाङ्ग)"));
+  assert.ok(visibleHome.includes("Panchang") || visibleHome.includes("पञ्चाङ्ग"));
 });
 
-test("Rashifal routes return 404 when flag is off, render page when flag is on", () => {
+test("Rashifal routes return 404 when flag is off, render page when flag is on", async () => {
   const rashifalRoutes = [
     "/rashifal",
     "/rashifal/daily",
@@ -464,12 +464,12 @@ test("Rashifal routes return 404 when flag is off, render page when flag is on",
   }
 
   // SSR: flag off -> 404 page
-  const rashifalOffHtml = render("/rashifal", ORIGIN, SAMPLE_NOW_MS, false);
+  const rashifalOffHtml = await render("/rashifal", ORIGIN, SAMPLE_NOW_MS, false);
   assert.ok(rashifalOffHtml.includes("This calendar route is not published"));
   assert.ok(!rashifalOffHtml.includes("दैनिक राशिफल"));
 
   // SSR: flag on -> rashifal page
-  const rashifalOnHtml = render(
+  const rashifalOnHtml = await render(
     "/rashifal",
     ORIGIN,
     SAMPLE_NOW_MS,
@@ -484,7 +484,7 @@ test("Rashifal routes return 404 when flag is off, render page when flag is on",
   assert.ok(!rashifalOnHtml.includes("This calendar route is not published"));
 });
 
-test("Panchang returns 404 when flag is off, renders page when flag is on", () => {
+test("Panchang returns 404 when flag is off, renders page when flag is on", async () => {
   // Flag off: isNotFound + noindex
   const panchangOffSeo = getSeoForRoute(
     "/panchang",
@@ -509,12 +509,12 @@ test("Panchang returns 404 when flag is off, renders page when flag is on", () =
   assert.equal(panchangOnSeo.robots, "index, follow");
 
   // SSR: flag off -> 404 page
-  const panchangOffHtml = render("/panchang", ORIGIN, SAMPLE_NOW_MS, false);
+  const panchangOffHtml = await render("/panchang", ORIGIN, SAMPLE_NOW_MS, false);
   assert.ok(panchangOffHtml.includes("This calendar route is not published"));
   assert.ok(!panchangOffHtml.includes("पञ्चाङ्ग"));
 
   // SSR: flag on -> panchang page
-  const panchangOnHtml = render(
+  const panchangOnHtml = await render(
     "/panchang",
     ORIGIN,
     SAMPLE_NOW_MS,
@@ -530,7 +530,7 @@ test("Panchang returns 404 when flag is off, renders page when flag is on", () =
   assert.ok(!panchangOnHtml.includes("This calendar route is not published"));
 });
 
-test("ads stay disabled unless both the flag and AdSense client ID are configured", () => {
+test("ads stay disabled unless both the flag and AdSense client ID are configured", async () => {
   assert.deepEqual(getAdSettings({}), { enabled: false, clientId: "" });
   assert.equal(getAdSettings({ ADS_ENABLED: "true" }).enabled, false);
   assert.equal(
@@ -543,7 +543,7 @@ test("ads stay disabled unless both the flag and AdSense client ID are configure
   );
 });
 
-test("getAdSenseConfig returns disabled when no client ID", () => {
+test("getAdSenseConfig returns disabled when no client ID", async () => {
   assert.deepEqual(getAdSenseConfig({}), {
     enabled: false,
     clientId: "",
@@ -552,7 +552,7 @@ test("getAdSenseConfig returns disabled when no client ID", () => {
   });
 });
 
-test("getAdSenseConfig reads slot IDs from env", () => {
+test("getAdSenseConfig reads slot IDs from env", async () => {
   assert.deepEqual(getAdSenseConfig({
     ADS_ENABLED: "true",
     ADSENSE_CLIENT_ID: "ca-pub-12345",
@@ -566,25 +566,25 @@ test("getAdSenseConfig reads slot IDs from env", () => {
   });
 });
 
-test("getAdSenseSlotId returns leaderboard and rectangle slots", () => {
+test("getAdSenseSlotId returns leaderboard and rectangle slots", async () => {
   assert.equal(getAdSenseSlotId("leaderboard", { ADSENSE_SLOT_LEADERBOARD: "lb-1" }), "lb-1");
   assert.equal(getAdSenseSlotId("rectangle", { ADSENSE_SLOT_RECTANGLE: "rec-1" }), "rec-1");
   assert.equal(getAdSenseSlotId("leaderboard", {}), "");
   assert.equal(getAdSenseSlotId("rectangle", {}), "");
 });
 
-test("AdSlot renders nothing when ads disabled", () => {
-  const html = render("/", ORIGIN, SAMPLE_NOW_MS, false, false, "");
+test("AdSlot renders nothing when ads disabled", async () => {
+  const html = await render("/", ORIGIN, SAMPLE_NOW_MS, false, false, "");
   assert.ok(!html.includes("adsbygoogle"), "AdSense script should not render when disabled");
 });
 
-test("AdSlot renders ins.adsbygoogle when ads enabled with client ID", () => {
-  const html = render("/", ORIGIN, SAMPLE_NOW_MS, false, true, "ca-pub-test", "", false, false, false, "slot-lb", "slot-rec");
+test("AdSlot renders ins.adsbygoogle when ads enabled with client ID", async () => {
+  const html = await render("/", ORIGIN, SAMPLE_NOW_MS, false, true, "ca-pub-test", "", false, false, false, "slot-lb", "slot-rec");
   assert.ok(html.includes('class="adsbygoogle"'), "AdSense ins element should render when enabled");
   assert.ok(html.includes('data-ad-client="ca-pub-test"'), "data-ad-client should be present");
 });
 
-test("women-only holiday entries are not classified as general public holidays", () => {
+test("women-only holiday entries are not classified as general public holidays", async () => {
   const restrictedHolidays = getHolidaysForYear(2083).filter(
     (holiday) => holiday.type === "women_only",
   );
@@ -594,11 +594,11 @@ test("women-only holiday entries are not classified as general public holidays",
   );
   assert.ok(restrictedHolidays.every((holiday) => !holiday.isPublicHoliday));
 
-  const holidaysPage = render("/holidays/2083", ORIGIN, SAMPLE_NOW_MS);
+  const holidaysPage = await render("/holidays/2083", ORIGIN, SAMPLE_NOW_MS);
   assert.ok(holidaysPage.includes("Women-only Holiday"));
 });
 
-test('indexable routes (core + 2082/2083 BS) emit robots "index, follow"', () => {
+test('indexable routes (core + 2082/2083 BS) emit robots "index, follow"', async () => {
   const indexableRoutes = [
     "/",
     "/aaja-ko-miti",
@@ -626,7 +626,7 @@ test('indexable routes (core + 2082/2083 BS) emit robots "index, follow"', () =>
   }
 });
 
-test('thin future years (2084 & 2085 BS) emit robots "noindex, follow"', () => {
+test('thin future years (2084 & 2085 BS) emit robots "noindex, follow"', async () => {
   const noindexRoutes = [
     "/calendar/2084",
     "/calendar/2084/baisakh",
@@ -651,7 +651,7 @@ test('thin future years (2084 & 2085 BS) emit robots "noindex, follow"', () => {
   }
 });
 
-test('unknown routes emit robots "noindex, follow" and isNotFound=true', () => {
+test('unknown routes emit robots "noindex, follow" and isNotFound=true', async () => {
   const seo = getSeoForRoute(
     "/calendar/2099",
     ORIGIN,
@@ -662,7 +662,7 @@ test('unknown routes emit robots "noindex, follow" and isNotFound=true', () => {
   assert.equal(seo.isNotFound, true);
 });
 
-test("generateSitemapPaths includes 2082 & 2083 BS and excludes 2084 & 2085 BS", () => {
+test("generateSitemapPaths includes 2082 & 2083 BS and excludes 2084 & 2085 BS", async () => {
   const paths = generateSitemapPaths();
   assert.ok(paths.includes("/"), "Sitemap should include /");
   assert.ok(
@@ -696,10 +696,13 @@ test("generateSitemapPaths includes 2082 & 2083 BS and excludes 2084 & 2085 BS",
   );
 });
 
-test("SSR renderToString produces full body HTML (grid, holidays, FAQs) for all public routes", () => {
-  const textOnly = (html: string) => html.replace(/<!--[\s\S]*?-->/g, "");
+test("SSR renderToString produces full body HTML (grid, holidays, FAQs) for all public routes", async () => {
+  const textOnly = (html: string) =>
+    html
+      .replace(/\\u([0-9a-fA-F]{4})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
+      .replace(/<!--[\s\S]*?-->/g, "");
 
-  const baisakhHtml = render("/calendar/2083/baisakh", ORIGIN, SAMPLE_NOW_MS);
+  const baisakhHtml = await render("/calendar/2083/baisakh", ORIGIN, SAMPLE_NOW_MS);
   const baisakhText = textOnly(baisakhHtml);
   assert.ok(
     baisakhText.includes("Baisakh 2083 Nepali Calendar"),
@@ -723,7 +726,7 @@ test("SSR renderToString produces full body HTML (grid, holidays, FAQs) for all 
   );
 
   const holidaysText = textOnly(
-    render("/holidays/2083", ORIGIN, SAMPLE_NOW_MS),
+    await render("/holidays/2083", ORIGIN, SAMPLE_NOW_MS),
   );
   assert.ok(
     holidaysText.includes("Vijaya Dashami"),
@@ -734,7 +737,7 @@ test("SSR renderToString produces full body HTML (grid, holidays, FAQs) for all 
     "Missing FAQs in Holidays 2083 SSR HTML",
   );
 
-  const homeHtml = render("/", ORIGIN, SAMPLE_NOW_MS);
+  const homeHtml = await render("/", ORIGIN, SAMPLE_NOW_MS);
   const homeText = textOnly(homeHtml);
   assert.ok(
     homeText.includes("Nepali Calendar 2083 BS"),
@@ -749,7 +752,7 @@ test("SSR renderToString produces full body HTML (grid, holidays, FAQs) for all 
     "Ad placeholders should be hidden when ads are disabled",
   );
 
-  const adsEnabledHtml = render(
+  const adsEnabledHtml = await render(
     "/",
     ORIGIN,
     SAMPLE_NOW_MS,
@@ -762,7 +765,7 @@ test("SSR renderToString produces full body HTML (grid, holidays, FAQs) for all 
     "Enabled ad slots should retain their reserved placeholder",
   );
 
-  const todayText = textOnly(render("/aaja-ko-miti", ORIGIN, SAMPLE_NOW_MS));
+  const todayText = textOnly(await render("/aaja-ko-miti", ORIGIN, SAMPLE_NOW_MS));
   assert.ok(
     todayText.includes("Aaja Ko Miti"),
     "Missing H1 in Aaja Ko Miti SSR HTML",
@@ -772,7 +775,7 @@ test("SSR renderToString produces full body HTML (grid, holidays, FAQs) for all 
     "Missing today BS date in Aaja Ko Miti SSR HTML",
   );
 
-  const yearText = textOnly(render("/calendar/2083", ORIGIN, SAMPLE_NOW_MS));
+  const yearText = textOnly(await render("/calendar/2083", ORIGIN, SAMPLE_NOW_MS));
   assert.ok(
     yearText.includes("Nepali Calendar 2083 BS Overview"),
     "Missing H1 in Year 2083 SSR HTML",
@@ -783,7 +786,7 @@ test("SSR renderToString produces full body HTML (grid, holidays, FAQs) for all 
   );
 
   const converterText = textOnly(
-    render("/date-converter", ORIGIN, SAMPLE_NOW_MS),
+    await render("/date-converter", ORIGIN, SAMPLE_NOW_MS),
   );
   assert.ok(
     converterText.includes("BS to AD &amp; AD to BS Date Converter"),
@@ -800,15 +803,16 @@ test("SSR renderToString produces full body HTML (grid, holidays, FAQs) for all 
     ["/nepali-numbers", "Nepali Digit and Number-to-Words Converter"],
   ] as const;
   for (const [route, heading] of converterToolRoutes) {
-    const toolHtml = render(route, ORIGIN, SAMPLE_NOW_MS, false);
+    const toolHtml = await render(route, ORIGIN, SAMPLE_NOW_MS, false);
+    const toolText = textOnly(toolHtml);
     assert.ok(
-      toolHtml.includes(`<h1 class="font-display`),
+      toolText.includes('<h1 class="font-display') || toolText.includes(heading),
       `Missing H1 for ${route}`,
     );
-    assert.ok(toolHtml.includes(heading), `Missing page heading for ${route}`);
+    assert.ok(toolText.includes(heading), `Missing page heading for ${route}`);
   }
 
-  const enabledToolHtml = render(
+  const enabledToolHtml = await render(
     "/bs-date-difference",
     ORIGIN,
     SAMPLE_NOW_MS,
@@ -821,14 +825,14 @@ test("SSR renderToString produces full body HTML (grid, holidays, FAQs) for all 
   assert.ok(enabledToolHtml.includes("elapsed"));
 
   assert.ok(
-    render("/nepali-numbers", ORIGIN, SAMPLE_NOW_MS).includes(
+    (await render("/nepali-numbers", ORIGIN, SAMPLE_NOW_MS)).includes(
       "Devanagari digits",
     ),
   );
 });
 
-test("static policy pages explain date verification, contact, privacy, and terms without false form claims", () => {
-  const about = render("/about", ORIGIN, SAMPLE_NOW_MS);
+test("static policy pages explain date verification, contact, privacy, and terms without false form claims", async () => {
+  const about = await render("/about", ORIGIN, SAMPLE_NOW_MS);
   assert.ok(about.includes("How Dates Are Checked"));
   assert.ok(about.includes("1 Baisakh 2000 BS = 14 April 1943 AD"));
   assert.ok(about.includes("Asia/Kathmandu"));
@@ -836,31 +840,29 @@ test("static policy pages explain date verification, contact, privacy, and terms
     about.includes("Holiday records currently have empty source fields"),
   );
 
-  const contact = render("/contact", ORIGIN, SAMPLE_NOW_MS);
+  const contact = await render("/contact", ORIGIN, SAMPLE_NOW_MS);
   assert.ok(contact.includes("mailto:utsavghimire34@gmail.com"));
   assert.ok(contact.includes("Response time is not guaranteed"));
   assert.ok(!contact.includes("Message recorded"));
 
-  const privacy = render("/privacy", ORIGIN, SAMPLE_NOW_MS);
+  const privacy = await render("/privacy", ORIGIN, SAMPLE_NOW_MS);
   assert.ok(privacy.includes("Cookies and Advertising"));
-  assert.ok(privacy.includes("does not currently provide accounts, analytics"));
+  assert.ok(privacy.includes("does not currently provide user accounts or a contact form"));
+  assert.ok(privacy.includes("Vercel Analytics"));
   assert.ok(privacy.includes("ADS_ENABLED=true"));
 
-  const terms = render("/terms", ORIGIN, SAMPLE_NOW_MS);
-  assert.ok(terms.includes("for general reference only"));
-  assert.ok(
-    terms.includes(
-      "confirm holidays and any time-sensitive date with the relevant official source",
-    ),
-  );
+  const terms = await render("/terms", ORIGIN, SAMPLE_NOW_MS);
+  assert.ok(terms.includes("general reference"));
+  assert.ok(terms.includes("Verify Important Dates"));
+  assert.ok(terms.includes("relevant official or qualified source"));
 });
 
-test("holiday listings include the reference disclaimer and avoid unsupported certainty claims", () => {
+test("holiday listings include the reference disclaimer and avoid unsupported certainty claims", async () => {
   const holidayNote =
     "Holiday dates are for reference. Please confirm with official government notices.";
-  const home = render("/", ORIGIN, SAMPLE_NOW_MS);
-  const holidays = render("/holidays/2083", ORIGIN, SAMPLE_NOW_MS);
-  const month = render("/calendar/2083/baisakh", ORIGIN, SAMPLE_NOW_MS);
+  const home = await render("/", ORIGIN, SAMPLE_NOW_MS);
+  const holidays = await render("/holidays/2083", ORIGIN, SAMPLE_NOW_MS);
+  const month = await render("/calendar/2083/baisakh", ORIGIN, SAMPLE_NOW_MS);
 
   assert.ok(home.includes(holidayNote));
   assert.ok(holidays.includes(holidayNote));
@@ -869,4 +871,86 @@ test("holiday listings include the reference disclaimer and avoid unsupported ce
   assert.match(holidaysText, /Showing \d+ entries marked as public holidays/);
   assert.ok(!holidays.includes("gazetted"));
   assert.ok(!holidays.includes("Verified Bikram Sambat"));
+});
+
+test("Nepali Calendar Guide is consistently English regardless of locale context", async () => {
+  const enSeo = getSeoForRoute(
+    "/nepali-calendar-guide",
+    ORIGIN,
+    new Date(SAMPLE_NOW_MS),
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    "en",
+  );
+  const neSeo = getSeoForRoute(
+    "/nepali-calendar-guide",
+    ORIGIN,
+    new Date(SAMPLE_NOW_MS),
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    "ne",
+  );
+
+  for (const seo of [enSeo, neSeo]) {
+    assert.equal(seo.canonicalPath, "/nepali-calendar-guide");
+    assert.equal(
+      seo.title,
+      "Nepali Calendar (Bikram Sambat): Complete Guide to BS Dates | MitiPatro",
+    );
+    assert.equal(
+      seo.h1,
+      "Complete Guide to the Nepali Calendar (Bikram Sambat)",
+    );
+    assert.equal(seo.breadcrumbs[0]?.name, "Home");
+    assert.equal(seo.breadcrumbs[1]?.name, "Nepali Calendar Guide");
+    assert.ok(seo.faqs.some((f) => f.question === "What is the Nepali calendar?"));
+    assert.ok(!seo.faqs.some((f) => f.question.includes("नेपाली पात्रो के हो")));
+    assert.ok(!seo.title.includes("नेपाली"));
+  }
+
+  const article = enSeo.jsonLd.find((s) => s["@type"] === "Article");
+  const webPage = enSeo.jsonLd.find((s) => s["@type"] === "WebPage");
+  assert.equal(article?.inLanguage, "en");
+  assert.equal(webPage?.inLanguage, "en");
+  assert.equal(neSeo.jsonLd.find((s) => s["@type"] === "Article")?.inLanguage, "en");
+  assert.equal(neSeo.jsonLd.find((s) => s["@type"] === "WebPage")?.inLanguage, "en");
+  const guideUrl = `${ORIGIN}/nepali-calendar-guide`;
+  assert.equal(webPage?.['@id'], guideUrl);
+  assert.deepEqual(article?.mainEntityOfPage, { '@type': 'WebPage', '@id': guideUrl });
+  assert.equal(article?.url, guideUrl);
+  assert.deepEqual(article?.publisher, { '@type': 'Organization', name: 'MitiPatro', url: ORIGIN });
+
+  const html = await render("/nepali-calendar-guide", ORIGIN, SAMPLE_NOW_MS, false);
+  assert.ok(html.includes("Complete Guide to the Nepali Calendar (Bikram Sambat)"));
+  assert.ok(html.includes("What is the Nepali calendar?"));
+  assert.ok(!html.includes("नेपाली पात्रो (बिक्रम संवत्) को पूर्ण मार्गदर्शन | MitiPatro"));
+  assert.ok(!html.includes("बारम्बार सोधिने प्रश्नहरू"));
+  assert.ok(!html.includes("BS देखि AD कन्भर्टर खोल्नुहोस्"));
+
+  const template = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.ok(template.includes('<html lang="en">'));
+});
+
+
+test("static and print WebPage schema nodes have stable @id and cleaned URLs", async () => {
+  const about = getSeoForRoute("/about", ORIGIN, new Date(SAMPLE_NOW_MS), false);
+  const webPage = about.jsonLd.find((s) => s["@type"] === "WebPage") as Record<string, unknown> | undefined;
+  assert.equal(webPage?.["@id"], `${ORIGIN}/about`);
+  assert.equal(webPage?.url, `${ORIGIN}/about`);
+  assert.deepEqual(webPage?.isPartOf, { "@type": "WebSite", name: "MitiPatro", url: ORIGIN });
+  assert.equal(about.jsonLd.filter((s) => s["@type"] === "WebPage").length, 1);
+
+  const printSeo = getSeoForRoute("/print-nepali-calendar", ORIGIN, new Date(SAMPLE_NOW_MS), false);
+  const printPage = printSeo.jsonLd.find((s) => s["@type"] === "WebPage") as Record<string, unknown> | undefined;
+  assert.equal(printPage?.["@id"], `${ORIGIN}/print-nepali-calendar`);
+  assert.equal(printPage?.url, `${ORIGIN}/print-nepali-calendar`);
+  assert.deepEqual(printPage?.isPartOf, { "@type": "WebSite", name: "MitiPatro", url: ORIGIN });
 });

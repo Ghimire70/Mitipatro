@@ -290,15 +290,15 @@ test('sitemap includes daily, weekly, monthly, and all individual Rashi URLs', (
   }
 });
 
-test('SSR renderToString produces full body HTML for daily Rashifal page', () => {
+test('SSR renderToString produces full body HTML for daily Rashifal page', async () => {
   // Gate off by default -> 404 page (not published)
-  const gateOffHtml = render('/rashifal', ORIGIN, SAMPLE_NOW_MS);
+  const gateOffHtml = await render('/rashifal', ORIGIN, SAMPLE_NOW_MS);
   assert.ok(gateOffHtml.includes('This calendar route is not published'), 'Missing 404 heading when gate is off');
   assert.ok(!gateOffHtml.includes('Mesha'), 'No rashi cards when gate is off');
   assert.ok(!gateOffHtml.includes('Daily Rashifal'), 'No daily rashifal heading when gate is off');
 
   // Gate on -> daily readings shown (SSR defaults to EN locale; editorial readings are Nepali-only so unavailable state is expected in EN)
-  const gateOnHtml = render('/rashifal', ORIGIN, SAMPLE_NOW_MS, false, false, '', '', false, true);
+  const gateOnHtml = await render('/rashifal', ORIGIN, SAMPLE_NOW_MS, false, false, '', '', false, true);
   assert.ok(gateOnHtml.includes('Daily Rashifal') || gateOnHtml.includes('दैनिक राशिफल'), 'Missing Daily heading in SSR');
   assert.ok(gateOnHtml.includes('entertainment and reference'), 'Missing English disclaimer when gate is on');
   assert.ok(gateOnHtml.includes('Mesha') || gateOnHtml.includes('मेष'), 'Missing Mesha card in SSR');

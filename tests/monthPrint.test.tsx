@@ -17,7 +17,7 @@ test('monthly calendar renders a print action and a printable month view', () =>
   );
 
   assert.match(html, /aria-label="Print Kartik 2083 BS calendar"/);
-  assert.match(html, />Print calendar<\/button>/);
+  assert.match(html, /<span class="sr-only">Print calendar<\/span><\/button>/);
   assert.match(html, /class="print-month-page/);
   assert.match(html, /class="print-calendar"/);
   assert.match(html, /Kartik 2083 Nepali Calendar/);

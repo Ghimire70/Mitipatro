@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { useLocale } from '../../contexts/LocaleContext';
-import { formatLocaleNumber } from '../../lib/i18n/format';
+import { formatDigits, formatLocaleNumber, formatLocaleYear } from '../../lib/i18n/format';
 import { RASHIS, getRashiById, type RashiId, type RashiMeta, type HoroscopeRecord } from '../../lib/rashifal';
 import {
   computeRashifalEngine,
@@ -56,17 +56,16 @@ export const RasifalSection: React.FC<RasifalSectionProps> = ({ nowMs, onNavigat
   }, [bsYear, bsMonth, bsDay, moonRashiIndex, selectedRashiId]);
 
   const activeRashi: RashiMeta = RASHIS.find((r) => r.id === selectedRashiId) || RASHIS[0];
-  // Weekly/daily editorial text is Nepali-only in lib/rashifal; never render it inside English mode.
 
   const periodTitle = t('routes.rashifalPeriod.daily');
-  const coverageLabel = `${engineResult.adYear}-${String(engineResult.adMonth).padStart(2, '0')}-${String(engineResult.adDay).padStart(2, '0')}`;
+  const coverageLabel = `${formatLocaleYear(engineResult.adYear, locale)}-${formatDigits(String(engineResult.adMonth).padStart(2, '0'), locale)}-${formatDigits(String(engineResult.adDay).padStart(2, '0'), locale)}`;
 
   const rashiDetailUrl = `/rashifal/${activeRashi.id}`;
 
   return (
     <section
       aria-labelledby="rasifal-section-heading"
-      className="rounded-xl border border-stone-200 bg-white p-6 shadow-xs sm:p-8"
+      className="min-w-0 max-w-full overflow-hidden rounded-xl border border-[#E9DED7] bg-white p-6 shadow-xs sm:p-8"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-stone-200 pb-5">
         <div className="min-w-0">
@@ -84,8 +83,8 @@ export const RasifalSection: React.FC<RasifalSectionProps> = ({ nowMs, onNavigat
           </h2>
           <p className="mt-1 text-sm text-[#514541]">
             {locale === 'ne'
-              ? `${today.bs.monthNameNe} ${formatLocaleNumber(today.bs.day, locale)}, ${formatLocaleNumber(today.bs.year, locale)} ${t('kundali.match.dateSystem.bs')}`
-              : `${today.bs.monthNameEn} ${formatLocaleNumber(today.bs.day, locale)}, ${formatLocaleNumber(today.bs.year, locale)} ${t('kundali.match.dateSystem.bs')}`}
+              ? `${today.bs.monthNameNe} ${formatLocaleNumber(today.bs.day, locale, { useGrouping: false })}, ${formatLocaleYear(today.bs.year, locale)} ${t('kundali.match.dateSystem.bs')}`
+              : `${today.bs.monthNameEn} ${formatLocaleNumber(today.bs.day, locale, { useGrouping: false })}, ${formatLocaleYear(today.bs.year, locale)} ${t('kundali.match.dateSystem.bs')}`}
           </p>
         </div>
 
@@ -125,16 +124,21 @@ export const RasifalSection: React.FC<RasifalSectionProps> = ({ nowMs, onNavigat
           </a>
         </div>
 
-        {reading && locale === 'ne' ? (
-          <div className="mt-4 space-y-4">
+        {reading ? (
+          <div className="mt-4 min-w-0 max-w-full space-y-3 break-words [overflow-wrap:anywhere]">
             <p className="text-base leading-relaxed text-[#241D1B] font-sans">
-              {reading.textNe}
+              {locale === 'en' && reading.textEn?.trim() ? reading.textEn : reading.textNe}
             </p>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+              <span className="font-semibold text-[#241D1B]">{t('routes.rashifalLuckyColor')}:</span>
+              <span className="font-medium text-[#A52D25]">{locale === 'en' && reading.luckyColorEn?.trim() ? reading.luckyColorEn : reading.luckyColorNe?.trim() ? reading.luckyColorNe : t('common.notAvailable')}</span>
+              <span className="font-semibold text-[#241D1B]">{t('routes.rashifalLuckyNumber')}:</span>
+              <span className="font-medium text-[#A52D25]">{reading.luckyNumber !== undefined && Number.isFinite(Number(reading.luckyNumber)) ? formatLocaleNumber(Number(reading.luckyNumber), locale, { useGrouping: false }) : t('common.notAvailable')}</span>
+            </div>
           </div>
         ) : (
-          <div className="mt-4 rounded-md border border-[#E9DED7] bg-white p-4 text-sm text-[#514541]">
+          <div className="mt-4 min-w-0 max-w-full rounded-md border border-[#E9DED7] bg-white p-4 text-sm text-[#514541] break-words">
             <p className="font-medium text-[#241D1B]">{t('routes.rashifalEditorialUnavailable')}</p>
-            <p className="mt-1 text-xs text-[#514541]">{t('routes.rashifalNoPrediction')}</p>
           </div>
         )}
       </div>

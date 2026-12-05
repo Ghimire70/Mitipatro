@@ -29,12 +29,12 @@ export const AshtaKootaTable: React.FC<AshtaKootaTableProps> = ({ result }) => {
   const { locale, t } = useLocale();
 
   return (
-    <section className="surface-raised min-w-0 p-6" aria-labelledby="ashta-koota-heading">
+    <section className="surface-raised min-w-0 max-w-full overflow-hidden p-6" aria-labelledby="ashta-koota-heading">
       <h2 id="ashta-koota-heading" className="font-display text-xl font-semibold text-[#241D1B]">
         {t('kundali.match.kootaTitle')}
       </h2>
 
-      <table className="mt-4 w-full border-collapse text-sm">
+      <table className="mt-4 w-full max-w-full table-fixed border-collapse text-sm">
         <caption className="sr-only">{t('kundali.match.kootaTitle')}</caption>
         <tbody>
           {result.kootas.map((koota) => {
@@ -46,7 +46,7 @@ export const AshtaKootaTable: React.FC<AshtaKootaTableProps> = ({ result }) => {
             const maxLabel = formatLocaleNumber(koota.maxPoints, locale, { useGrouping: false });
             return (
               <tr key={koota.id} className="border-t border-[#E9DED7] first:border-t-0">
-                <th scope="row" className="w-2/5 py-3 pr-3 text-left font-semibold text-[#241D1B]">
+                <th scope="row" className="min-w-0 w-2/5 py-3 pr-3 text-left font-semibold break-words text-[#241D1B]">
                   {t(KOOTA_LABEL[koota.id])}
                 </th>
                 <td className="py-3">
@@ -57,7 +57,7 @@ export const AshtaKootaTable: React.FC<AshtaKootaTableProps> = ({ result }) => {
                     />
                   </div>
                 </td>
-                <td className="w-24 py-3 pl-3 text-right tabular-nums text-[#514541]">
+                <td className="w-24 min-w-0 py-3 pl-3 text-right tabular-nums text-[#514541]">
                   {t('kundali.match.pointsOf', { points: pointsLabel, max: maxLabel })}
                 </td>
               </tr>

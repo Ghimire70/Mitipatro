@@ -3,7 +3,6 @@ import { ArrowRight, CalendarDays, Printer, Sparkles } from 'lucide-react';
 import { BS_MONTHS } from '../../lib/bsData';
 import type { FaqItem } from '../../lib/seo';
 import { FaqSection } from '../components/FaqSection';
-import { useLocale } from '../../contexts/LocaleContext';
 
 interface NepaliCalendarGuidePageProps {
   faqs: FaqItem[];
@@ -56,19 +55,6 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
   faqs,
   onNavigate,
 }) => {
-  const { locale } = useLocale();
-  const ne = locale === 'ne';
-  const neFaqs: FaqItem[] = [
-    { question: 'नेपाली पात्रो के हो?', answer: 'नेपाली पात्रो, जसलाई बिक्रम संवत् (BS) वा नेपाल बिक्रम संवत् भनिन्छ, नेपालको नागरिक पात्रो हो। यो सौर पात्रो हो जसको नयाँ वर्ष मध्य-अप्रिलमा १ बैशाखबाट सुरु हुन्छ र ग्रेगोरियन पात्रोभन्दा लगभग ५६ देखि ५७ वर्ष अगाडि हुन्छ।' },
-    { question: 'बिक्रम संवत् के हो?', answer: 'बिक्रम संवत् (BS), जसलाई विक्रम सम्वत् पनि भनिन्छ, नेपालमा प्रयोग हुने हिन्दू सौर पात्रो संवत् हो। BS को पूरा रूप बिक्रम संवत् हो।' },
-    { question: 'नेपाली पात्रोमा कति महिना हुन्छन्?', answer: 'नेपाली पात्रोमा बाह्र महिना हुन्छन् — बैशाखदेखि चैतसम्म।' },
-    { question: 'नेपाली महिनामा दिन संख्या किन फरक हुन्छ?', answer: 'बिक्रम संवत् सौर पात्रो भएकाले सूर्यको संक्रमणका आधारमा महिनाको लम्बाइ लगभग २९ देखि ३२ दिनसम्म फरक हुन्छ। सामान्य वर्षमा ३६५ दिन र अधिवर्षमा ३६६ दिन हुन्छन्।' },
-    { question: 'नेपाली नयाँ वर्ष कहिले सुरु हुन्छ?', answer: 'नेपाली नयाँ वर्ष १ बैशाखबाट सुरु हुन्छ, जुन ग्रेगोरियन पात्रोमा प्रायः १३ वा १४ अप्रिलमा पर्छ। उदाहरणका लागि, १ बैशाख २०८३ BS = १४ अप्रिल २०२६ AD।' },
-    { question: 'BS देखि AD वा AD देखि BS कसरी रूपान्तरण गर्ने?', answer: 'MitiPatro को BS देखि AD कन्भर्टर प्रयोग गर्नुहोस्, जसको आधार १ बैशाख २००० BS = १४ अप्रिल १९४३ AD हो र यसले २०००–२०९० BS समर्थन गर्छ। उदाहरणका लागि, १४ अप्रिल २०२६ AD = १ बैशाख २०८३ BS।' },
-    { question: 'नेपाली पात्रो सौर हो वा चन्द्र?', answer: 'नेपालको नागरिक पात्रो सौर हो, तर परम्परागत धार्मिक अवसरहरू प्रायः तिथि र नक्षत्र जस्ता चन्द्र स्थितिमा आधारित हुन्छन्।' },
-    { question: 'नेपाली पात्रो र पञ्चाङ्गमा के फरक छ?', answer: 'पात्रो परम्परागत छापिएको नेपाली पञ्जिका हो, जबकि पञ्चाङ्ग तिथि, नक्षत्र, योग, करण आदि दैनिक विवरण दिने पञ्जिका हो।' },
-    { question: 'तिथि के हो?', answer: 'तिथि चन्द्र दिनको एक तीसौं भाग हो, जुन व्रत, पर्व तथा शुभ/निषेध समय निर्धारणमा प्रयोग हुन्छ। यसलाई शुक्ल पक्ष र कृष्ण पक्षमा विभाजित गरिन्छ।' },
-  ];
   const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
@@ -86,11 +72,11 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
           Home
         </a>
         <span className="mx-2">/</span>
-        <span className="text-[#241D1B]">{ne ? 'नेपाली पात्रो मार्गदर्शन' : 'Nepali Calendar Guide'}</span>
+        <span className="text-[#241D1B]">Nepali Calendar Guide</span>
       </nav>
 
       <h1 className="mt-4 font-display text-3xl font-semibold tracking-tight text-[#241D1B] sm:text-4xl">
-        {ne ? 'नेपाली पात्रो (बिक्रम संवत्) को पूर्ण मार्गदर्शन' : 'Complete Guide to the Nepali Calendar (Bikram Sambat)'}
+        Complete Guide to the Nepali Calendar (Bikram Sambat)
       </h1>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#514541]">
         What the Bikram Sambat is, how its twelve months work, how it compares with the Gregorian
@@ -408,7 +394,7 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
             onClick={(e) => handleLink(e, '/date-converter')}
             className="inline-flex min-h-[48px] items-center gap-2 rounded-md bg-[#A52D25] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#8F221B]"
           >
-            {ne ? 'BS देखि AD कन्भर्टर खोल्नुहोस्' : 'Open the BS to AD Converter'} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            Open the BS to AD Converter <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </section>
@@ -495,7 +481,7 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
             onClick={(e) => handleLink(e, '/festivals/2083')}
             className="inline-flex min-h-[48px] items-center gap-2 rounded-md border border-[#A52D25] px-5 py-3 text-sm font-semibold text-[#A52D25] transition-colors hover:bg-[#F8F3ED]"
           >
-            {ne ? '२०८३ BS का चाडपर्व हेर्नुहोस्' : 'Browse Festivals for 2083 BS'} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            Browse Festivals for 2083 BS <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </section>
@@ -603,7 +589,7 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
             onClick={(e) => handleLink(e, '/print-nepali-calendar')}
             className="inline-flex min-h-[48px] items-center gap-2 rounded-md border border-[#A52D25] px-5 py-3 text-sm font-semibold text-[#A52D25] transition-colors hover:bg-[#F8F3ED]"
           >
-            {ne ? 'प्रिन्ट नेपाली पात्रो खोल्नुहोस्' : 'Open the Print Nepali Calendar'} <Printer className="h-4 w-4" aria-hidden="true" />
+            Open the Print Nepali Calendar <Printer className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </section>
@@ -649,7 +635,7 @@ export const NepaliCalendarGuidePage: React.FC<NepaliCalendarGuidePageProps> = (
 
       {/* H2: Frequently Asked Questions */}
       <section aria-labelledby="guide-faq" className="mt-12">
-        <FaqSection heading={ne ? 'बारम्बार सोधिने प्रश्नहरू' : 'Frequently Asked Questions'} faqs={ne ? neFaqs : faqs} />
+        <FaqSection heading="Frequently Asked Questions" faqs={faqs} />
       </section>
 
       {/* H2: Why the BS–AD offset changes */}

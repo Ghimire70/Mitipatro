@@ -18,10 +18,13 @@ export interface RashifalReading {
   position: number;
   variant: RashifalVariant;
   textNe: string;
+  /** Original-editorial English translation of textNe; not a verified astrological prediction. */
+  textEn?: string;
   source: string;
   approved: boolean;
   updatedAt?: string;
   luckyColorNe?: string;
+  luckyColorEn?: string;
   luckyNumber?: number | string;
 }
 
@@ -39,7 +42,10 @@ export const RASHIFAL_READINGS: RashifalReading[] = [
     approved: true,
     updatedAt: "2026-11-21",
     luckyColorNe: "रातो",
+    luckyColorEn: "Red",
     luckyNumber: 9,
+    textEn:
+      "Focus on your priorities today. Clarifying your plan before starting new work will make things easier.",
   },
   {
     position: 1,
@@ -66,7 +72,10 @@ export const RASHIFAL_READINGS: RashifalReading[] = [
     approved: true,
     updatedAt: "2026-11-21",
     luckyColorNe: "सेतो",
+    luckyColorEn: "White",
     luckyNumber: 6,
+    textEn:
+      "Think through financial and family matters before making decisions. Prioritizing savings over unnecessary expenses will be better.",
   },
   {
     position: 2,
@@ -93,7 +102,10 @@ export const RASHIFAL_READINGS: RashifalReading[] = [
     approved: true,
     updatedAt: "2026-11-21",
     luckyColorNe: "हरियो",
+    luckyColorEn: "Green",
     luckyNumber: 5,
+    textEn:
+      "Set aside time today for conversation and exchange of ideas. Keeping your words clear will help reduce misunderstandings.",
   },
   {
     position: 3,
@@ -120,7 +132,10 @@ export const RASHIFAL_READINGS: RashifalReading[] = [
     approved: true,
     updatedAt: "2026-11-21",
     luckyColorNe: "दूधिया सेतो",
+    luckyColorEn: "Milky white",
     luckyNumber: 2,
+    textEn:
+      "Give some time to your family and personal life. Time spent in a peaceful environment can lighten the mind.",
   },
   {
     position: 4,
@@ -147,7 +162,10 @@ export const RASHIFAL_READINGS: RashifalReading[] = [
     approved: true,
     updatedAt: "2026-11-21",
     luckyColorNe: "पहेंलो",
+    luckyColorEn: "Yellow",
     luckyNumber: 1,
+    textEn:
+      "Trust your creative thinking and abilities. Listening to others’ suggestions while moving forward with new ideas will be useful.",
   },
   {
     position: 5,
@@ -174,7 +192,10 @@ export const RASHIFAL_READINGS: RashifalReading[] = [
     approved: true,
     updatedAt: "2026-11-21",
     luckyColorNe: "गाढा हरियो",
+    luckyColorEn: "Dark green",
     luckyNumber: 5,
+    textEn:
+      "Try to complete unfinished work gradually. Time management and regularity can make today’s work easier.",
   },
   {
     position: 6,
@@ -201,7 +222,10 @@ export const RASHIFAL_READINGS: RashifalReading[] = [
     approved: true,
     updatedAt: "2026-11-21",
     luckyColorNe: "गुलाबी",
+    luckyColorEn: "Pink",
     luckyNumber: 7,
+    textEn:
+      "Give importance to mutual understanding in relationships and partnerships. When making decisions, listening to both sides will be good.",
   },
   {
     position: 7,
@@ -228,7 +252,10 @@ export const RASHIFAL_READINGS: RashifalReading[] = [
     approved: true,
     updatedAt: "2026-11-21",
     luckyColorNe: "रातो वा मरुन",
+    luckyColorEn: "Red or maroon",
     luckyNumber: 9,
+    textEn:
+      "Do not rush important decisions. If any matter is unclear, proceeding only after getting more information will be appropriate.",
   },
   {
     position: 8,
@@ -255,7 +282,10 @@ export const RASHIFAL_READINGS: RashifalReading[] = [
     approved: true,
     updatedAt: "2026-11-21",
     luckyColorNe: "पहेंलो",
+    luckyColorEn: "Yellow",
     luckyNumber: 3,
+    textEn:
+      "Look for opportunities to learn new things and expand your knowledge. A different perspective can reveal a new solution to any problem.",
   },
   {
     position: 9,
@@ -282,7 +312,10 @@ export const RASHIFAL_READINGS: RashifalReading[] = [
     approved: true,
     updatedAt: "2026-11-21",
     luckyColorNe: "नीलो",
+    luckyColorEn: "Blue",
     luckyNumber: 8,
+    textEn:
+      "Organize work and responsibilities by priority. Continuous effort will help move important work forward.",
   },
   {
     position: 10,
@@ -309,7 +342,10 @@ export const RASHIFAL_READINGS: RashifalReading[] = [
     approved: true,
     updatedAt: "2026-11-21",
     luckyColorNe: "आसमानी नीलो",
+    luckyColorEn: "Sky blue",
     luckyNumber: 8,
+    textEn:
+      "Set aside time for friendship and social relationships. Sharing ideas with others can help you identify new possibilities.",
   },
   {
     position: 11,
@@ -336,7 +372,10 @@ export const RASHIFAL_READINGS: RashifalReading[] = [
     approved: true,
     updatedAt: "2026-11-21",
     luckyColorNe: "पहेंलो वा केसरिया",
+    luckyColorEn: "Yellow or saffron",
     luckyNumber: 3,
+    textEn:
+      "Give importance today to your rest and mental peace as well. Keep work balanced by not taking on more responsibility than needed.",
   },
   {
     position: 12,

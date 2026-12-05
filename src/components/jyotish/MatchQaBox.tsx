@@ -32,7 +32,7 @@ export const MatchQaBox: React.FC<MatchQaBoxProps> = ({ history, asking, error, 
   ];
 
   return (
-    <section className="surface-raised min-w-0 p-6" aria-labelledby="match-qa-heading">
+    <section className="surface-raised min-w-0 max-w-full p-6" aria-labelledby="match-qa-heading">
       <h2 id="match-qa-heading" className="font-display text-xl font-semibold text-[#241D1B]">
         {t('kundali.match.qaTitle')}
       </h2>

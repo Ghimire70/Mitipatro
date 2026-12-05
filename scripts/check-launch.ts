@@ -25,10 +25,10 @@ const canonicalUrls = sitemapPaths.map((route) => {
 });
 const sitemapXml = generateSitemapXml(siteUrl, new Date(), converterToolsIndexingEnabled);
 const sitemapUrls = [...sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-const contactHtml = render('/contact', siteUrl, Date.now(), false);
-const homeHtml = render('/', siteUrl, Date.now(), false);
-const aajaKoMitiHtml = render('/aaja-ko-miti', siteUrl, Date.now(), false);
-const dateConverterHtml = render('/date-converter', siteUrl, Date.now(), false);
+const contactHtml = await render('/contact', siteUrl, Date.now(), false);
+const homeHtml = await render('/', siteUrl, Date.now(), false);
+const aajaKoMitiHtml = await render('/aaja-ko-miti', siteUrl, Date.now(), false);
+const dateConverterHtml = await render('/date-converter', siteUrl, Date.now(), false);
 
 // SEO meta checks: title and description present on key routes
 const seoRoutes = ['/', '/aaja-ko-miti', '/date-converter'];

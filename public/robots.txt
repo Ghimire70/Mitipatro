@@ -1,4 +1,4 @@
 User-agent: *
-Allow: /
+Disallow: /
 
-Sitemap: https://mitipatro.nepsof.com/sitemap.xml
+Sitemap: http://localhost:3000/sitemap.xml
