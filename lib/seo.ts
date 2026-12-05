@@ -15,6 +15,7 @@ import {
 import { getHolidaysForMonth, getHolidaysForYear } from './holidays';
 import { getEventsForYear } from './eventService';
 import { RASHIS, getRashiById } from './rashifal';
+import { getBlogIndexSeo, getBlogPostSeo, getBlogSitemapPaths } from './blog/seo';
 
 export interface FaqItem {
   question: string;
@@ -150,6 +151,7 @@ function getRouteSeo(
   jyotishIndexingEnabled = false,
   nepaliCalendarGuideIndexingEnabled = true,
   locale: 'en' | 'ne' = 'en',
+  blogIndexingEnabled = false,
 ): PageSeoData {
   const cleanPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
   const today = getTodayNepal(now);
@@ -232,15 +234,21 @@ function getRouteSeo(
       description,
       canonicalPath: '/',
       robots: 'index, follow',
-      h1: `Nepali Calendar ${today.bs.year} BS (${today.bs.monthNameEn})`,
+      h1: `Nepali Calendar ${today.bs.year} BS – Today's Date`,
       breadcrumbs,
       faqs,
       jsonLd: buildJsonLd(baseUrl, breadcrumbs, faqs, [
         {
           '@context': 'https://schema.org',
+          '@type': 'Organization',
+          name: 'MitiPatro',
+          url: baseUrl.replace(/\/+$/, ''),
+        },
+        {
+          '@context': 'https://schema.org',
           '@type': 'WebSite',
           name: 'MitiPatro',
-          url: baseUrl,
+          url: baseUrl.replace(/\/+$/, ''),
         },
       ]),
     };
@@ -585,6 +593,7 @@ function getRouteSeo(
       { name: 'Home', path: '/' },
       { name: info.h1, path: cleanPath },
     ];
+    const pageUrl = `${baseUrl.replace(/\/+$/, '')}${cleanPath}`;
     return {
       title: info.title,
       description: info.desc,
@@ -593,7 +602,17 @@ function getRouteSeo(
       h1: info.h1,
       breadcrumbs,
       faqs: [],
-      jsonLd: buildJsonLd(baseUrl, breadcrumbs, []),
+      jsonLd: buildJsonLd(baseUrl, breadcrumbs, [], [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          '@id': pageUrl,
+          name: info.title,
+          description: info.desc,
+          url: pageUrl,
+          isPartOf: { '@type': 'WebSite', name: 'MitiPatro', url: baseUrl.replace(/\/+$/, '') },
+        },
+      ]),
     };
   }
 
@@ -985,6 +1004,7 @@ function getRouteSeo(
         answer: 'Yes, the calendars display month names, day names, and holiday names in both English and Devanagari (Nepali) script. Numbers can be shown in Arabic or Devanagari digits.',
       },
     ];
+    const printUrl = `${baseUrl.replace(/\/+$/, '')}/print-nepali-calendar`;
     return {
       title,
       description,
@@ -997,9 +1017,11 @@ function getRouteSeo(
         {
           '@context': 'https://schema.org',
           '@type': 'WebPage',
+          '@id': printUrl,
           name: `Print Nepali Calendar ${currentYear} BS`,
           description: `Free printable Nepali (Bikram Sambat) calendar for ${currentYear} BS with all 12 months, holidays, and Gregorian date equivalents.`,
-          url: `${baseUrl.replace(/\/+$/, '')}/print-nepali-calendar`,
+          url: printUrl,
+          isPartOf: { '@type': 'WebSite', name: 'MitiPatro', url: baseUrl.replace(/\/+$/, '') },
         },
       ]),
     };
@@ -1007,29 +1029,15 @@ function getRouteSeo(
 
   // Complete Guide to the Nepali Calendar (Bikram Sambat): /nepali-calendar-guide
   if (cleanPath === '/nepali-calendar-guide') {
-    const isNe = locale === 'ne';
-    const title = isNe
-      ? 'नेपाली पात्रो (बिक्रम संवत्): BS मितिको पूर्ण मार्गदर्शन | MitiPatro'
-      : 'Nepali Calendar (Bikram Sambat): Complete Guide to BS Dates | MitiPatro';
-    const description = isNe
-      ? 'नेपाली पात्रो (बिक्रम संवत्), यसका १२ महिना, मिति रूपान्तरण, इतिहास, चाडपर्व र परम्परागत पात्रो प्रणालीबारे जान्नुहोस्।'
-      : 'Explore the Nepali Calendar (Bikram Sambat), its 12 months, date conversion, history, festivals and traditional calendar system.';
+    const title = 'Nepali Calendar (Bikram Sambat): Complete Guide to BS Dates | MitiPatro';
+    const description =
+      'Explore the Nepali Calendar (Bikram Sambat), its 12 months, date conversion, history, festivals and traditional calendar system.';
     const guideUrl = `${baseUrl.replace(/\/+$/, '')}/nepali-calendar-guide`;
     const breadcrumbs: BreadcrumbItem[] = [
-      { name: isNe ? 'गृहपृष्ठ' : 'Home', path: '/' },
-      { name: isNe ? 'नेपाली पात्रो मार्गदर्शन' : 'Nepali Calendar Guide', path: '/nepali-calendar-guide' },
+      { name: 'Home', path: '/' },
+      { name: 'Nepali Calendar Guide', path: '/nepali-calendar-guide' },
     ];
-    const faqs: FaqItem[] = isNe ? [
-      { question: 'नेपाली पात्रो के हो?', answer: 'नेपाली पात्रो, जसलाई बिक्रम संवत् (BS) वा नेपाल बिक्रम संवत् भनिन्छ, नेपालको नागरिक पात्रो हो। यो सौर पात्रो हो जसको नयाँ वर्ष मध्य-अप्रिलमा १ बैशाखबाट सुरु हुन्छ र ग्रेगोरियन पात्रोभन्दा लगभग ५६ देखि ५७ वर्ष अगाडि हुन्छ।' },
-      { question: 'बिक्रम संवत् के हो?', answer: 'बिक्रम संवत् (BS), जसलाई विक्रम सम्वत् पनि भनिन्छ, नेपालमा प्रयोग हुने हिन्दू सौर पात्रो संवत् हो। BS को पूरा रूप बिक्रम संवत् हो।' },
-      { question: 'नेपाली पात्रोमा कति महिना हुन्छन्?', answer: 'नेपाली पात्रोमा बाह्र महिना हुन्छन् — बैशाखदेखि चैतसम्म।' },
-      { question: 'नेपाली महिनामा दिन संख्या किन फरक हुन्छ?', answer: 'बिक्रम संवत् सौर पात्रो भएकाले सूर्यको संक्रमणका आधारमा महिनाको लम्बाइ लगभग २९ देखि ३२ दिनसम्म फरक हुन्छ। सामान्य वर्षमा ३६५ दिन र अधिवर्षमा ३६६ दिन हुन्छन्।' },
-      { question: 'नेपाली नयाँ वर्ष कहिले सुरु हुन्छ?', answer: 'नेपाली नयाँ वर्ष १ बैशाखबाट सुरु हुन्छ, जुन ग्रेगोरियन पात्रोमा प्रायः १३ वा १४ अप्रिलमा पर्छ। उदाहरणका लागि, १ बैशाख २०८३ BS = १४ अप्रिल २०२६ AD।' },
-      { question: 'BS देखि AD वा AD देखि BS कसरी रूपान्तरण गर्ने?', answer: 'MitiPatro को BS देखि AD कन्भर्टर प्रयोग गर्नुहोस्, जसको आधार १ बैशाख २००० BS = १४ अप्रिल १९४३ AD हो र यसले २०००–२०९० BS समर्थन गर्छ। उदाहरणका लागि, १४ अप्रिल २०२६ AD = १ बैशाख २०८३ BS।' },
-      { question: 'नेपाली पात्रो सौर हो वा चन्द्र?', answer: 'नेपालको नागरिक पात्रो सौर हो, तर परम्परागत धार्मिक अवसरहरू प्रायः तिथि र नक्षत्र जस्ता चन्द्र स्थितिमा आधारित हुन्छन्।' },
-      { question: 'नेपाली पात्रो र पञ्चाङ्गमा के फरक छ?', answer: 'पात्रो परम्परागत छापिएको नेपाली पञ्जिका हो, जबकि पञ्चाङ्ग तिथि, नक्षत्र, योग, करण आदि दैनिक विवरण दिने पञ्जिका हो।' },
-      { question: 'तिथि के हो?', answer: 'तिथि चन्द्र दिनको एक तीसौं भाग हो, जुन व्रत, पर्व तथा शुभ/निषेध समय निर्धारणमा प्रयोग हुन्छ। यसलाई शुक्ल पक्ष र कृष्ण पक्षमा विभाजित गरिन्छ।' },
-    ] : [
+    const faqs: FaqItem[] = [
       { question: 'What is the Nepali calendar?', answer: 'The Nepali calendar, known as the Bikram Sambat (BS) or Nepal Bikram Sambat, is the civil calendar of Nepal. It is a solar calendar whose new year begins with 1 Baisakh in mid-April and runs about 56 to 57 years ahead of the Gregorian calendar.' },
       { question: 'What is the Bikram Sambat?', answer: 'The Bikram Sambat (BS), also called Vikram Samvat, is the Hindu solar calendar era used in Nepal. BS stands for Bikram Sambat, a Sanskrit name meaning strong regulator.' },
       { question: 'How many months are in the Nepali calendar?', answer: 'The Nepali calendar has twelve months, from Baisakh through Chaitra, beginning with Baisakh and ending with Chaitra.' },
@@ -1043,10 +1051,26 @@ function getRouteSeo(
     const articleSchema = {
       '@context': 'https://schema.org',
       '@type': 'Article',
-      headline: isNe ? 'नेपाली पात्रो (बिक्रम संवत्) को पूर्ण मार्गदर्शन' : 'Complete Guide to the Nepali Calendar (Bikram Sambat)',
+      headline: 'Complete Guide to the Nepali Calendar (Bikram Sambat)',
       description,
       url: guideUrl,
       mainEntityOfPage: { '@type': 'WebPage', '@id': guideUrl },
+      publisher: {
+        '@type': 'Organization',
+        name: 'MitiPatro',
+        url: baseUrl,
+      },
+      inLanguage: 'en',
+    };
+    const webPageSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': guideUrl,
+      name: title,
+      description,
+      url: guideUrl,
+      inLanguage: 'en',
+      isPartOf: { '@type': 'WebSite', name: 'MitiPatro', url: baseUrl },
     };
     return {
       title,
@@ -1054,12 +1078,22 @@ function getRouteSeo(
       canonicalPath: '/nepali-calendar-guide',
       robots: nepaliCalendarGuideIndexingEnabled ? 'index, follow' : 'noindex, follow',
       isNotFound: false,
-      h1: isNe ? 'नेपाली पात्रो (बिक्रम संवत्) को पूर्ण मार्गदर्शन' : 'Complete Guide to the Nepali Calendar (Bikram Sambat)',
+      h1: 'Complete Guide to the Nepali Calendar (Bikram Sambat)',
       breadcrumbs,
       faqs,
-      jsonLd: buildJsonLd(baseUrl, breadcrumbs, faqs, [articleSchema]),
+      jsonLd: buildJsonLd(baseUrl, breadcrumbs, faqs, [articleSchema, webPageSchema]),
     };
   }
+
+  if (cleanPath === '/blog') {
+    return getBlogIndexSeo(baseUrl, blogIndexingEnabled);
+  }
+  const blogMatch = /^\/blog\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(cleanPath);
+  if (blogMatch) {
+    const blogSeo = getBlogPostSeo(blogMatch[1], baseUrl, blogIndexingEnabled);
+    if (blogSeo) return blogSeo;
+  }
+
   // Fallback for unknown routes (404)
   return {
     title: 'Page Not Found – Nepali Calendar | MitiPatro',
@@ -1085,6 +1119,7 @@ export function getSeoForRoute(
   jyotishIndexingEnabled = false,
   nepaliCalendarGuideIndexingEnabled = true,
   locale: 'en' | 'ne' = 'en',
+  blogIndexingEnabled = false,
 ): PageSeoData {
   // Normalize /today alias to /aaja-ko-miti for SEO (same page, canonical URL)
   if (pathname === '/today') {
@@ -1100,6 +1135,7 @@ export function getSeoForRoute(
     jyotishIndexingEnabled,
     nepaliCalendarGuideIndexingEnabled,
     locale,
+    blogIndexingEnabled,
   );
   if (noindexSite) return { ...seo, robots: 'noindex, nofollow' };
   if (pathname === '/rashifal' || pathname.startsWith('/rashifal/')) {
@@ -1117,6 +1153,9 @@ export function getSeoForRoute(
       robots: nepaliCalendarGuideIndexingEnabled ? seo.robots : 'noindex, follow',
     };
   }
+  if (pathname === '/blog' || pathname.startsWith('/blog/')) {
+    return { ...seo, robots: blogIndexingEnabled ? seo.robots : 'noindex, follow' };
+  }
   return seo;
 }
 
@@ -1126,6 +1165,7 @@ export function generateSitemapPaths(
   panchangIndexingEnabled = false,
   jyotishIndexingEnabled = false,
   nepaliCalendarGuideIndexingEnabled = true,
+  blogIndexingEnabled = false,
 ): string[] {
   const paths = [
     '/',
@@ -1178,6 +1218,8 @@ export function generateSitemapPaths(
       ...RASHIS.map((r) => `/rashifal/yearly/${r.id}`),
     );
   }
+
+  paths.push(...getBlogSitemapPaths(blogIndexingEnabled));
 
   return paths;
 }

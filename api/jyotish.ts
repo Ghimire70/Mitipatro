@@ -132,6 +132,7 @@ interface RateLimitEntry {
 const rateLimitStore = new Map<string, RateLimitEntry>();
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX_PER_MIN = 10;
+const MAX_MATCH_QUESTION_LENGTH = 500;
 const RATE_LIMIT_HOUR_WINDOW_MS = 3_600_000;
 const RATE_LIMIT_MAX_PER_HOUR = 50;
 
@@ -674,6 +675,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       return;
     }
 
+    if (resolvedMode === 'match_question') {
+      if (typeof question !== 'string' || question.trim().length === 0) {
+        res.status(400).json({ error: 'question is required for match_question.' } as ApiErrorResponse);
+        return;
+      }
+      if (question.trim().length > MAX_MATCH_QUESTION_LENGTH) {
+        res.status(400).json({ error: `question must be ${MAX_MATCH_QUESTION_LENGTH} characters or fewer.` } as ApiErrorResponse);
+        return;
+      }
+    }
+
     const computationA = computeServerChart(partnerA.birthDetails, partnerA.chart);
     if (!computationA.ok) {
       res.status(computationA.status ?? 400).json({
@@ -721,7 +733,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       if (resolvedMode === 'match_reading') {
         matchAiText = await generateInterpretation(SYSTEM_PROMPT_MATCH_READING, matchContext);
       } else {
-        const userContent = `${matchContext}\n\nUser question: ${question ?? ''}`;
+        const userContent = `${matchContext}\n\nUser question: ${question?.trim() ?? ''}`;
         matchAiText = await generateInterpretation(SYSTEM_PROMPT_MATCH_QUESTION, userContent);
       }
     } catch (err) {

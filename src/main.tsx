@@ -28,8 +28,15 @@ const clientJyotishIndexingEnabled =
     ? !['false', '0', 'off', 'no'].includes(String(viteJyotish).trim().toLowerCase())
     : true;
 
+const viteBlog = viteEnv.VITE_BLOG_INDEXING_ENABLED;
+const clientBlogIndexingEnabled =
+  viteBlog !== undefined && viteBlog !== null && viteBlog !== ''
+    ? String(viteBlog).trim().toLowerCase() === 'true'
+    : false;
+
 const rashifalIndexingEnabled = ssrData?.rashifalIndexingEnabled ?? clientRashifalIndexingEnabled;
 const jyotishIndexingEnabled = ssrData?.jyotishIndexingEnabled ?? clientJyotishIndexingEnabled;
+const blogIndexingEnabled = ssrData?.blogIndexingEnabled ?? clientBlogIndexingEnabled;
 
 const appElement = (
   <App
@@ -46,6 +53,8 @@ const appElement = (
     rashifalIndexingEnabled={rashifalIndexingEnabled}
     panchangIndexingEnabled={ssrData?.panchangIndexingEnabled}
     jyotishIndexingEnabled={jyotishIndexingEnabled}
+    nepaliCalendarGuideIndexingEnabled={ssrData?.nepaliCalendarGuideIndexingEnabled}
+    blogIndexingEnabled={blogIndexingEnabled}
   />
 );
 

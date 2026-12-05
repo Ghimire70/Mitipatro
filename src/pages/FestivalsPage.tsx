@@ -271,6 +271,32 @@ export const FestivalsPage: React.FC<FestivalsPageProps> = ({
           )}
         </div>
 
+        <section aria-labelledby="festivals-related-links" className="mt-12 rounded-xl border border-[#E9DED7] bg-[#FFFFFF] p-6 shadow-xs">
+          <h2 id="festivals-related-links" className="font-display text-xl font-semibold text-[#241D1B]">
+            Explore more Nepali calendar tools
+          </h2>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#514541]">
+            Use these related pages to check today’s Nepali date, convert BS and AD dates, and browse the full calendar and holiday lists for {year} BS.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold">
+            <a href="/nepali-calendar-guide" onClick={(e) => handleLink(e, '/nepali-calendar-guide')} className="text-[#A52D25] hover:underline">
+              Nepali Calendar Guide
+            </a>
+            <a href="/aaja-ko-miti" onClick={(e) => handleLink(e, '/aaja-ko-miti')} className="text-[#A52D25] hover:underline">
+              Today’s Nepali Date (Aaja Ko Miti)
+            </a>
+            <a href="/date-converter" onClick={(e) => handleLink(e, '/date-converter')} className="text-[#A52D25] hover:underline">
+              BS to AD Date Converter
+            </a>
+            <a href={`/calendar/${year}`} onClick={(e) => handleLink(e, `/calendar/${year}`)} className="text-[#A52D25] hover:underline">
+              Nepali Calendar {year} BS
+            </a>
+            <a href={`/holidays/${year}`} onClick={(e) => handleLink(e, `/holidays/${year}`)} className="text-[#A52D25] hover:underline">
+              Public Holidays {year} BS
+            </a>
+          </div>
+        </section>
+
         <FaqSection faqs={faqs} />
       </header>
     </div>

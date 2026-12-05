@@ -55,7 +55,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       <section aria-labelledby="hero-heading" className="border-b border-[#E9DED7] pb-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-xs font-medium tracking-wide text-[#82756F]">
+            <p className="text-xs font-medium tracking-wide text-[#514541]">
               {t('calendar.today')} · Asia/Kathmandu (UTC+05:45)
             </p>
             <h1
@@ -63,8 +63,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#241D1B] sm:text-5xl"
             >
               {locale === 'ne'
-                ? `नेपाली पात्रो ${formatLocaleNumber(today.bs.year, locale)} वि.सं.`
-                : `Nepali Calendar ${formatLocaleNumber(today.bs.year, locale)} BS`}
+                ? `नेपाली पात्रो ${formatLocaleNumber(today.bs.year, locale)} वि.सं. — आजको मिति`
+                : `Nepali Calendar ${formatLocaleNumber(today.bs.year, locale)} BS – Today's Date`}
             </h1>
             <p className="mt-3 text-lg text-[#514541]">
               {locale === 'ne' ? (
@@ -78,8 +78,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                 ? `${WEEKDAYS[today.weekday.index].ne}`
                 : `${WEEKDAYS[today.weekday.index].en}`}
             </p>
-            <p className="mt-1.5 flex items-center gap-2 text-sm text-[#82756F]">
-              <Clock className="h-4 w-4 text-[#82756F]" aria-hidden="true" />
+            <p className="mt-1.5 flex items-center gap-2 text-sm text-[#514541]">
+              <Clock className="h-4 w-4 text-[#514541]" aria-hidden="true" />
               <span>
                 {locale === 'ne'
                   ? `ग्रेगोरियन: ${today.ad.formattedEn} · नेपाल समय: ${today.nepalTime} NPT`
@@ -235,7 +235,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                         {monthShort} {formatLocaleNumber(h.bsDay, locale)}
                       </span>
                     </div>
-                    <p className="mt-0.5 text-xs text-[#82756F]">
+                    <p className="mt-0.5 text-xs text-[#514541]">
                       {locale === 'ne'
                         ? `${h.nameEn} · ${formatLocaleNumber(ad.day, locale)} ${ad.monthShortEn}, ${formatLocaleNumber(ad.year, locale)} (${ad.weekdayEn})`
                         : `${h.nameNe} · ${ad.monthShortEn} ${formatLocaleNumber(ad.day, locale)}, ${formatLocaleNumber(ad.year, locale)} (${ad.weekdayEn})`}
@@ -260,6 +260,29 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       )}
 
+      {/* Nepali Calendar Guide */}
+      <section aria-labelledby="guide-cta-heading" className="mt-12 min-w-0 max-w-full border-t border-[#E9DED7] pt-10">
+        <div className="min-w-0 max-w-full overflow-hidden rounded-2xl border border-[#E9DED7] bg-[#FFFFFF] p-6 sm:p-8">
+          <p className="text-xs font-medium uppercase tracking-widest text-[#514541]">
+            {t('routes.nepaliCalendarGuide.learn')}
+          </p>
+          <h2 id="guide-cta-heading" className="mt-2 min-w-0 max-w-full break-words font-display text-2xl font-semibold text-[#241D1B] sm:text-3xl">
+            {t('routes.nepaliCalendarGuide.title')}
+          </h2>
+          <p className="mt-3 max-w-2xl min-w-0 max-w-full break-words text-sm leading-relaxed text-[#514541]">
+            {t('routes.nepaliCalendarGuide.body')}
+          </p>
+          <a
+            href="/nepali-calendar-guide"
+            onClick={(e) => handleLink(e, '/nepali-calendar-guide')}
+            className="mt-5 inline-flex min-h-[44px] min-w-0 max-w-full flex-wrap items-center gap-2 break-words rounded-md bg-[#A52D25] px-5 py-2.5 text-sm font-semibold text-[#F8F3ED] transition-colors hover:bg-[#8F221B]"
+          >
+            {t('routes.nepaliCalendarGuide.cta')}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+
       {/* Browse Multi-Year Calendars */}
       <section aria-labelledby="years-browse-heading" className="mt-12 border-t border-[#E9DED7] pt-10">
         <h2 id="years-browse-heading" className="font-display text-2xl font-semibold text-[#241D1B]">
@@ -280,7 +303,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 onClick={(e) => handleLink(e, `/calendar/${yr}`)}
                 className="rounded-xl border border-[#E9DED7] bg-[#FFFFFF] p-5 transition-colors hover:border-[#A52D25]"
               >
-                <p className="text-xs font-medium text-[#82756F]">
+                <p className="text-xs font-medium text-[#514541]">
                   {locale === 'ne'
                     ? `${formatLocaleNumber(start.year, locale)}–${formatLocaleNumber(start.year + 1, locale)} ई.सं.`
                     : `${formatLocaleNumber(start.year, locale)}–${formatLocaleNumber(start.year + 1, locale)} AD`}

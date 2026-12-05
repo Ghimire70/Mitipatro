@@ -1,10 +1,18 @@
 import React from 'react';
 import type { GrahaId, HouseCusps, PlanetPosition } from '../../../lib/jyotish/types.js';
 import { RASHIS_I18N } from '../../../lib/i18n/rashis.js';
-import { useLocale } from '../../../contexts/LocaleContext.js';
+import { useLocale, type TranslationKey } from '../../../contexts/LocaleContext.js';
 
-const GRAHA_SHORT: Record<GrahaId, string> = {
-  Sun: 'Su', Moon: 'Mo', Mars: 'Ma', Mercury: 'Me', Jupiter: 'Ju', Venus: 'Ve', Saturn: 'Sa', Rahu: 'Ra', Ketu: 'Ke',
+const GRAHA_SHORT_KEY: Record<GrahaId, TranslationKey> = {
+  Sun: 'kundali.extra.grahaSun',
+  Moon: 'kundali.extra.grahaMoon',
+  Mars: 'kundali.extra.grahaMars',
+  Mercury: 'kundali.extra.grahaMercury',
+  Jupiter: 'kundali.extra.grahaJupiter',
+  Venus: 'kundali.extra.grahaVenus',
+  Saturn: 'kundali.extra.grahaSaturn',
+  Rahu: 'kundali.extra.rahu',
+  Ketu: 'kundali.extra.ketu',
 };
 
 interface Props {
@@ -20,7 +28,9 @@ export const NorthIndianChart: React.FC<Props> = ({ planets, houses }) => {
   const houseSign = (house: number) => ((lagna + house - 1) % 12) + 1; // 1..12 sign number
   const housePlanets = (house: number) => {
     const signIndex = (lagna + house - 1) % 12;
-    return planets.filter((p) => p.rashiIndex === signIndex).map((p) => GRAHA_SHORT[p.graha] + (p.isRetrograde ? 'ᴿ' : ''));
+    return planets
+      .filter((p) => p.rashiIndex === signIndex)
+      .map((p) => t(GRAHA_SHORT_KEY[p.graha]) + (p.isRetrograde ? t('kundali.extra.retrogradeMark') : ''));
   };
 
   // Polygon centers for 12 houses in North Indian diamond (viewBox 0 0 300 300)
@@ -35,11 +45,10 @@ export const NorthIndianChart: React.FC<Props> = ({ planets, houses }) => {
   };
 
   return (
-    <section className="surface-raised min-w-0" aria-labelledby="north-indian-chart-heading">
-      <h3 id="north-indian-chart-heading" className="font-display text-lg font-semibold text-[#241D1B]">{t('kundali.chartSummary')}</h3>
-      <p className="mt-1 text-xs text-[#514541]">{t('kundali.chartSummary')}</p>
-      <div className="mt-4 mx-auto max-w-[420px] min-w-0">
-        <svg viewBox="0 0 300 300" className="w-full h-auto" role="img" aria-label={t('kundali.chartSummary')}>
+    <section className="surface-raised min-w-0 max-w-full overflow-hidden" aria-labelledby="north-indian-chart-heading">
+      <h3 id="north-indian-chart-heading" className="font-display text-lg font-semibold text-[#241D1B]">{t('kundali.extra.northIndianChart')}</h3>
+      <div className="mt-4 mx-auto max-w-[420px] min-w-0 max-w-full">
+        <svg viewBox="0 0 300 300" className="w-full h-auto" role="img" aria-label={t('kundali.extra.northIndianChart')}>
           <rect x="1" y="1" width="298" height="298" fill="#F8F3ED" stroke="#E9DED7" strokeWidth="2" />
           <polygon points="150,0 300,150 150,300 0,150" fill="none" stroke="#E9DED7" strokeWidth="1.5" />
           <line x1="0" y1="0" x2="300" y2="300" stroke="#E9DED7" strokeWidth="1.5" />
@@ -58,7 +67,7 @@ export const NorthIndianChart: React.FC<Props> = ({ planets, houses }) => {
           })}
         </svg>
       </div>
-      <p className="mt-2 text-[11px] text-[#82756F]">{locale === 'ne' ? 'संक्षेप: Su सूर्य, Mo चन्द्र, Ma मंगल, Me बुध, Ju गुरु, Ve शुक्र, Sa शनि, Ra राहु, Ke केतु, ᴿ वक्री।' : 'Legend: Su Sun, Mo Moon, Ma Mars, Me Mercury, Ju Jupiter, Ve Venus, Sa Saturn, Ra Rahu, Ke Ketu, ᴿ retrograde.'}</p>
+      <p className="mt-2 text-[11px] text-[#514541]">{t('kundali.extra.legend')}</p>
     </section>
   );
 };

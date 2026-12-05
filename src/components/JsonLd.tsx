@@ -22,9 +22,9 @@ export const SeoHeadSync: React.FC<SeoHeadSyncProps> = ({
   const { locale } = useLocale();
   useEffect(() => {
     const isGuide = seo.canonicalPath === '/nepali-calendar-guide';
-    const ne = locale === 'ne' && isGuide;
-    const title = ne ? 'नेपाली पात्रो (बिक्रम संवत्): BS मितिको पूर्ण मार्गदर्शन | MitiPatro' : seo.title;
-    const description = ne ? 'नेपाली पात्रो (बिक्रम संवत्), यसका १२ महिना, मिति रूपान्तरण, इतिहास, चाडपर्व र परम्परागत पात्रो प्रणालीबारे जान्नुहोस्।' : seo.description;
+    document.documentElement.lang = isGuide ? 'en' : locale;
+    const title = seo.title;
+    const description = seo.description;
     document.title = title;
 
     const setMeta = (selector: string, attr: 'name' | 'property', key: string, content: string) => {
@@ -37,10 +37,16 @@ export const SeoHeadSync: React.FC<SeoHeadSyncProps> = ({
       el.setAttribute('content', content);
     };
 
+    const canonicalUrl = buildCanonicalUrl(seo.canonicalPath, baseUrl);
+    const ogType = seo.jsonLd.some((s) => s['@type'] === 'Article' || s['@type'] === 'BlogPosting') ? 'article' : 'website';
     setMeta('meta[name="description"]', 'name', 'description', description);
     setMeta('meta[name="robots"]', 'name', 'robots', seo.robots);
     setMeta('meta[property="og:title"]', 'property', 'og:title', title);
     setMeta('meta[property="og:description"]', 'property', 'og:description', description);
+    setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    setMeta('meta[property="og:type"]', 'property', 'og:type', ogType);
+    setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'MitiPatro');
+    setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary');
     setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
     setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
 
@@ -56,7 +62,6 @@ export const SeoHeadSync: React.FC<SeoHeadSyncProps> = ({
       verificationMeta?.remove();
     }
 
-    const canonicalUrl = buildCanonicalUrl(seo.canonicalPath, baseUrl);
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement('link');
@@ -77,7 +82,7 @@ export const SeoHeadSync: React.FC<SeoHeadSyncProps> = ({
       script.textContent = JSON.stringify(schema);
       document.head.appendChild(script);
     }
-  }, [seo, googleSiteVerification]);
+  }, [seo, googleSiteVerification, locale, baseUrl]);
 
   return null;
 };

@@ -1,5 +1,6 @@
 import { generateSitemapPaths } from './seo';
 import { buildCanonicalUrl, getSiteUrl } from './siteConfig';
+import { getPublishedPosts } from './blog/index';
 
 function escapeXml(value: string): string {
   return value
@@ -18,20 +19,35 @@ export function generateSitemapXml(
   panchangIndexingEnabled = false,
   jyotishIndexingEnabled = false,
   nepaliCalendarGuideIndexingEnabled = true,
+  blogIndexingEnabled = false,
 ): string {
   const todayIso = now.toISOString().split('T')[0];
+  const blogLastmodByPath = new Map<string, string>();
+  if (blogIndexingEnabled) {
+    for (const post of getPublishedPosts()) {
+      if (post.noindex) continue;
+      blogLastmodByPath.set(`/blog/${post.slug}`, post.updatedAt ?? post.publishedAt);
+    }
+  }
   const urls = generateSitemapPaths(
     converterToolsIndexingEnabled,
     rashifalIndexingEnabled,
     panchangIndexingEnabled,
     jyotishIndexingEnabled,
     nepaliCalendarGuideIndexingEnabled,
+    blogIndexingEnabled,
   )
     .map((route) => {
       const priority =
-        route === '/' ? '1.0' : route === '/aaja-ko-miti' || route === '/date-converter' || route === '/print-nepali-calendar' ? '0.9' : '0.8';
-      const changefreq = route === '/' || route === '/aaja-ko-miti' || route === '/print-nepali-calendar' ? 'daily' : 'monthly';
-      return `  <url>\n    <loc>${escapeXml(buildCanonicalUrl(route, siteUrl))}</loc>\n    <lastmod>${todayIso}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+        route === '/'
+          ? '1.0'
+          : route === '/aaja-ko-miti' || route === '/date-converter' || route === '/print-nepali-calendar' || route === '/blog'
+            ? '0.9'
+            : '0.8';
+      const changefreq =
+        route === '/' || route === '/aaja-ko-miti' || route === '/print-nepali-calendar' ? 'daily' : 'monthly';
+      const lastmod = blogLastmodByPath.get(route) ?? todayIso;
+      return `  <url>\n    <loc>${escapeXml(buildCanonicalUrl(route, siteUrl))}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
     })
     .join('\n');
 

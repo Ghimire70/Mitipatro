@@ -61,12 +61,12 @@ export const GunMilanScoreCard: React.FC<GunMilanScoreCardProps> = ({ result }) 
   ].filter((entry) => entry.assessment.severity !== 'none');
 
   return (
-    <section className="surface-raised min-w-0 p-6" aria-labelledby="gun-milan-score-heading">
+    <section className="surface-raised min-w-0 max-w-full p-6" aria-labelledby="gun-milan-score-heading">
       <h2 id="gun-milan-score-heading" className="font-display text-xl font-semibold text-[#241D1B]">
         {t('kundali.match.scoreTitle')}
       </h2>
 
-      <div className="mt-5 grid gap-6 sm:grid-cols-[220px_1fr] sm:items-start">
+      <div className="mt-5 grid min-w-0 gap-6 sm:grid-cols-[220px_minmax(0,1fr)] sm:items-start">
         <div className="text-center">
           <svg
             viewBox="0 0 140 84"

@@ -151,9 +151,9 @@ export const KundaliMatchPanel: React.FC = () => {
   };
 
   return (
-    <div className="mt-8 min-w-0" role="tabpanel" id="kundali-panel-match" aria-labelledby="kundali-tab-match">
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section className="surface-raised p-6">
+    <div className="mt-8 min-w-0 max-w-full" role="tabpanel" id="kundali-panel-match" aria-labelledby="kundali-tab-match">
+      <div className="grid min-w-0 gap-6 lg:grid-cols-2">
+        <section className="surface-raised min-w-0 p-6">
           <BirthDetailsFields
             idPrefix="match-partner-a"
             title={t('kundali.match.partnerA')}
@@ -163,7 +163,7 @@ export const KundaliMatchPanel: React.FC = () => {
             disabled={isCalculating}
           />
         </section>
-        <section className="surface-raised p-6">
+        <section className="surface-raised min-w-0 p-6">
           <BirthDetailsFields
             idPrefix="match-partner-b"
             title={t('kundali.match.partnerB')}

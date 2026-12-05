@@ -23,7 +23,7 @@ export const KundaliModeTabs: React.FC<KundaliModeTabsProps> = ({
 
   return (
     <div
-      className="segmented-control w-full sm:w-auto"
+      className="segmented-control max-w-full w-full sm:w-auto"
       role="tablist"
       aria-label={t('kundali.match.modes.label')}
     >
@@ -34,7 +34,7 @@ export const KundaliModeTabs: React.FC<KundaliModeTabsProps> = ({
         aria-selected={mode === 'single'}
         aria-controls={singlePanelId}
         onClick={() => onChange('single')}
-        className={`segmented-control__item flex-1 sm:flex-none ${mode === 'single' ? 'segmented-control__item--active' : ''}`}
+        className={`segmented-control__item flex-1 sm:flex-none min-w-0 ${mode === 'single' ? 'segmented-control__item--active' : ''}`}
       >
         <Sparkles className="mr-2 h-4 w-4" aria-hidden="true" />
         {t('kundali.match.modes.single')}
@@ -46,7 +46,7 @@ export const KundaliModeTabs: React.FC<KundaliModeTabsProps> = ({
         aria-selected={mode === 'match'}
         aria-controls={matchPanelId}
         onClick={() => onChange('match')}
-        className={`segmented-control__item flex-1 sm:flex-none ${mode === 'match' ? 'segmented-control__item--active' : ''}`}
+        className={`segmented-control__item flex-1 sm:flex-none min-w-0 ${mode === 'match' ? 'segmented-control__item--active' : ''}`}
       >
         <Users className="mr-2 h-4 w-4" aria-hidden="true" />
         {t('kundali.match.modes.match')}

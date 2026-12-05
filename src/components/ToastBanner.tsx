@@ -45,7 +45,7 @@ export const ToastBanner: React.FC<ToastBannerProps> = ({
           aria-label="Dismiss"
         >
           <span className="sr-only">Dismiss</span>
-          <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>

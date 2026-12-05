@@ -65,7 +65,10 @@ export const LocaleProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.documentElement.lang = locale;
+      const isGuidePage =
+        typeof window !== 'undefined' &&
+        window.location.pathname.replace(/\/+$/, '') === '/nepali-calendar-guide';
+      document.documentElement.lang = isGuidePage ? 'en' : locale;
     }
   }, [locale]);
 

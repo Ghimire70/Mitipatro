@@ -30,7 +30,7 @@ import type { FaqItem } from '../../lib/seo';
 import { AdSlot } from '../components/AdSlot';
 import { FaqSection } from '../components/FaqSection';
 import { useLocale } from '../../contexts/LocaleContext';
-import { formatLocaleNumber } from '../../lib/i18n/format';
+import { formatDigits, formatLocaleNumber, formatLocaleYear } from '../../lib/i18n/format';
 import { RashifalPeriodSwitcher } from '../components/RasifalPeriodSwitcher';
 import { RashifalPeriodicPanel } from '../components/RasifalPeriodicPanel';
 import type { RashifalPeriod } from '../../lib/rashifalRoute';
@@ -59,7 +59,7 @@ export const RashifalPage: React.FC<{
   if (!rashifalIndexingEnabled) {
     return (
       <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
-        <nav aria-label="Breadcrumb" className="text-xs text-stone-500">
+        <nav aria-label={t('common.breadcrumb')} className="text-xs text-stone-500">
           <ol className="flex items-center gap-2 flex-wrap">
             <li>
               <a
@@ -167,7 +167,7 @@ export const RashifalPage: React.FC<{
     ? new Date(nextChange.getTime() + 5 * 3600 * 1000 + 45 * 60 * 1000)
         .toISOString()
         .replace(/T/, ' ')
-        .replace(/\..*/, '') + ' NPT'
+        .replace(/\..*/, '')
     : null;
 
   // Build readings for all 12 rashis
@@ -199,7 +199,7 @@ export const RashifalPage: React.FC<{
     <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
       <RashifalPeriodSwitcher period={period} rashiId={rashiId} bsYear={bsYear} bsMonth={bsMonth} onNavigate={onNavigate} />
       {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="text-xs text-stone-500">
+      <nav aria-label={t('common.breadcrumb')} className="text-xs text-stone-500">
         <ol className="flex items-center gap-2 flex-wrap">
           <li>
             <a
@@ -224,27 +224,25 @@ export const RashifalPage: React.FC<{
         <h1 className="font-display text-3xl font-bold text-stone-900">
           {t(DAILY_TITLE_KEY) + ' ' + t('navigation.rashifal')}
         </h1>
-        <p className="mt-2 text-sm text-stone-600">
+        <p className="mt-2 text-sm text-[#514541] break-words">
           {locale === 'ne'
-            ? `${today.bs.monthNameNe} ${formatLocaleNumber(bsDay, locale)}, ${formatLocaleNumber(bsYear, locale)} वि.सं.`
-            : `${today.bs.monthNameEn} ${bsDay}, ${bsYear} BS`}
-          {' '}({adInfo.year}-{String(adInfo.month).padStart(2, '0')}-{String(adInfo.day).padStart(2, '0')})
+            ? `${today.bs.monthNameNe} ${formatLocaleNumber(bsDay, locale, { useGrouping: false })}, ${formatLocaleYear(bsYear, locale)} ${t('kundali.match.dateSystem.bs')}`
+            : `${today.bs.monthNameEn} ${formatLocaleNumber(bsDay, locale, { useGrouping: false })}, ${formatLocaleYear(bsYear, locale)} ${t('kundali.match.dateSystem.bs')}`}
+          {' '}({formatLocaleYear(adInfo.year, locale)}-{formatDigits(String(adInfo.month).padStart(2, '0'), locale)}-{formatDigits(String(adInfo.day).padStart(2, '0'), locale)} {t('kundali.match.dateSystem.ad')})
         </p>
         <p className="mt-1 text-xs text-stone-600">
           {t('routes.rashifalMoonSign')}: {locale === 'ne'
             ? (RASHIS[moonRashiIndex]?.nameNe ?? '')
-            : (RASHIS[moonRashiIndex]?.nameEn ?? '')} ({RASHIS[moonRashiIndex]?.englishSign ?? ''})
+            : (RASHIS[moonRashiIndex]?.nameEn ?? '')}
         </p>
         {changesSignToday && nextChangeKathmandu && (
-          <p className="mt-1 text-xs text-[#9A3412] font-medium">
-            {locale === 'ne'
-              ? `चन्द्रमाको राशि परिवर्तन आज: ${nextChangeKathmandu}`
-              : `Moon sign changes today: ${nextChangeKathmandu}`}
+          <p className="mt-1 text-xs text-[#A52D25] font-medium break-words">
+            {t('routes.rashifalMoonSignChangesToday')}: {formatDigits(nextChangeKathmandu, locale)} {t('routes.rashifalPeriodic.npt')}
           </p>
         )}
         <div className="mt-4 rounded-lg border border-[#E9DED7] bg-[#F8F3ED] p-3">
           <p className="text-xs text-stone-600">{t('routes.rashifalNoPrediction')}</p>
-          <p className="mt-1 text-xs text-stone-500">{t('routes.rashifalNoPrediction')}</p>
+          <p className="mt-1 text-xs text-stone-500">{t('routes.rashifalDisclaimer')}</p>
         </div>
       </div>
 
@@ -274,7 +272,7 @@ export const RashifalPage: React.FC<{
             <article
               key={rashi.id}
               id={`rashi-${rashi.id}`}
-              className={`flex flex-col justify-between rounded-xl border bg-white p-5 shadow-xs transition-shadow hover:shadow-sm ${isFocused ? 'border-[#A52D25] ring-1 ring-[#A52D25]/20' : 'border-stone-200'}`}
+              className={`flex min-w-0 max-w-full flex-col justify-between overflow-hidden break-words rounded-xl border bg-white p-5 shadow-xs transition-shadow hover:shadow-sm ${isFocused ? 'border-[#A52D25] ring-1 ring-[#A52D25]/20' : 'border-[#E9DED7]'}`}
             >
               <div>
                 <div className="flex items-baseline justify-between border-b border-stone-100 pb-3">
@@ -282,36 +280,30 @@ export const RashifalPage: React.FC<{
                     <h2 className="font-display text-xl font-bold text-stone-900">
                       {locale === 'ne' ? rashi.nameNe : rashi.nameEn}
                     </h2>
-                    <span className="text-xs text-stone-500 font-medium">
-                      {locale === 'ne' ? rashi.nameNe : rashi.englishSign}
-                    </span>
                   </div>
                 </div>
-                <p className="mt-1 text-[11px] text-stone-400">
-                  {t('routes.rashifalMoonPosition')}: {position}
+                <p className="mt-1 text-[11px] text-[#514541]">
+                  {t('routes.rashifalMoonPosition')}: {formatLocaleNumber(position, locale, { useGrouping: false })}
                 </p>
               </div>
 
-              {reading && locale === 'ne' ? (
-                <div className="mt-4 rounded-lg border border-stone-200 bg-[#FBF9F5] p-4">
-                  <p className="text-sm leading-relaxed text-stone-800">
-                    {reading.textNe}
+              {reading ? (
+                <div className="mt-4 min-w-0 max-w-full rounded-lg border border-[#E9DED7] bg-[#F8F3ED] p-4 break-words [overflow-wrap:anywhere]">
+                  <p className="text-sm leading-relaxed text-[#241D1B]">
+                    {locale === 'en' && reading.textEn?.trim() ? reading.textEn : reading.textNe}
                   </p>
                   <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-                    <span className="font-semibold text-stone-600">{t('routes.rashifalLuckyColor')}:</span>
-                    <span className="font-medium text-[#9A3412]">{reading.luckyColorNe ?? "—"}</span>
-                    <span className="font-semibold text-stone-600">{t('routes.rashifalLuckyNumber')}:</span>
-                    <span className="font-medium text-[#9A3412]">{reading.luckyNumber ?? "—"}</span>
+                    <span className="font-semibold text-[#514541]">{t('routes.rashifalLuckyColor')}:</span>
+                    <span className="font-medium text-[#A52D25]">{locale === 'en' && reading.luckyColorEn?.trim() ? reading.luckyColorEn : reading.luckyColorNe?.trim() ? reading.luckyColorNe : t('common.notAvailable')}</span>
+                    <span className="font-semibold text-[#514541]">{t('routes.rashifalLuckyNumber')}:</span>
+                    <span className="font-medium text-[#A52D25]">{reading.luckyNumber !== undefined && Number.isFinite(Number(reading.luckyNumber)) ? formatLocaleNumber(Number(reading.luckyNumber), locale, { useGrouping: false }) : t('common.notAvailable')}</span>
                   </div>
                 </div>
               ) : (
-                <div className="mt-4 rounded-lg border border-stone-200 bg-white p-4">
-                  <p className="text-sm text-stone-500 italic">
+                <div className="mt-4 min-w-0 max-w-full rounded-lg border border-[#E9DED7] bg-white p-4 break-words">
+                  <p className="text-sm text-[#514541]">
                     {t('routes.rashifalEditorialUnavailable')}
                   </p>
-                  {locale !== 'ne' && (
-                    <p className="mt-1 text-xs text-stone-400">{t('routes.rashifalNoPrediction')}</p>
-                  )}
                 </div>
               )}
             </article>
@@ -320,9 +312,9 @@ export const RashifalPage: React.FC<{
       </div>
 
       {/* Internal Navigation Links */}
-      <section aria-label="Related calendar links" className="mt-12 border-t border-stone-200 pt-8">
-        <h2 className="text-xs font-semibold uppercase tracking-widest text-stone-500">
-          सम्बन्धित पात्रो तथा सेवाहरू (Related Calendar Tools)
+      <section aria-label={t('routes.rashifalRelatedTools')} className="mt-12 min-w-0 max-w-full overflow-hidden border-t border-[#E9DED7] pt-8">
+        <h2 className="text-xs font-semibold uppercase tracking-widest text-[#514541]">
+          {t('common.relatedCalendarTools')}
         </h2>
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <a
@@ -333,11 +325,11 @@ export const RashifalPage: React.FC<{
             }}
             className="rounded-lg border border-stone-200 bg-white p-4 transition-colors hover:border-[#9A3412]"
           >
-            <span className="block font-semibold text-stone-900 text-sm">
-              आजको मिति (Aaja Ko Miti)
+            <span className="block font-semibold text-[#241D1B] text-sm">
+              {t('navigation.today')}
             </span>
-            <span className="block text-xs text-stone-500 mt-1">
-              {today.bs.formattedEn} ({today.weekday.ne})
+            <span className="block text-xs text-[#514541] mt-1 break-words">
+              {locale === 'ne' ? today.bs.formattedNe : today.bs.formattedEn} ({locale === 'ne' ? today.weekday.ne : today.weekday.en})
             </span>
           </a>
           <a
@@ -348,11 +340,11 @@ export const RashifalPage: React.FC<{
             }}
             className="rounded-lg border border-stone-200 bg-white p-4 transition-colors hover:border-[#9A3412]"
           >
-            <span className="block font-semibold text-stone-900 text-sm">
-              {today.bs.monthNameEn} {today.bs.year} क्यालेन्डर
+            <span className="block font-semibold text-[#241D1B] text-sm break-words">
+              {(locale === 'ne' ? today.bs.monthNameNe : today.bs.monthNameEn)} {formatLocaleYear(today.bs.year, locale)} {t('navigation.calendar')}
             </span>
-            <span className="block text-xs text-stone-500 mt-1">
-              महिनाको सम्पूर्ण तिथि तथा बिदाहरू हेर्नुहोस्
+            <span className="block text-xs text-[#514541] mt-1">
+              {t('navigation.calendar')}
             </span>
           </a>
           <a
@@ -363,11 +355,11 @@ export const RashifalPage: React.FC<{
             }}
             className="rounded-lg border border-stone-200 bg-white p-4 transition-colors hover:border-[#9A3412]"
           >
-            <span className="block font-semibold text-stone-900 text-sm">
-              BS ↔ AD मिति परिवर्तन
+            <span className="block font-semibold text-[#241D1B] text-sm">
+              {t('navigation.dateConverter')}
             </span>
-            <span className="block text-xs text-stone-500 mt-1">
-              २००० देखि २०९० वि.सं. सम्मका मिति रूपान्तरण
+            <span className="block text-xs text-[#514541] mt-1 break-words">
+              {t('routes.converterSubtitle')}
             </span>
           </a>
           {jyotishIndexingEnabled && (
@@ -379,11 +371,11 @@ export const RashifalPage: React.FC<{
               }}
               className="rounded-lg border border-stone-200 bg-white p-4 transition-colors hover:border-[#9A3412]"
             >
-              <span className="block font-semibold text-stone-900 text-sm">
-                तपाईंको कुण्डली बनाउनुहोस् (Create your Kundali)
+              <span className="block font-semibold text-[#241D1B] text-sm">
+                {t('navigation.kundali')}
               </span>
-              <span className="block text-xs text-stone-500 mt-1">
-                लग्न, ग्रहस्थिति र दशा सहितको जन्मपत्री गणना गर्नुहोस्
+              <span className="block text-xs text-[#514541] mt-1 break-words">
+                {t('kundali.subtitle')}
               </span>
             </a>
           )}

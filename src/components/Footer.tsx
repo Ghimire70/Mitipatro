@@ -31,7 +31,7 @@ export const Footer: React.FC<FooterProps> = ({
   return (
     <footer className="print-hidden mt-16 glass-surface--subtle glass-edge-highlight border-t border-white/60 shadow-xs">
       <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
+        <div className="grid min-w-0 max-w-full grid-cols-1 gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
             <a
               href="/"
@@ -119,6 +119,16 @@ export const Footer: React.FC<FooterProps> = ({
               {t('footer.editorialPolicies')}
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-[#514541]">
+              <li className="min-w-0">
+                <a href="/nepali-calendar-guide" onClick={(e) => handleLink(e, '/nepali-calendar-guide')} className="min-w-0 max-w-full break-words text-[#A52D25] hover:underline transition-colors">
+                  {t('footer.calendarGuide')}
+                </a>
+              </li>
+              <li className="min-w-0">
+                <a href="/blog" onClick={(e) => handleLink(e, '/blog')} className="min-w-0 max-w-full break-words text-[#A52D25] hover:underline transition-colors">
+                  {locale === 'ne' ? 'ब्लग' : 'Blog'}
+                </a>
+              </li>
               <li>
                 <a href="/about" onClick={(e) => handleLink(e, '/about')} className="text-[#A52D25] hover:underline transition-colors">
                   {t('footer.about')}

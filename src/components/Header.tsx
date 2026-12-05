@@ -29,6 +29,7 @@ export const Header: React.FC<HeaderProps> = ({
     ...(rashifalIndexingEnabled ? [{ label: t('navigation.rashifal'), path: '/rashifal' }] : []),
     ...(panchangIndexingEnabled ? [{ label: t('navigation.panchang'), path: '/panchang' }] : []),
     ...(jyotishIndexingEnabled ? [{ label: t('navigation.kundali'), path: '/kundali' }] : []),
+    { label: locale === 'ne' ? 'ब्लग' : 'Blog', path: '/blog' },
     { label: t('navigation.about'), path: '/about' },
     { label: t('navigation.contact'), path: '/contact' },
   ];
@@ -70,7 +71,8 @@ export const Header: React.FC<HeaderProps> = ({
               (item.path.startsWith('/holidays/') && currentPath.startsWith('/holidays/')) ||
               (item.path === '/rashifal' && currentPath.startsWith('/rashifal')) ||
               (item.path === '/kundali' && currentPath.startsWith('/kundali')) ||
-              (item.path === '/panchang' && currentPath.startsWith('/panchang'));
+              (item.path === '/panchang' && currentPath.startsWith('/panchang')) ||
+              (item.path === '/blog' && currentPath.startsWith('/blog'));
             return (
               <a
                 key={item.path}
@@ -135,7 +137,8 @@ export const Header: React.FC<HeaderProps> = ({
                 (item.path.startsWith('/holidays/') && currentPath.startsWith('/holidays/')) ||
                 (item.path === '/rashifal' && currentPath.startsWith('/rashifal')) ||
                 (item.path === '/kundali' && currentPath.startsWith('/kundali')) ||
-                (item.path === '/panchang' && currentPath.startsWith('/panchang'));
+                (item.path === '/panchang' && currentPath.startsWith('/panchang')) ||
+                (item.path === '/blog' && currentPath.startsWith('/blog'));
               return (
                 <a
                   key={item.path}
