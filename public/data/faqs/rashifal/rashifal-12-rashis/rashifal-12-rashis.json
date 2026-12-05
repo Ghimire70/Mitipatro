@@ -2,7 +2,7 @@
   "intent": "rashifal",
   "category": "rashifal-12-rashis",
   "count": 1,
-  "generatedAt": "2026-12-04T02:54:45.905Z",
+  "generatedAt": "2026-12-05T10:18:01.531Z",
   "faqs": [
     {
       "id": "af38c563b76373fecb4be169df32d17f44c70183",
@@ -11,7 +11,7 @@
       "intent": "rashifal",
       "category": "rashifal-12-rashis",
       "source": "editorial",
-      "generatedAt": "2026-12-04T02:54:27.197Z",
+      "generatedAt": "2026-12-05T10:17:36.299Z",
       "verified": true
     }
   ]

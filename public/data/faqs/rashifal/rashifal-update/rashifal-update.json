@@ -2,7 +2,7 @@
   "intent": "rashifal",
   "category": "rashifal-update",
   "count": 1,
-  "generatedAt": "2026-12-04T02:54:45.905Z",
+  "generatedAt": "2026-12-05T10:18:01.531Z",
   "faqs": [
     {
       "id": "a877fef02f552fecee2ae29e9072fbadbe5eb167",
@@ -13,8 +13,8 @@
       "source": "editorial",
       "bsYear": 2083,
       "bsMonth": 8,
-      "bsDay": 18,
-      "generatedAt": "2026-12-04T02:54:27.197Z",
+      "bsDay": 19,
+      "generatedAt": "2026-12-05T10:17:36.299Z",
       "verified": true
     }
   ]
