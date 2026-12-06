@@ -17,27 +17,33 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
   category,
   pageSize = 10,
 }) => {
-  if (faqs.length === 0) return null;
+  const usableFaqs = useMemo(
+    () => faqs.filter((item) => item.question?.trim() && item.answer?.trim()),
+    [faqs],
+  );
 
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
 
   const filtered = useMemo(() => {
-    return faqs.filter((item) => {
+    return usableFaqs.filter((item) => {
       const matchSearch =
         !searchQuery ||
-        item.question.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchCategory = !category || item.intent === category;
+        item.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.answer.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchCategory = !category || item.intent === category || item.category === category;
       return matchSearch && matchCategory;
     });
-  }, [faqs, searchQuery, category]);
+  }, [usableFaqs, searchQuery, category]);
 
   const [page, setPage] = useState(0);
-  const totalPages = Math.ceil(filtered.length / pageSize);
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const paginated = filtered.slice(page * pageSize, (page + 1) * pageSize);
 
-  const toggleItem = useCallback((question: string) => {
-    setExpanded((prev) => ({ ...prev, [question]: !prev[question] }));
+  const toggleItem = useCallback((key: string) => {
+    setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
   }, []);
+
+  if (filtered.length === 0) return null;
 
   return (
     <section aria-labelledby="faq-heading" className="mt-12 border-t border-stone-200 pt-10">
@@ -45,49 +51,55 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
         {heading}
       </h2>
       <dl className="mt-6 divide-y divide-stone-200 border-y border-stone-200">
-        {paginated.map((item) => (
-          <div key={item.id ?? item.question} className="py-5">
-            <dt
-              className="text-base font-semibold text-stone-900 cursor-pointer select-none"
-              onClick={() => toggleItem(item.question)}
-            >
-              {item.question}
-            </dt>
-            {expanded[item.question] && (
-              <dd className="mt-2 max-w-3xl text-sm leading-relaxed text-stone-600">
+        {paginated.map((item) => {
+          const key = item.id ?? item.question;
+          const isOpen = expanded[key] ?? true;
+          const contentId = `faq-${key.replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 48)}`;
+          return (
+            <div key={key} className="py-5">
+              <dt>
+                <button
+                  type="button"
+                  className="flex w-full items-start justify-between gap-4 text-left text-base font-semibold text-stone-900"
+                  aria-expanded={isOpen}
+                  aria-controls={contentId}
+                  onClick={() => toggleItem(key)}
+                >
+                  <span className="min-w-0 flex-1">{item.question}</span>
+                  <span aria-hidden="true" className="mt-0.5 shrink-0 text-stone-500">{isOpen ? '−' : '+'}</span>
+                </button>
+              </dt>
+              <dd
+                id={contentId}
+                hidden={!isOpen}
+                className="mt-2 max-w-3xl text-sm leading-relaxed text-stone-600"
+              >
                 {item.answer}
               </dd>
-            )}
-          </div>
-        ))}
+            </div>
+          );
+        })}
       </dl>
 
       {totalPages > 1 && (
-        <div className="mt-6 flex items-center justify-between">
+        <div className="mt-6 flex items-center justify-between gap-4">
           <p className="text-xs text-stone-500">
-            Showing {page * pageSize + 1}-{' '}
-            {Math.min((page + 1) * pageSize, filtered.length)} of {filtered.length}
+            Showing {page * pageSize + 1}-{Math.min((page + 1) * pageSize, filtered.length)} of {filtered.length}
           </p>
-          <div className="flex gap-1">
+          <div className="flex gap-2">
             <button
+              type="button"
               disabled={page === 0}
               onClick={() => setPage((p) => Math.max(p - 1, 0))}
-              className="px-3 py-1.5 rounded-md text-sm font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none ${
-                page === 0
-                  ? 'border border-stone-200 text-stone-400 bg-white'
-                  : 'button-primary px-3 py-1.5 text-white'
-              }"
+              className="px-3 py-1.5 rounded-md text-sm font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none border border-stone-200 bg-white text-stone-700"
             >
               Prev
             </button>
             <button
+              type="button"
               disabled={page >= totalPages - 1}
               onClick={() => setPage((p) => Math.min(p + 1, totalPages - 1))}
-              className="px-3 py-1.5 rounded-md text-sm font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none ${
-                page >= totalPages - 1
-                  ? 'border border-stone-200 text-stone-400 bg-white'
-                  : 'button-primary px-3 py-1.5 text-white'
-              }"
+              className="px-3 py-1.5 rounded-md text-sm font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none border border-stone-200 bg-white text-stone-700"
             >
               Next
             </button>

@@ -13,6 +13,7 @@ import { FAQ_INDEX_VERSION } from '../../lib/faqTypes';
 
 const SOURCE_DIR = path.resolve(process.cwd(), 'data', 'faqs');
 const PUBLIC_DIR = path.resolve(process.cwd(), 'public', 'data', 'faqs');
+const RESEARCH_DIR = path.resolve(process.cwd(), 'data', 'faq-research');
 
 function ensureDir(dir: string): void {
   fs.mkdirSync(dir, { recursive: true });
@@ -24,8 +25,8 @@ function atomicWriteJson(filePath: string, data: unknown): void {
   fs.renameSync(tmp, filePath);
 }
 
-function shardDirFor(intent: string, category: string): string {
-  return path.join(SOURCE_DIR, intent, category);
+export function isPublishableFaq(item: FaqItem): boolean {
+  return Boolean(item.question?.trim()) && Boolean(item.answer?.trim()) && item.verified === true;
 }
 
 export function writeShards(faqs: FaqItem[]): FaqShard[] {
@@ -91,3 +92,23 @@ export function writeShards(faqs: FaqItem[]): FaqShard[] {
 
   return shards;
 }
+
+export function writeResearchFaqs(items: FaqItem[]): string {
+  ensureDir(RESEARCH_DIR);
+  const now = new Date().toISOString();
+  const sorted = [...items].sort((a, b) => {
+    const ak = `${a.intent}|${a.category}|${a.question}`;
+    const bk = `${b.intent}|${b.category}|${b.question}`;
+    return ak.localeCompare(bk);
+  });
+  const filePath = path.join(RESEARCH_DIR, 'search-queries.json');
+  atomicWriteJson(filePath, {
+    kind: 'faq-research-queries',
+    description: 'Raw/unverified search-demand query candidates. Not publishable FAQ content.',
+    generatedAt: now,
+    count: sorted.length,
+    items: sorted,
+  });
+  return filePath;
+}
+

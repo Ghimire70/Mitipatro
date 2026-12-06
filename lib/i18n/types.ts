@@ -427,4 +427,17 @@ export interface LocaleDictionary {
     readArticle: string;
     minRead: string;
   };
+  faq: {
+    title: string;
+    description: string;
+    loading: string;
+    unavailable: string;
+    breadcrumbHome: string;
+    breadcrumbFaq: string;
+    searchPlaceholder: string;
+    allCategories: string;
+    questionsCount: string;
+    loadMore: string;
+    loadMoreHint: string;
+  };
 }

@@ -129,6 +129,11 @@ export const Footer: React.FC<FooterProps> = ({
                   {locale === 'ne' ? 'ब्लग' : 'Blog'}
                 </a>
               </li>
+              <li className="min-w-0">
+                <a href="/faq" onClick={(e) => handleLink(e, '/faq')} className="min-w-0 max-w-full break-words text-[#A52D25] hover:underline transition-colors">
+                  {locale === 'ne' ? 'प्रश्नोत्तर (FAQ)' : 'FAQ'}
+                </a>
+              </li>
               <li>
                 <a href="/about" onClick={(e) => handleLink(e, '/about')} className="text-[#A52D25] hover:underline transition-colors">
                   {t('footer.about')}

@@ -13,7 +13,7 @@ import { collectGscQueries } from './sync/collectors/gsc';
 import { collectAutocompleteQueries } from './sync/collectors/autocomplete';
 import { collectTrendsQueries } from './sync/collectors/trends';
 import { generateDeterministicFaqs } from './sync/generator/deterministic';
-import { writeShards } from './sync/writer';
+import { isPublishableFaq, writeResearchFaqs, writeShards } from './sync/writer';
 import { classifyIntent, dedup } from '../lib/faqNormalizer';
 import type { FaqItem } from '../lib/faqTypes';
 
@@ -107,40 +107,43 @@ async function main(): Promise<void> {
   const generatedFaqs = generateDeterministicFaqs();
   console.log(`[sync:faqs] Deterministic generator produced ${generatedFaqs.length} FAQs.`);
 
-  // 5. Convert search queries into candidate FAQ items (intent + general source)
-  const queryFaqs: FaqItem[] = uniqueQueries
+  // 5. Convert search queries into research records (NOT publishable FAQ content).
+  //    Raw search demand is preserved separately for editorial review; it must not
+  //    be published as public FAQ answers.
+  const queryResearch: FaqItem[] = uniqueQueries
     .slice(0, args.limit ?? Infinity)
     .map((q) => {
       const intent = classifyIntent(q);
-      const category = intent === 'general' ? 'search-demand' : intent;
       return {
-        id: '', // filled by faq() canonicalHash
+        id: '',
         question: q.charAt(0).toUpperCase() + q.slice(1),
-        answer: '', // placeholder; synthesizer would need context to answer arbitrary queries
+        answer: '',
         intent,
-        category,
-        source: intent === 'general' ? 'trends' : 'autocomplete',
+        category: 'search-demand',
+        source: 'trends',
         generatedAt: now,
-        verified: false, // arbitrary search queries can't be engine-verified without context
+        verified: false,
       } as FaqItem;
     });
 
-  // 6. Combine: deterministic (verified) first, then query-derived (unverified placeholders)
-  const combined: FaqItem[] = [...generatedFaqs, ...queryFaqs];
+  // 6. Publishable FAQs are deterministic/editorial verified items only.
+  const publishable = dedup(generatedFaqs).filter(isPublishableFaq);
+  const research = dedup(queryResearch);
+  console.log(`[sync:faqs] Publishable FAQs: ${publishable.length}.`);
+  console.log(`[sync:faqs] Research query candidates (not published): ${research.length}.`);
 
-  // 7. Dedup by canonical hash (question + intent)
-  const deduped = dedup(combined);
-  console.log(`[sync:faqs] After dedup: ${deduped.length} FAQs (from ${combined.length} raw).`);
-
-  // 8. Write shards (unless dry-run)
+  // 7. Write outputs (unless dry-run)
   if (args.dryRun) {
     console.log('[sync:faqs] Dry-run complete. No files written.');
-    console.log(`[sync:faqs] Would write ${deduped.length} FAQs across shards.`);
+    console.log(`[sync:faqs] Would write ${publishable.length} publishable FAQs to data/faqs and public/data/faqs.`);
+    console.log(`[sync:faqs] Would write ${research.length} research queries to data/faq-research/search-queries.json.`);
     return;
   }
 
-  const shards = writeShards(deduped);
-  console.log(`[sync:faqs] Wrote ${shards.length} shards with ${deduped.length} total FAQs.`);
+  const shards = writeShards(publishable);
+  const researchPath = writeResearchFaqs(research);
+  console.log(`[sync:faqs] Wrote ${shards.length} publishable shards with ${publishable.length} total FAQs.`);
+  console.log(`[sync:faqs] Wrote research queries: ${researchPath}`);
   console.log('[sync:faqs] Sync complete.');
 }
 

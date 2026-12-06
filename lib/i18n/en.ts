@@ -573,4 +573,17 @@ export const en: LocaleDictionary = {
     readArticle: 'Read article',
     minRead: 'min read',
   },
+  faq: {
+    title: 'Frequently Asked Questions',
+    description: 'Answers about the Nepali (Bikram Sambat) calendar, BS–AD conversion, months, holidays, and how to use MitiPatro tools.',
+    loading: 'Loading questions…',
+    unavailable: 'FAQ content is not available right now.',
+    breadcrumbHome: 'Home',
+    breadcrumbFaq: 'FAQ',
+    searchPlaceholder: 'Search questions…',
+    allCategories: 'All',
+    questionsCount: 'questions',
+    loadMore: 'Load more questions',
+    loadMoreHint: 'Showing a curated set first. Search, choose a category, or load more to browse all verified FAQs.',
+  },
 };

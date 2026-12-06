@@ -1,7 +1,7 @@
 {
   "version": "1",
-  "generatedAt": "2026-12-05T10:18:01.531Z",
-  "totalCount": 2079,
+  "generatedAt": "2026-12-06T09:07:21.370Z",
+  "totalCount": 513,
   "shards": [
     {
       "path": "/data/faqs/converter/ad-to-bs/ad-to-bs.json",
@@ -32,13 +32,6 @@
       "generatedAt": "2026-12-05T10:18:01.531Z"
     },
     {
-      "path": "/data/faqs/converter/converter/converter.json",
-      "intent": "converter",
-      "category": "converter",
-      "count": 93,
-      "generatedAt": "2026-12-05T10:18:01.531Z"
-    },
-    {
       "path": "/data/faqs/general/about/about.json",
       "intent": "general",
       "category": "about",
@@ -53,13 +46,6 @@
       "generatedAt": "2026-12-05T10:18:01.531Z"
     },
     {
-      "path": "/data/faqs/general/search-demand/search-demand.json",
-      "intent": "general",
-      "category": "search-demand",
-      "count": 311,
-      "generatedAt": "2026-12-05T10:18:01.531Z"
-    },
-    {
       "path": "/data/faqs/holiday/holiday-date/holiday-date.json",
       "intent": "holiday",
       "category": "holiday-date",
@@ -71,13 +57,6 @@
       "intent": "holiday",
       "category": "holiday-public-status",
       "count": 48,
-      "generatedAt": "2026-12-05T10:18:01.531Z"
-    },
-    {
-      "path": "/data/faqs/holiday/holiday/holiday.json",
-      "intent": "holiday",
-      "category": "holiday",
-      "count": 154,
       "generatedAt": "2026-12-05T10:18:01.531Z"
     },
     {
@@ -123,13 +102,6 @@
       "generatedAt": "2026-12-05T10:18:01.531Z"
     },
     {
-      "path": "/data/faqs/month/month/month.json",
-      "intent": "month",
-      "category": "month",
-      "count": 52,
-      "generatedAt": "2026-12-05T10:18:01.531Z"
-    },
-    {
       "path": "/data/faqs/month/year-span/year-span.json",
       "intent": "month",
       "category": "year-span",
@@ -172,13 +144,6 @@
       "generatedAt": "2026-12-05T10:18:01.531Z"
     },
     {
-      "path": "/data/faqs/rashifal/rashifal/rashifal.json",
-      "intent": "rashifal",
-      "category": "rashifal",
-      "count": 46,
-      "generatedAt": "2026-12-05T10:18:01.531Z"
-    },
-    {
       "path": "/data/faqs/tithi/tithi-date/tithi-date.json",
       "intent": "tithi",
       "category": "tithi-date",
@@ -186,24 +151,10 @@
       "generatedAt": "2026-12-05T10:18:01.531Z"
     },
     {
-      "path": "/data/faqs/tithi/tithi/tithi.json",
-      "intent": "tithi",
-      "category": "tithi",
-      "count": 508,
-      "generatedAt": "2026-12-05T10:18:01.531Z"
-    },
-    {
       "path": "/data/faqs/today/today-date/today-date.json",
       "intent": "today",
       "category": "today-date",
       "count": 4,
-      "generatedAt": "2026-12-05T10:18:01.531Z"
-    },
-    {
-      "path": "/data/faqs/today/today/today.json",
-      "intent": "today",
-      "category": "today",
-      "count": 402,
       "generatedAt": "2026-12-05T10:18:01.531Z"
     }
   ]

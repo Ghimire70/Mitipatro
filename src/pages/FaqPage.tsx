@@ -1,79 +1,74 @@
-// src/pages/FaqPage.tsx
+﻿// src/pages/FaqPage.tsx
 //
 // Dedicated FAQ hub at /faq. Searchable, category-filtered, paginated Q&A.
-// FAQ data lives in sharded JSON under public/data/faqs/ (fetched at runtime,
-// never bundled into the client JS).
+// Initial HTML includes a small curated, verified FAQ subset (SSR-visible).
+// Full FAQ shards are loaded only on user interaction (search/category/load more).
 //
-// New pages default to noindex (per AGENTS.md): /faq is hidden from navigation
-// and sitemap until the user explicitly opts it in.
+// /faq is noindex by default (per AGENTS.md / SEO config): hidden from sitemap
+// and not promoted for indexing until explicitly opted in.
 
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import type { FaqIndex, FaqItem, FaqShard } from '../../lib/faqTypes';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { FaqIndex, FaqItem } from '../../lib/faqTypes';
+import { CURATED_FAQS } from '../../lib/faq/curatedFaqs';
 import { FaqSection } from '../components/FaqSection';
 import { FaqSearchBox } from '../components/FaqSearchBox';
 import { FaqCategoryTabs } from '../components/FaqCategoryTabs';
+import { useLocale } from '../../contexts/LocaleContext';
 
 interface FaqPageProps {
   onNavigate: (path: string) => void;
 }
 
+function mergeFaqs(items: FaqItem[]): FaqItem[] {
+  const seen = new Set<string>();
+  const out: FaqItem[] = [];
+  for (const item of items) {
+    const q = item.question?.trim();
+    const a = item.answer?.trim();
+    if (!q || !a) continue;
+    const key = (item.id && item.id.trim()) || `${item.intent}|${q.toLowerCase()}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(item);
+  }
+  return out;
+}
+
 export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
+  const { t } = useLocale();
   const [index, setIndex] = useState<FaqIndex | null>(null);
-  const [shards, setShards] = useState<Map<string, FaqItem[]>>(new Map());
-  const [loading, setLoading] = useState(false);
+  const [extraFaqs, setExtraFaqs] = useState<FaqItem[]>([]);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [loadedAll, setLoadedAll] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [page, setPage] = useState(0);
   const pageSize = 10;
+  const loadStartedRef = useRef(false);
 
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      setLoading(true);
-      try {
-        const res = await fetch('/data/faqs/index.json', { cache: 'no-store' });
-        if (!res.ok) throw new Error(`index.json ${res.status}`);
-        const data: FaqIndex = await res.json();
-        if (!cancelled) setIndex(data);
-      } catch (err) {
-        console.warn('[FaqPage] Failed to load FAQ index:', err);
-      } finally {
-        if (!cancelled) setLoading(false);
+  const allFaqs = useMemo(() => mergeFaqs([...CURATED_FAQS, ...extraFaqs]), [extraFaqs]);
+
+  const categories = useMemo(() => {
+    const set = new Set<string>();
+    for (const item of CURATED_FAQS) if (item.category) set.add(item.category);
+    if (index) {
+      for (const s of index.shards) {
+        if (s.category && s.category !== 'search-demand') set.add(s.category);
       }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const fetchShard = useCallback(async (path: string): Promise<FaqItem[]> => {
-    const cached = shards.get(path);
-    if (cached) return cached;
-    try {
-      const res = await fetch(path, { cache: 'no-store' });
-      if (!res.ok) return [];
-      const data = (await res.json()) as { faqs: FaqItem[] };
-      const items = data.faqs ?? [];
-      setShards((prev) => new Map(prev).set(path, items));
-      return items;
-    } catch {
-      return [];
+    } else {
+      for (const item of extraFaqs) if (item.category && item.category !== 'search-demand') set.add(item.category);
     }
-  }, [shards]);
-
-  const allFaqs = useMemo(() => {
-    const items: FaqItem[] = [];
-    for (const arr of shards.values()) items.push(...arr);
-    return items;
-  }, [shards]);
+    return [...set].sort();
+  }, [index, extraFaqs]);
 
   const filtered = useMemo(() => {
     return allFaqs.filter((item) => {
       const matchSearch =
         !searchQuery ||
-        item.question.toLowerCase().includes(searchQuery.toLowerCase());
+        item.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.answer.toLowerCase().includes(searchQuery.toLowerCase());
       const matchCategory =
-        activeCategory === 'all' || item.intent === activeCategory;
+        activeCategory === 'all' || item.intent === activeCategory || item.category === activeCategory;
       return matchSearch && matchCategory;
     });
   }, [allFaqs, searchQuery, activeCategory]);
@@ -81,46 +76,55 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const paginated = filtered.slice(page * pageSize, (page + 1) * pageSize);
 
-  const categories = useMemo(() => {
-    const set = new Set<string>();
-    if (index) {
-      for (const s of index.shards) set.add(s.category);
+  const loadAllShards = useCallback(async () => {
+    if (loadedAll || loadingMore || loadStartedRef.current) return;
+    loadStartedRef.current = true;
+    setLoadingMore(true);
+    try {
+      let idx = index;
+      if (!idx) {
+        const res = await fetch('/data/faqs/index.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`index.json ${res.status}`);
+        idx = (await res.json()) as FaqIndex;
+        setIndex(idx);
+      }
+      const shards = (idx.shards || []).filter((s) => s.category !== 'search-demand');
+      const loaded: FaqItem[] = [];
+      for (let i = 0; i < shards.length; i += 3) {
+        const batch = shards.slice(i, i + 3);
+        const results = await Promise.all(batch.map(async (s) => {
+          try {
+            const res = await fetch(s.path, { cache: 'no-store' });
+            if (!res.ok) return [] as FaqItem[];
+            const data = (await res.json()) as { faqs?: FaqItem[] };
+            return (data.faqs ?? []).filter((item) => item.question?.trim() && item.answer?.trim() && item.category !== 'search-demand');
+          } catch {
+            return [] as FaqItem[];
+          }
+        }));
+        for (const arr of results) loaded.push(...arr);
+        setExtraFaqs((prev) => mergeFaqs([...prev, ...loaded]));
+      }
+      setLoadedAll(true);
+    } catch (err) {
+      console.warn('[FaqPage] Failed to load FAQ shards:', err);
+      loadStartedRef.current = false; // allow retry
+    } finally {
+      setLoadingMore(false);
     }
-    return [...set].sort();
-  }, [index]);
+  }, [index, loadedAll, loadingMore]);
 
-  const loadMoreShards = useCallback(async () => {
-    if (!index) return;
-    const toFetch = index.shards.filter((s) => !shards.has(s.path));
-    for (const s of toFetch.slice(0, 3)) {
-      await fetchShard(s.path);
-    }
-  }, [index, shards, fetchShard]);
+  const handleSearch = useCallback((q: string) => {
+    setSearchQuery(q);
+    setPage(0);
+    if (q.trim()) void loadAllShards();
+  }, [loadAllShards]);
 
-  useEffect(() => {
-    loadMoreShards();
-  }, [loadMoreShards]);
-
-  if (loading && !index) {
-    return (
-      <div className="mx-auto max-w-4xl px-4 py-16 text-center">
-        <p className="text-stone-600">Loading questions…</p>
-      </div>
-    );
-  }
-
-  if (!index) {
-    return (
-      <div className="mx-auto max-w-4xl px-4 py-16 text-center">
-        <h1 className="font-display text-3xl font-bold text-stone-900">
-          Frequently Asked Questions
-        </h1>
-        <p className="mt-4 text-stone-600">
-          FAQ data is not available. Run <code>npm run sync:faqs</code> to generate it.
-        </p>
-      </div>
-    );
-  }
+  const handleCategory = useCallback((cat: string) => {
+    setActiveCategory(cat);
+    setPage(0);
+    if (cat !== 'all') void loadAllShards();
+  }, [loadAllShards]);
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
@@ -133,46 +137,59 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate }) => {
           }}
           className="hover:text-[#9A3412] hover:underline"
         >
-          Home
+          {t('faq.breadcrumbHome')}
         </a>
         <span className="mx-2">/</span>
-        <span className="text-stone-800">Frequently Asked Questions</span>
+        <span className="text-stone-800">{t('faq.breadcrumbFaq')}</span>
       </nav>
 
       <h1 className="font-display text-3xl font-bold text-stone-900 mb-2">
-        Frequently Asked Questions
+        {t('faq.title')}
       </h1>
       <p className="mb-8 max-w-2xl text-stone-600">
-        Verified answers about the Nepali (Bikram Sambat) calendar, dates,
-        festivals, holidays, and rashifal — computed directly from MitiPatro&rsquo;s
-        calendar engine.
+        {t('faq.description')}
       </p>
 
       <FaqSearchBox
         value={searchQuery}
         onChange={setSearchQuery}
-        onSearch={(q) => {
-          setSearchQuery(q);
-          setPage(0);
-        }}
+        onSearch={handleSearch}
+        placeholder={t('faq.searchPlaceholder')}
       />
 
       <FaqCategoryTabs
         categories={categories}
         activeCategory={activeCategory}
-        onCategory={(cat) => {
-          setActiveCategory(cat);
-          setPage(0);
-        }}
+        onCategory={handleCategory}
+        allLabel={t('faq.allCategories')}
       />
 
       <FaqSection
-        heading={`${filtered.length} questions`}
+        heading={`${filtered.length} ${t('faq.questionsCount')}`}
         faqs={paginated}
         searchQuery={searchQuery}
         category={activeCategory === 'all' ? undefined : activeCategory}
         pageSize={pageSize}
       />
+      {filtered.length === 0 && (
+        <p className="mt-6 text-sm text-stone-600">
+          {loadingMore ? t('faq.loading') : (searchQuery ? `No results found for "${searchQuery}".` : 'No questions available in this category yet.')}
+        </p>
+      )}
+
+      {!loadedAll && (
+        <div className="mt-6 flex flex-col items-start gap-2">
+          <button
+            type="button"
+            onClick={() => void loadAllShards()}
+            disabled={loadingMore}
+            className="rounded-md border border-stone-200 bg-white px-4 py-2 text-sm font-medium text-stone-700 transition-colors hover:bg-[#F3EFE6]/50 disabled:opacity-60"
+          >
+            {loadingMore ? t('faq.loading') : t('faq.loadMore')}
+          </button>
+          <p className="text-xs text-stone-500">{t('faq.loadMoreHint')}</p>
+        </div>
+      )}
 
       {totalPages > 1 && (
         <div className="mt-8 flex items-center justify-between">
