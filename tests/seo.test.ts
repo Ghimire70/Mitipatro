@@ -21,7 +21,7 @@ import { render } from "../src/entry-server";
 import { getHolidaysForYear } from "../lib/holidays";
 
 const SAMPLE_NOW_MS = new Date("2026-11-14T06:15:00.000Z").getTime(); // Kartik 28, 2083 BS
-const ORIGIN = "https://mitipatro.com";
+const ORIGIN = "https://mitipatro.nepsof.com";
 
 test("SITE_URL is used for canonical URLs and sitemap entries", async () => {
   const siteUrl = getSiteUrl({ SITE_URL: "https://calendar.example/" });
@@ -37,7 +37,7 @@ test("SITE_URL is used for canonical URLs and sitemap entries", async () => {
   assert.equal(canonicalUrl, "https://calendar.example/calendar/2083/baisakh");
   assert.ok(sitemap.includes("<loc>https://calendar.example/</loc>"));
   assert.ok(sitemap.includes(`<loc>${canonicalUrl}</loc>`));
-  assert.ok(!sitemap.includes("https://mitipatro.com"));
+  assert.ok(!sitemap.includes("https://mitipatro.nepsof.com"));
 });
 
 test("SITE_URL normalizes trailing slashes, production HTTPS, and www hosts", async () => {
@@ -133,6 +133,47 @@ test("NOINDEX_SITE defaults on and can be disabled for launch", async () => {
   assert.equal(liveSeo.robots, "index, follow");
   assert.match(generateRobotsTxt(ORIGIN, true), /Disallow: \//);
   assert.match(generateRobotsTxt(ORIGIN, false), /Allow: \//);
+});
+
+test("production config avoids localhost/noindex defaults on Vercel production", () => {
+  const prodEnv = {
+    VERCEL_ENV: "production",
+    VERCEL_PROJECT_PRODUCTION_URL: "mitipatro.nepsof.com",
+  } as NodeJS.ProcessEnv;
+
+  assert.equal(getSiteUrl(prodEnv), "https://mitipatro.nepsof.com");
+  assert.equal(isNoindexSiteEnabled(prodEnv), false);
+  assert.equal(isNoindexSiteEnabled({ ...prodEnv, NOINDEX_SITE: "true" }), true);
+  assert.equal(isNoindexSiteEnabled({ ...prodEnv, NOINDEX_SITE: "false" }), false);
+
+  const faqSeo = getSeoForRoute(
+    "/faq",
+    "https://mitipatro.nepsof.com",
+    new Date(SAMPLE_NOW_MS),
+    false,
+  );
+  assert.equal(faqSeo.robots, "noindex, follow");
+
+  const robots = generateRobotsTxt("https://mitipatro.nepsof.com", false);
+  assert.match(robots, /Allow: \//);
+  assert.match(robots, /Sitemap: https:\/\/mitipatro\.nepsof\.com\/sitemap\.xml/);
+  assert.doesNotMatch(robots, /localhost/);
+  assert.doesNotMatch(robots, /Disallow: \//);
+
+  const sitemap = generateSitemapXml(
+    "https://mitipatro.nepsof.com",
+    new Date(SAMPLE_NOW_MS),
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+  );
+  assert.match(sitemap, /<loc>https:\/\/mitipatro\.nepsof\.com\/<\/loc>/);
+  assert.doesNotMatch(sitemap, /localhost/);
+  assert.doesNotMatch(sitemap, /\/faq</);
+  assert.doesNotMatch(sitemap, /\/blog</);
 });
 
 test("converter tools default to noindex and enter the sitemap only when enabled", async () => {

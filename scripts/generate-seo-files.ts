@@ -29,6 +29,12 @@ const blogIndexingEnabled = isBlogIndexingEnabled();
 if (!process.env.SITE_URL?.trim()) {
   console.warn(`[seo] SITE_URL not set; falling back to ${siteUrl}. Set SITE_URL to the canonical production origin before production builds.`);
 }
+if (process.env.VERCEL_ENV === 'production' && !process.env.NOINDEX_SITE?.trim()) {
+  console.warn('[seo] NOINDEX_SITE not set on Vercel production; defaulting to indexable. Set NOINDEX_SITE="false" explicitly in Vercel Production.');
+}
+if (siteUrl.includes('localhost') && (process.env.VERCEL_ENV === 'production' || process.env.NODE_ENV === 'production')) {
+  console.warn(`[seo] WARNING: production build resolved site URL to ${siteUrl}. Set SITE_URL to the canonical production origin.`);
+}
 
 const sitemapXml = generateSitemapXml(
   siteUrl,

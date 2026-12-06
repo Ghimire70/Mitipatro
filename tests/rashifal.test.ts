@@ -20,7 +20,7 @@ import { generateSitemapPaths, getSeoForRoute } from '../lib/seo';
 import { render } from '../src/entry-server';
 import { computeRashifalEngine } from '../lib/rashifalEngine.js';
 
-const ORIGIN = 'https://mitipatro.com.np';
+const ORIGIN = 'https://mitipatro.nepsof.com';
 const SAMPLE_NOW_MS = new Date('2026-11-14T06:15:00.000Z').getTime(); // Kartik 28, 2083 BS
 
 test('twelve Vedic Rashis are correctly defined in canonical order with accurate Nepali and English names', () => {

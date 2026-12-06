@@ -4,7 +4,7 @@ import { generateSitemapPaths, getSeoForRoute } from '../lib/seo';
 import { generateSitemapXml } from '../lib/sitemap';
 import { render } from '../src/entry-server';
 
-const ORIGIN = 'https://mitipatro.com';
+const ORIGIN = 'https://mitipatro.nepsof.com';
 const REFERENCE_NOW_MS = new Date('2025-04-08T06:15:00.000Z').getTime();
 
 async function renderRoute(pathname: string, nowMs: number, panchangIndexingEnabled = false): Promise<string> {

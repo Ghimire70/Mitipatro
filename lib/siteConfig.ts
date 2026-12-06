@@ -12,11 +12,29 @@ function isLocalHost(hostname: string): boolean {
   );
 }
 
+function getDefaultSiteUrl(env: NodeJS.ProcessEnv): string {
+  const explicit = env.SITE_URL?.trim();
+  if (explicit) return explicit;
+
+  // On Vercel production, prefer the configured production domain over localhost.
+  // SITE_URL should still be set explicitly; this prevents localhost leaking into metadata.
+  if (env.VERCEL_ENV === 'production') {
+    const vercelProdUrl = env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+    if (vercelProdUrl) {
+      return vercelProdUrl.startsWith('http://') || vercelProdUrl.startsWith('https://')
+        ? vercelProdUrl
+        : `https://${vercelProdUrl}`;
+    }
+  }
+
+  return DEFAULT_SITE_URL;
+}
+
 export function getSiteUrl(
   env: NodeJS.ProcessEnv = process.env,
-  production = env.NODE_ENV === 'production',
+  production = env.NODE_ENV === 'production' || env.VERCEL_ENV === 'production',
 ): string {
-  const rawSiteUrl = env.SITE_URL?.trim() || DEFAULT_SITE_URL;
+  const rawSiteUrl = getDefaultSiteUrl(env);
   const siteUrl = new URL(rawSiteUrl);
   if (siteUrl.protocol !== 'http:' && siteUrl.protocol !== 'https:') {
     throw new Error('SITE_URL must use http or https.');
@@ -57,7 +75,14 @@ export function getCanonicalHostRedirect(
 
 export function isNoindexSiteEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
   const value = env.NOINDEX_SITE;
-  return value === undefined || value.trim().toLowerCase() !== 'false';
+  if (value !== undefined && value.trim() !== '') {
+    return value.trim().toLowerCase() !== 'false';
+  }
+  // Default safe: noindex for local/preview/dev unless explicitly configured.
+  // Production deployments should set NOINDEX_SITE=false explicitly; as a guard,
+  // Vercel production defaults to indexable to avoid accidentally blocking the live site.
+  if (env.VERCEL_ENV === 'production') return false;
+  return true;
 }
 
 export function isConverterToolsIndexingEnabled(env: NodeJS.ProcessEnv = process.env): boolean {

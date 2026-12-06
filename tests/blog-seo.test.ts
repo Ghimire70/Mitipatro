@@ -9,7 +9,7 @@ import { render } from '../src/entry-server.tsx';
 import { BlogPostPage } from '../src/pages/BlogPostPage.tsx';
 import type { BlogPost } from '../lib/blog/types.ts';
 
-const ORIGIN = 'https://mitipatro.com';
+const ORIGIN = 'https://mitipatro.nepsof.com';
 const NOW = new Date('2026-12-04T00:00:00+05:45');
 
 function makePost(overrides: Partial<BlogPost> = {}): BlogPost {
