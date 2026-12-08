@@ -2,7 +2,7 @@
   "intent": "rashifal",
   "category": "rashifal-method",
   "count": 1,
-  "generatedAt": "2026-12-07T11:04:27.095Z",
+  "generatedAt": "2026-12-08T12:54:21.887Z",
   "faqs": [
     {
       "id": "7738bc779867a0761d032975a45b994cd93e89d4",
@@ -11,7 +11,7 @@
       "intent": "rashifal",
       "category": "rashifal-method",
       "source": "editorial",
-      "generatedAt": "2026-12-07T11:04:01.454Z",
+      "generatedAt": "2026-12-08T12:54:02.772Z",
       "verified": true
     }
   ]
