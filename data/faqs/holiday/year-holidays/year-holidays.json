@@ -2,7 +2,7 @@
   "intent": "holiday",
   "category": "year-holidays",
   "count": 4,
-  "generatedAt": "2026-12-08T12:54:21.887Z",
+  "generatedAt": "2026-12-09T14:22:28.360Z",
   "faqs": [
     {
       "id": "a46dd0d7234ae0d2ced8bf2d5b5a9faefdb0e829",
@@ -12,7 +12,7 @@
       "category": "year-holidays",
       "source": "deterministic",
       "bsYear": 2082,
-      "generatedAt": "2026-12-08T12:54:02.770Z",
+      "generatedAt": "2026-12-09T14:22:03.985Z",
       "verified": true
     },
     {
@@ -23,7 +23,7 @@
       "category": "year-holidays",
       "source": "deterministic",
       "bsYear": 2083,
-      "generatedAt": "2026-12-08T12:54:02.770Z",
+      "generatedAt": "2026-12-09T14:22:03.985Z",
       "verified": true
     },
     {
@@ -34,7 +34,7 @@
       "category": "year-holidays",
       "source": "deterministic",
       "bsYear": 2084,
-      "generatedAt": "2026-12-08T12:54:02.770Z",
+      "generatedAt": "2026-12-09T14:22:03.985Z",
       "verified": true
     },
     {
@@ -45,7 +45,7 @@
       "category": "year-holidays",
       "source": "deterministic",
       "bsYear": 2085,
-      "generatedAt": "2026-12-08T12:54:02.770Z",
+      "generatedAt": "2026-12-09T14:22:03.985Z",
       "verified": true
     }
   ]
