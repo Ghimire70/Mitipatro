@@ -2,7 +2,7 @@
   "intent": "month",
   "category": "year-total-days",
   "count": 4,
-  "generatedAt": "2026-12-09T14:22:28.360Z",
+  "generatedAt": "2026-12-10T16:28:26.410Z",
   "faqs": [
     {
       "id": "ca04e5025d62584d254231d40c366cf0afb3e908",
@@ -12,7 +12,7 @@
       "category": "year-total-days",
       "source": "deterministic",
       "bsYear": 2082,
-      "generatedAt": "2026-12-09T14:22:03.985Z",
+      "generatedAt": "2026-12-10T16:28:01.127Z",
       "verified": true
     },
     {
@@ -23,7 +23,7 @@
       "category": "year-total-days",
       "source": "deterministic",
       "bsYear": 2083,
-      "generatedAt": "2026-12-09T14:22:03.985Z",
+      "generatedAt": "2026-12-10T16:28:01.127Z",
       "verified": true
     },
     {
@@ -34,7 +34,7 @@
       "category": "year-total-days",
       "source": "deterministic",
       "bsYear": 2084,
-      "generatedAt": "2026-12-09T14:22:03.985Z",
+      "generatedAt": "2026-12-10T16:28:01.127Z",
       "verified": true
     },
     {
@@ -45,7 +45,7 @@
       "category": "year-total-days",
       "source": "deterministic",
       "bsYear": 2085,
-      "generatedAt": "2026-12-09T14:22:03.985Z",
+      "generatedAt": "2026-12-10T16:28:01.127Z",
       "verified": true
     }
   ]

@@ -2,7 +2,7 @@
   "intent": "converter",
   "category": "converter-range",
   "count": 1,
-  "generatedAt": "2026-12-09T14:22:28.360Z",
+  "generatedAt": "2026-12-10T16:28:26.410Z",
   "faqs": [
     {
       "id": "b9e9ca5ef3956cb3831c638f9c50ee59101a64f9",
@@ -11,7 +11,7 @@
       "intent": "converter",
       "category": "converter-range",
       "source": "editorial",
-      "generatedAt": "2026-12-09T14:22:03.987Z",
+      "generatedAt": "2026-12-10T16:28:01.129Z",
       "verified": true
     }
   ]
