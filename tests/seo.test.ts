@@ -113,6 +113,22 @@ test("canonical host redirects apply only to production custom-domain requests",
   );
 });
 
+test("local hosts are never redirected to the production domain", () => {
+  const productionSiteUrl = "https://mitipatro.nepsof.com";
+  for (const host of ["localhost:3000", "127.0.0.1:3000", "[::1]:3000", "0.0.0.0:3000"]) {
+    assert.equal(
+      getCanonicalHostRedirect(host, "http", "/", productionSiteUrl, true),
+      null,
+      `${host} must not redirect to ${productionSiteUrl}`,
+    );
+    assert.equal(
+      getCanonicalHostRedirect(host, "https", "/sitemap.xml", productionSiteUrl, true),
+      null,
+      `${host} must not redirect to ${productionSiteUrl}`,
+    );
+  }
+});
+
 test("Google Search Console verification tag is optional and home-only", async () => {
   assert.equal(getGoogleSiteVerificationTag("/", undefined), "");
   assert.equal(getGoogleSiteVerificationTag("/about", "token"), "");

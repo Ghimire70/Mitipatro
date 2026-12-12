@@ -56,12 +56,17 @@ function getNestedValue(tree: TranslationTree, key: TranslationKey): string {
   return typeof current === 'string' ? current : key;
 }
 
-export const LocaleProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [locale, setLocaleState] = useState<Locale>('en');
+export const LocaleProvider: React.FC<{ children: React.ReactNode; initialLocale?: Locale }> = ({
+  children,
+  initialLocale,
+}) => {
+  const [locale, setLocaleState] = useState<Locale>(initialLocale ?? 'en');
 
   useEffect(() => {
-    setLocaleState(getStoredLocale());
-  }, []);
+    if (initialLocale === undefined) {
+      setLocaleState(getStoredLocale());
+    }
+  }, [initialLocale]);
 
   useEffect(() => {
     if (typeof document !== 'undefined') {

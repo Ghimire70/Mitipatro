@@ -15,7 +15,7 @@ import {
   type RashiId,
   type HoroscopeRecord,
 } from '../lib/rashifal';
-import { bsToAd, getTodayNepal } from '../lib/bsConverter';
+import { adToBs, bsToAd, getTodayNepal } from '../lib/bsConverter';
 import { generateSitemapPaths, getSeoForRoute } from '../lib/seo';
 import { render } from '../src/entry-server';
 import { computeRashifalEngine } from '../lib/rashifalEngine.js';
@@ -122,6 +122,27 @@ test('weekly horoscope content clearly identifies coverage dates for all twelve 
     assert.ok(pred.healthNe, `Missing weekly health prediction for ${rashi.id}`);
     assert.ok(pred.luckyColorNe, `Missing weekly lucky color for ${rashi.id}`);
     assert.ok(pred.luckyNumber !== undefined, `Missing weekly lucky number for ${rashi.id}`);
+  }
+});
+
+test('sample week AdDate weekdays run Sunday through Saturday across 2026-11-08 to 2026-11-14', () => {
+  const expectedWeek = [
+    { date: '2026-11-08', weekday: 0, weekdayEn: 'Sunday', weekdayNe: 'आइतबार' },
+    { date: '2026-11-09', weekday: 1, weekdayEn: 'Monday', weekdayNe: 'सोमबार' },
+    { date: '2026-11-10', weekday: 2, weekdayEn: 'Tuesday', weekdayNe: 'मंगलबार' },
+    { date: '2026-11-11', weekday: 3, weekdayEn: 'Wednesday', weekdayNe: 'बुधबार' },
+    { date: '2026-11-12', weekday: 4, weekdayEn: 'Thursday', weekdayNe: 'बिहिबार' },
+    { date: '2026-11-13', weekday: 5, weekdayEn: 'Friday', weekdayNe: 'शुक्रबार' },
+    { date: '2026-11-14', weekday: 6, weekdayEn: 'Saturday', weekdayNe: 'शनिबार' },
+  ] as const;
+
+  for (const expected of expectedWeek) {
+    const bs = adToBs(expected.date);
+    const ad = bsToAd(bs.year, bs.month, bs.day);
+    assert.equal(ad.iso, expected.date);
+    assert.equal(ad.weekday, expected.weekday);
+    assert.equal(ad.weekdayEn, expected.weekdayEn);
+    assert.equal(ad.weekdayNe, expected.weekdayNe);
   }
 });
 

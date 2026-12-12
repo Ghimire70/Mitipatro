@@ -61,6 +61,25 @@ export function getCanonicalHostRedirect(
     return null;
   }
 
+  // Never redirect local development/preview requests to the hosted domain,
+  // even when SITE_URL points at production.
+  const rawHost = (requestHost || '').trim().toLowerCase();
+  const bracketedIpv6 = rawHost.match(/^\[([^\]]+)\](?::\d+)?$/);
+  const requestedHostname = bracketedIpv6
+    ? bracketedIpv6[1]
+    : rawHost.includes('::')
+      ? rawHost
+      : rawHost.split(':')[0];
+  if (
+    requestedHostname === 'localhost' ||
+    requestedHostname === '127.0.0.1' ||
+    requestedHostname === '::1' ||
+    requestedHostname === '0.0.0.0' ||
+    requestedHostname.endsWith('.localhost')
+  ) {
+    return null;
+  }
+
   const requestedHost = requestHost.toLowerCase();
   const canonicalHost = canonicalUrl.host.toLowerCase();
   if (requestedHost === canonicalHost && requestProtocol.toLowerCase() === 'https') {

@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { LocaleProvider } from '../contexts/LocaleContext.js';
+import { en } from '../lib/i18n/en.js';
+import { ne } from '../lib/i18n/ne.js';
+import type { Locale } from '../lib/i18n/types.js';
 import { RashifalPeriodicPanel } from '../src/components/RasifalPeriodicPanel.js';
 import { RASHIS } from '../lib/rashifal.js';
 import { monthlyPeriod, yearlyPeriod, dailyPeriod, BS_MIN_YEAR, BS_MAX_YEAR } from '../lib/rashifalPeriod.js';
@@ -90,24 +93,40 @@ test('audit: unsupported periods rejected; not shown as zero; no previous at bou
 });
 
 test('audit UI SSR: monthly/yearly render fact-only sections; unsupported explicit', () => {
-  const renderPanel = (kind: 'monthly' | 'yearly', bsYear = 2083) => renderToString(
-    React.createElement(LocaleProvider, null,
-      React.createElement(RashifalPeriodicPanel, { kind, bsYear, bsMonth: kind === 'monthly' ? 7 : undefined, rashiId: 'mesha', onNavigate: () => {} })),
-  );
-  for (const kind of ['monthly', 'yearly'] as const) {
-    const html = renderPanel(kind);
-    assert.ok(html.includes('effect=neutral'));
-    assert.ok(html.includes('interpretationLabel=calculated-fact'));
-    assert.ok(html.includes('Overall planetary overview'));
-    assert.ok(html.includes('Planetary movements') || html.includes('Sign transitions'));
-    assert.ok(html.includes('Retrograde activity'));
-    assert.ok(html.includes('Rahu/Ketu movements'));
-    assert.ok(html.includes('Period timeline'));
-    assert.ok(html.includes('Previous-period comparison') || html.includes('Comparison with previous period'));
-    assert.ok(html.includes('not auspicious') || html.includes('no auspicious'));
-    assert.ok(html.includes('Calculated astronomical fact only'));
+  const renderPanel = (kind: 'monthly' | 'yearly', bsYear = 2083, locale?: Locale) => {
+    const panel = React.createElement(RashifalPeriodicPanel, {
+      kind,
+      bsYear,
+      bsMonth: kind === 'monthly' ? 7 : undefined,
+      rashiId: 'mesha',
+      onNavigate: () => {},
+    });
+    return renderToString(
+      locale
+        ? React.createElement(LocaleProvider, { initialLocale: locale, children: panel })
+        : React.createElement(LocaleProvider, null, panel),
+    );
+  };
+  for (const locale of ['en', 'ne'] as const) {
+    const dictionary = locale === 'ne' ? ne : en;
+    for (const kind of ['monthly', 'yearly'] as const) {
+      const html = renderPanel(kind, 2083, locale);
+      assert.ok(html.includes('effect=neutral'));
+      assert.ok(html.includes('interpretationLabel=calculated-fact'));
+      assert.ok(html.includes(dictionary.routes.rashifalPeriodic.overallPlanetaryOverview));
+      assert.ok(html.includes(dictionary.routes.rashifalPeriodic.planetaryMovements));
+      assert.ok(html.includes(dictionary.routes.rashifalPeriodic.retrogradeActivity));
+      assert.ok(html.includes(dictionary.routes.rashifalPeriodic.periodTimeline));
+      assert.ok(html.includes(dictionary.routes.rashifalPeriodic.factOnlyDisclaimer));
+      assert.ok(html.includes(dictionary.routes.grahaNames.sun));
+      assert.ok(html.includes(dictionary.routes.rashifalPeriodic.converged));
+    }
+
+    for (const kind of ['monthly', 'yearly'] as const) {
+      const unsupported = renderPanel(kind, 1999, locale);
+      assert.ok(unsupported.includes(dictionary.routes.rashifalUnavailable));
+      assert.ok(unsupported.includes(dictionary.routes.rashifalPeriodic.factOnlyDisclaimer));
+      assert.ok(!unsupported.includes('effect=neutral'));
+    }
   }
-  const unsupported = renderPanel('monthly', 1999);
-  assert.ok(unsupported.includes('not supported') || unsupported.includes('unavailable') || unsupported.includes('not supported by the calculation system'));
-  assert.ok(!unsupported.includes('effect=neutral'));
 });

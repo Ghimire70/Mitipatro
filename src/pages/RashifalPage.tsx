@@ -55,6 +55,47 @@ export const RashifalPage: React.FC<{
     [nowMs],
   );
 
+  // Compute daily facts before any conditional return so every period uses the
+  // same hook order. This prevents switching periods from blanking the page.
+  const bsYear = periodBsYear ?? today.bs.year;
+  const bsMonth = periodBsMonth ?? today.bs.month;
+  const bsDay = periodBsDay ?? today.bs.day;
+  const adInfo = bsToAd(bsYear, bsMonth, bsDay);
+  const engineResult = computeRashifalEngine(bsYear, bsMonth, bsDay, 'mesha');
+  const moonRashiIndex = engineResult.moonRashiIndex;
+  const nextChange = engineResult.nextChangeUtc;
+  const changesSignToday = engineResult.changesSignToday;
+  const nextChangeKathmandu = nextChange
+    ? new Date(nextChange.getTime() + 5 * 3600 * 1000 + 45 * 60 * 1000)
+        .toISOString()
+        .replace(/T/, ' ')
+        .replace(/\..*/, '')
+    : null;
+
+  const readingsByRashi = useMemo(() => {
+    const readings: Record<string, { reading: RashifalReading | null; position: number }> = {};
+
+    for (const rashi of RASHIS) {
+      const position = moonPositionFromSign(rashi.order - 1, moonRashiIndex);
+      // Only approved editorial readings (variant "a") are published. Variants
+      // b/c are unpublished placeholders and must never blank out the page.
+      const variant: 'a' | 'b' | 'c' = 'a';
+      const reading = RASHIFAL_READINGS.find(
+        (r) => r.position === position && r.variant === variant,
+      );
+      const approvedReading =
+        reading &&
+        reading.approved === true &&
+        reading.source === 'original-editorial' &&
+        (reading.textNe.trim().length > 0 || Boolean(reading.textEn?.trim()))
+          ? reading
+          : null;
+      readings[rashi.id] = { reading: approvedReading, position };
+    }
+
+    return readings;
+  }, [moonRashiIndex]);
+
   // Gate: when off, Rashifal is noindex, out of sitemap, unlinked.
   if (!rashifalIndexingEnabled) {
     return (
@@ -115,85 +156,53 @@ export const RashifalPage: React.FC<{
   }
 
   // Weekly: use existing approved weekly editorial data; do not fall through to Daily.
+  // English weekly editorial text is not present in the current data, so each
+  // card falls back to a localized fact-only state instead of a blank card.
   if (period === 'weekly') {
     const weekly = getWeeklyRashifal(undefined, undefined, nowMs);
     const weeklyPredictions = RASHIS.map((rashi) => weekly.allPredictions?.[rashi.id]);
-    const weeklyCoverage = weekly.isAvailable
-      ? (locale === 'ne' ? weekly.coverageLabelNe : weekly.coverageLabelEn)
-      : (locale === 'ne' ? weekly.missingMessageNe : weekly.missingMessageEn);
+    const weeklyCoverage = locale === 'ne' ? weekly.coverageLabelNe : weekly.coverageLabelEn;
     return (
       <div className="mx-auto max-w-[1440px] min-w-0 px-4 py-8 sm:px-6 lg:px-8">
         <RashifalPeriodSwitcher period="weekly" rashiId={rashiId} onNavigate={onNavigate} />
-        <section className="surface-raised mt-6 p-4 sm:p-6">
+        <section className="surface-raised mt-6 min-w-0 max-w-full overflow-hidden p-4 sm:p-6">
           <h1 className="font-display text-3xl font-bold text-stone-900">{t('routes.rashifalPeriod.weekly') + ' ' + t('navigation.rashifal')}</h1>
-          <p className="mt-1 text-sm text-stone-600">{weeklyCoverage}</p>
+          <p className="mt-1 text-sm text-stone-600 break-words">
+            {weeklyCoverage} · {t('routes.rashifalCalculatedFacts')}
+          </p>
+          <p className="mt-2 text-xs text-[#514541] break-words">{t('routes.rashifalNoPrediction')}</p>
           {weekly.isAvailable ? (
             <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
               {RASHIS.map((rashi, index) => {
                 const pred = weeklyPredictions[index];
-                const hasWeeklyText = pred ? (locale === 'ne' ? pred.descriptionNe.trim().length > 0 : false) : false;
+                const editorialText = pred && locale === 'ne' ? pred.descriptionNe.trim() : '';
+                const careerText = pred && locale === 'ne' ? pred.careerNe?.trim() ?? '' : '';
                 return (
-                  <article key={rashi.id} className="min-w-0 rounded-lg border border-[#E9DED7] bg-white p-4">
+                  <article key={rashi.id} className="min-w-0 max-w-full overflow-hidden break-words rounded-lg border border-[#E9DED7] bg-white p-4">
                     <h2 className="font-display text-lg font-semibold">{locale === 'ne' ? rashi.nameNe : rashi.nameEn}</h2>
-                    {pred && hasWeeklyText ? (
+                    {editorialText ? (
                       <>
-                        <p className="mt-2 text-sm leading-relaxed text-stone-700">{pred.descriptionNe}</p>
-                        {locale === 'ne' && pred.careerNe ? <p className="mt-2 text-xs text-stone-600">{pred.careerNe}</p> : null}
+                        <p className="mt-2 text-sm leading-relaxed text-stone-700 [overflow-wrap:anywhere]">{editorialText}</p>
+                        {careerText ? <p className="mt-2 text-xs text-stone-600 [overflow-wrap:anywhere]">{careerText}</p> : null}
                       </>
-                    ) : <p className="mt-2 text-sm text-stone-500">{t('routes.rashifalUnavailable')}</p>}
+                    ) : (
+                      <p className="mt-2 text-sm leading-relaxed text-[#514541] [overflow-wrap:anywhere]">{t('routes.rashifalWeeklyUnavailable')}</p>
+                    )}
                   </article>
                 );
               })}
             </div>
-          ) : <p className="mt-4 rounded-lg border border-[#E9DED7] bg-white p-4 text-sm text-stone-600">{locale === 'ne' ? weekly.missingMessageNe : weekly.missingMessageEn}</p>}
+          ) : (
+            <div className="mt-4 min-w-0 max-w-full rounded-lg border border-[#E9DED7] bg-[#F8F3ED] p-4 break-words" role="status">
+              <p className="text-sm font-semibold text-[#241D1B]">{t('routes.rashifalWeeklyUnavailable')}</p>
+              <p className="mt-2 text-xs leading-5 text-[#514541]">{t('routes.rashifalPeriodic.factOnlyDisclaimer')}</p>
+              <p className="mt-2 text-xs text-[#514541]">{t('routes.rashifalPeriodic.noUnsupportedPeriod')}</p>
+            </div>
+          )}
         </section>
       </div>
     );
   }
-
-  const bsYear = periodBsYear ?? today.bs.year;
-  const bsMonth = periodBsMonth ?? today.bs.month;
-  const bsDay = periodBsDay ?? today.bs.day;
-
-  const adInfo = bsToAd(bsYear, bsMonth, bsDay);
-
-  const engineResult = computeRashifalEngine(bsYear, bsMonth, bsDay, 'mesha');
-  const moonRashiIndex = engineResult.moonRashiIndex;
-  const nextChange = engineResult.nextChangeUtc;
-  const changesSignToday = engineResult.changesSignToday;
-
-  // Format next change time as Kathmandu NPT
-  const nextChangeKathmandu = nextChange
-    ? new Date(nextChange.getTime() + 5 * 3600 * 1000 + 45 * 60 * 1000)
-        .toISOString()
-        .replace(/T/, ' ')
-        .replace(/\..*/, '')
-    : null;
-
-  // Build readings for all 12 rashis
-  const readingsByRashi = useMemo(() => {
-    const readings: Record<string, { reading: RashifalReading | null; position: number }> = {};
-
-    for (const rashi of RASHIS) {
-      const position = moonPositionFromSign(rashi.order - 1, moonRashiIndex);
-      // Only approved editorial readings (variant "a") are published. Variants
-      // b/c are unpublished placeholders and must never blank out the page.
-      const variant: 'a' | 'b' | 'c' = 'a';
-      const reading = RASHIFAL_READINGS.find(
-        (r) => r.position === position && r.variant === variant,
-      );
-      const approvedReading =
-        reading &&
-        reading.approved === true &&
-        reading.source === 'original-editorial' &&
-        reading.textNe.trim().length > 0
-          ? reading
-          : null;
-      readings[rashi.id] = { reading: approvedReading, position };
-    }
-
-    return readings;
-  }, [bsYear, bsMonth, bsDay, adInfo, moonRashiIndex]);
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">

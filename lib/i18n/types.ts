@@ -220,6 +220,7 @@ export interface LocaleDictionary {
     rashifalPeriodLabel: string;
     rashifalPeriod: { daily: string; weekly: string; monthly: string; yearly: string };
     rashifalUnavailable: string;
+    rashifalWeeklyUnavailable: string;
     rashifalTransitTitle: string;
     rashifalCalculatedFacts: string;
     rashifalNoPrediction: string;
@@ -236,7 +237,19 @@ export interface LocaleDictionary {
     rashifalViewAllRashis: string;
     rashifalMoonSign: string;
     rashifalMoonSignChangesToday: string;
-    rashifalPeriodic: Record<string, string>;
+    grahaNames: {
+      sun: string;
+      moon: string;
+      mars: string;
+      mercury: string;
+      jupiter: string;
+      venus: string;
+      saturn: string;
+    };
+    rashifalPeriodic: Record<string, string> & {
+      convergedTrue: string;
+      convergedFalse: string;
+    };
     nepaliCalendarGuide: {
       learn: string;
       title: string;
